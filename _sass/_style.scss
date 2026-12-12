@@ -254,6 +254,34 @@ article {
     }
 }
 
+/* Posts */
+$post-header-content-gap: 1.3em;
+$post-text-cap-inset: 0.44em;
+
+article.post {
+    header {
+        padding-bottom: 0;
+        margin-bottom: $post-header-content-gap;
+
+        h2.title {
+            margin-bottom: 0.2em;
+        }
+    }
+
+    div.content {
+        > :first-child {
+            margin-top: 0;
+        }
+
+        // Aligns leading media with the cap height of a leading text line:
+        > :first-child:is(picture, img, figure, iframe),
+        > p:first-child:has(> :is(img, picture, iframe):only-child) {
+            display: block;
+            margin-top: $post-text-cap-inset;
+        }
+    }
+}
+
 /* Separators */
 .diamond {
     text-align: center;
