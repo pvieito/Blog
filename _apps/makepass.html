@@ -1,0 +1,469 @@
+---
+# From the purple background of the icon:
+accent: "#6A3DB8"
+---
+
+<style>
+    .hero {
+        overflow-x: clip;
+    }
+
+    .pass {
+        flex: none;
+        filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.30));
+
+        img {
+            width: 100%;
+        }
+    }
+
+    /* The passes open like a hand of cards: */
+    .hero .fan {
+        gap: 0;
+        padding: 2cqw 0 4cqw;
+
+        .pass {
+            --width: 25cqw;
+
+            width: var(--width);
+            margin: 0 calc(var(--width) * -0.13);
+            transform: translateY(calc(var(--lift) * var(--width))) rotate(var(--turn)) translateY(var(--rise, 0px));
+            transition: transform 0.35s ease;
+
+            &:nth-child(1) { --turn: -14deg; --lift: 0.20; }
+            &:nth-child(2) { --turn: -7deg; --lift: 0.05; z-index: 1; }
+            &:nth-child(3) { --turn: 0deg; --lift: 0; z-index: 2; }
+            &:nth-child(4) { --turn: 7deg; --lift: 0.05; z-index: 1; }
+            &:nth-child(5) { --turn: 14deg; --lift: 0.20; }
+
+            @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+                &:hover {
+                    --rise: calc(var(--width) * -0.12);
+
+                    /* Keeps the pointer over the pass while it rises: */
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        inset: 100% 0 auto;
+                        height: calc(var(--width) * 0.12);
+                    }
+                }
+            }
+
+            @media (max-width: 800px) {
+                --width: 42cqw;
+
+                margin: 0 calc(var(--width) * -0.27);
+            }
+        }
+    }
+
+    .conversion {
+        gap: 0;
+
+        .photo {
+            width: 62%;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 24px 44px rgb(0 0 0 / 0.26);
+        }
+
+        .pass {
+            width: 44%;
+            margin: 14% 0 -8% -6%;
+        }
+    }
+
+    .editor {
+        gap: 0;
+
+        .window {
+            width: 64%;
+            filter: drop-shadow(0 24px 38px rgb(0 0 0 / 0.30));
+        }
+
+        .pass {
+            width: 40%;
+            margin: 20% 0 0 -6%;
+        }
+    }
+
+    .styles {
+        padding: clamp(64px, 8vw, 120px) var(--gutter);
+        background: #000000;
+        color: #FFFFFF;
+        text-align: center;
+
+        > p {
+            max-width: 34em;
+            margin: 16px auto 0;
+            color: #A9A9A9;
+        }
+
+        .preview {
+            display: grid;
+            width: min(340px, 78vw);
+            margin: clamp(32px, 4vw, 52px) auto;
+
+            .pass {
+                grid-area: 1 / 1;
+                opacity: 0;
+                filter: none;
+                transition: opacity 0.2s ease;
+            }
+        }
+
+        fieldset {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+            gap: 14px;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0;
+            border: 0;
+
+            @media (max-width: 800px) {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        label {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
+            font-size: 13px;
+            color: #A9A9A9;
+            cursor: pointer;
+
+            @media (max-width: 800px) {
+                font-size: 12px;
+            }
+
+            &:has(:checked) {
+                color: #FFFFFF;
+            }
+        }
+
+        .swatch {
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        :checked + .swatch {
+            box-shadow: 0 0 0 4px #000000, 0 0 0 7px #FFFFFF;
+        }
+
+        :focus-visible + .swatch {
+            outline: 3px solid var(--accent);
+            outline-offset: 7px;
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &:has(#style-event:checked) .event,
+        &:has(#style-flight:checked) .flight,
+        &:has(#style-train:checked) .train,
+        &:has(#style-coffee:checked) .coffee,
+        &:has(#style-coupon:checked) .coupon,
+        &:has(#style-skyline-beams:checked) .skyline-beams,
+        &:has(#style-hotel:checked) .hotel,
+        &:has(#style-library:checked) .library {
+            opacity: 1;
+        }
+    }
+
+    .advanced {
+        padding: clamp(56px, 7vw, 104px) var(--gutter);
+
+        ul {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin: clamp(28px, 4vw, 48px) 0 0;
+            padding: 0;
+            list-style: none;
+
+            @media (max-width: 800px) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        li {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px) 0;
+            border-radius: 28px;
+            background: #000000;
+            box-shadow: 0 0 0 1px light-dark(transparent, #333333);
+            color: #FFFFFF;
+
+            > p {
+                max-width: 27em;
+                margin: 8px 0 0;
+                font-size: 17px;
+                color: #A9A9A9;
+            }
+        }
+
+        .art {
+            display: flex;
+            flex-direction: column;
+            flex: none;
+            align-items: center;
+            height: 380px;
+            margin-top: 28px;
+
+            img {
+                display: block;
+                width: min(380px, 100%);
+                height: auto;
+                margin-inline: auto;
+            }
+        }
+
+        .wide {
+            grid-column: 1 / -1;
+
+            .art {
+                height: auto;
+                margin-inline: calc(-1 * clamp(24px, 3vw, 36px));
+            }
+
+            .art img {
+                width: 104%;
+                max-width: none;
+                margin: 0 0 0 -2%;
+
+                @media (max-width: 800px) {
+                    width: 210%;
+                }
+            }
+        }
+
+        .moment {
+            position: relative;
+
+            > p {
+                margin: 0;
+                font-size: 112px;
+                font-weight: 600;
+                line-height: 1;
+                letter-spacing: -0.04em;
+                color: #8D8D93;
+            }
+
+            .pass {
+                position: absolute;
+                top: 132px;
+                width: min(300px, 86%);
+                filter: none;
+
+                img {
+                    width: 100%;
+                }
+            }
+        }
+
+        /* Shows the buttons, and cuts the pass above them: */
+        .actions {
+            justify-content: flex-end;
+            overflow: hidden;
+            padding-bottom: 24px;
+            mask: linear-gradient(transparent, #000000 30%);
+        }
+
+        .fields {
+            overflow: hidden;
+        }
+
+        .barcodes {
+            justify-content: center;
+            padding-bottom: 28px;
+
+            img {
+                width: min(440px, 100%);
+            }
+        }
+    }
+
+    .terminal b {
+        color: #FF9A4D;
+    }
+
+    .note {
+        margin-top: 12px;
+        font-size: 15px;
+        color: var(--secondary);
+    }
+</style>
+
+<header class="hero">
+    <div class="introduction">
+        {% include app-icon.html %}
+        <h1>MakePass</h1>
+        <p class="tagline">Create any pass for Apple Wallet. Start from a photo, a PDF, a barcode, or a blank pass, and design every detail yourself or with AI.</p>
+        {% include app-action.html %}
+    </div>
+    <div class="frames fan">
+        <div class="pass">{% include app-image.html name="pass-coupon" alt="A coupon for a bookstore with 20% off." width="800" height="1120" loading="eager" %}</div>
+        <div class="pass">{% include app-image.html name="pass-flight" alt="A boarding pass from Vigo to Barcelona." width="800" height="1120" loading="eager" %}</div>
+        <div class="pass">{% include app-image.html name="pass-jazz" alt="A ticket for a jazz festival, with a sunset over a harbor." width="800" height="1120" loading="eager" %}</div>
+        <div class="pass">{% include app-image.html name="pass-skyline-beams" alt="The member card of a club, with an orange background." width="800" height="1120" loading="eager" %}</div>
+        <div class="pass">{% include app-image.html name="pass-train" alt="A train ticket from Coruña to Vigo." width="800" height="1120" loading="eager" %}</div>
+    </div>
+</header>
+
+<section class="feature">
+    <div class="text">
+        <h2>From a photo to a pass</h2>
+        <p>Give MakePass AI a photo, a PDF, or a description. It finds the event, the date, the seat, and the barcode, and creates a pass with them.</p>
+        <p>Then make it yours: choose another style, edit any field, and add the artwork of the ticket as the background.</p>
+    </div>
+    <div class="frames conversion">
+        <div class="photo">{% include app-image.html name="photo-ticket" alt="A paper ticket for the Harbor Lights Jazz Festival." width="1200" height="1200" loading="lazy" %}</div>
+        <div class="pass">{% include app-image.html name="pass-jazz" alt="The same ticket as a pass, with its artwork, venue, seat, time, and QR code." width="800" height="1120" loading="lazy" %}</div>
+    </div>
+</section>
+
+<section class="feature">
+    <div class="frames editor">
+        <div class="window">{% include app-image.html name="mac-editor" alt="The pass editor of MakePass on a Mac, with the style, colors, and barcode of a pass." width="1232" height="1556" loading="lazy" %}</div>
+        <div class="pass">{% include app-image.html name="pass-flight" alt="The boarding pass that is open in the editor." width="800" height="1120" loading="lazy" %}</div>
+    </div>
+    <div class="text">
+        <h2>Every detail, on your Mac too</h2>
+        <p>Set the colors, choose an icon for the header, and add, remove, or reorder the fields on the front and back. The same editor works on your iPhone and iPad.</p>
+    </div>
+</section>
+
+<section class="styles">
+    <h2>Designed your way</h2>
+    <p>There is a style for every pass, from tickets and boarding passes to coupons, posters, and membership cards. Use your own images, or start with a template background and adjust its color and blur.</p>
+    <div class="preview">
+        <div class="pass event">{% include app-image.html name="pass-event" alt="An event ticket with its section, row, and seat." width="800" height="1120" loading="lazy" %}</div>
+        <div class="pass flight">{% include app-image.html name="pass-flight" alt="A boarding pass from Vigo to Barcelona." width="800" height="1120" loading="lazy" %}</div>
+        <div class="pass train">{% include app-image.html name="pass-train" alt="A train ticket from Coruña to Vigo." width="800" height="1120" loading="lazy" %}</div>
+        <div class="pass coffee">{% include app-image.html name="pass-coffee" alt="The rewards card of a coffee shop." width="800" height="1120" loading="lazy" %}</div>
+        <div class="pass coupon">{% include app-image.html name="pass-coupon" alt="A coupon with 20% off any book." width="800" height="1120" loading="lazy" %}</div>
+        <div class="pass skyline-beams">{% include app-image.html name="pass-skyline-beams" alt="The member card of a club, with an orange background." width="800" height="1120" loading="lazy" %}</div>
+        <div class="pass hotel">{% include app-image.html name="pass-hotel" alt="A hotel reservation with its room and booking number." width="800" height="1120" loading="lazy" %}</div>
+        <div class="pass library">{% include app-image.html name="pass-library" alt="A library card with a linear barcode." width="800" height="1120" loading="lazy" %}</div>
+    </div>
+    <fieldset aria-label="Example passes">
+        <label><input type="radio" name="style" id="style-event" checked><span class="swatch">{% include app-image.html name="pass-event" alt="" width="800" height="1120" loading="lazy" %}</span>Event</label>
+        <label><input type="radio" name="style" id="style-flight"><span class="swatch">{% include app-image.html name="pass-flight" alt="" width="800" height="1120" loading="lazy" %}</span>Flight</label>
+        <label><input type="radio" name="style" id="style-train"><span class="swatch">{% include app-image.html name="pass-train" alt="" width="800" height="1120" loading="lazy" %}</span>Train</label>
+        <label><input type="radio" name="style" id="style-coffee"><span class="swatch">{% include app-image.html name="pass-coffee" alt="" width="800" height="1120" loading="lazy" %}</span>Rewards</label>
+        <label><input type="radio" name="style" id="style-coupon"><span class="swatch">{% include app-image.html name="pass-coupon" alt="" width="800" height="1120" loading="lazy" %}</span>Coupon</label>
+        <label><input type="radio" name="style" id="style-skyline-beams"><span class="swatch">{% include app-image.html name="pass-skyline-beams" alt="" width="800" height="1120" loading="lazy" %}</span>Membership</label>
+        <label><input type="radio" name="style" id="style-hotel"><span class="swatch">{% include app-image.html name="pass-hotel" alt="" width="800" height="1120" loading="lazy" %}</span>Hotel</label>
+        <label><input type="radio" name="style" id="style-library"><span class="swatch">{% include app-image.html name="pass-library" alt="" width="800" height="1120" loading="lazy" %}</span>Library</label>
+    </fieldset>
+</section>
+
+<section class="advanced">
+    <h2>There is more to a pass</h2>
+    <ul>
+        <li>
+            <h3>There when you need it</h3>
+            <p>Add a date or a place, and your pass can appear on the Lock Screen when you arrive or when it is time to go.</p>
+            <div class="art moment">
+                <p aria-hidden="true">8:15</p>
+                <div class="pass">{% include app-image.html name="pass-jazz" alt="A festival ticket for 8:30 PM." width="800" height="1120" loading="lazy" %}</div>
+            </div>
+        </li>
+        <li>
+            <h3>Buttons for what comes next</h3>
+            <p>Call, order, book, see your rewards, or watch the trailer. Add the actions that you need below your pass.</p>
+            <div class="art actions">{% include app-image.html name="actions" alt="A hotel pass in Wallet with a button to call and another one to order." width="945" height="1028" loading="lazy" %}</div>
+        </li>
+        <li class="wide">
+            <h3>A myriad of backgrounds</h3>
+            <p>Choose a design, change its colors, and adjust the blur, or use your own photo.</p>
+            <div class="art">{% include app-image.html name="backgrounds" alt="Template backgrounds with waves, circles, rays, and flowers in many colors." width="2220" height="566" loading="lazy" %}</div>
+        </li>
+        <li>
+            <h3>Passes that understand</h3>
+            <p>Semantic tickets and boarding passes tell Wallet the flight, the venue, or the seat, so it can show what matters.</p>
+            <div class="art fields">{% include app-image.html name="semantic-fields" alt="The airline, flight number, and airports of a semantic boarding pass." width="720" height="1310" loading="lazy" %}</div>
+        </li>
+        <li>
+            <h3>Any barcode</h3>
+            <p>Scan it or import it from a photo. If Wallet does not support the format, MakePass converts it or adds it as an image.</p>
+            <div class="art barcodes">{% include app-image.html name="barcodes" alt="A PDF417, a QR, an Aztec, and a Code 128 barcode." width="1060" height="690" loading="lazy" %}</div>
+        </li>
+    </ul>
+</section>
+
+<section class="feature">
+    <div class="terminals">
+        <pre class="terminal" tabindex="0" role="region" aria-label="Example commands"><code><i># Create a train ticket</i>
+<b>makepass-cli</b> create-pass --pass-style boarding-pass \
+    --transit-type train --header-title "Costa Rail" \
+    --barcode-format aztec --barcode-payload CR-2217 \
+    --front-fields Coruña:09:35 Vigo:10:56 Seat:4C
+
+<i># Find passes in Wallet</i>
+<b>makepass-cli</b> list-passes-in-wallet --filter-query Train</code></pre>
+        <pre class="terminal" tabindex="0" role="region" aria-label="Example with an AI agent"><code><i>&gt;</i> Create a pass for each guest in Guests.csv,
+  with their name, their table, and a QR code.
+
+<i>Done! I created 24 passes in the Guests folder.</i></code></pre>
+    </div>
+    <div class="text">
+        <h2>Automate your passes</h2>
+        <p>Build your own workflow with Shortcuts, or use <code>makepass-cli</code>, the command-line tool included in MakePass for Mac, from Terminal or your own scripts.</p>
+        <p>AI agents can use it too. Just say what you want, and they write the commands for you.</p>
+        <p><a href="{% post_url 2026-09-14-makepass-cli-automation %}">Get started with the command line</a></p>
+    </div>
+</section>
+
+<section class="details">
+    <h2>Made for Apple Wallet</h2>
+    <ul>
+        <li>
+            <h3>Start from any pass</h3>
+            <p>Open a pass file, choose an included example, or import a pass from Apple Wallet with the Share button.</p>
+        </li>
+        <li>
+            <h3>Linked photos</h3>
+            <p>Link a photo from your library to a pass, and open the original from Wallet.</p>
+        </li>
+        <li>
+            <h3>Links to an app</h3>
+            <p>Associate an app from the App Store, and open or install it from the pass.</p>
+        </li>
+        <li>
+            <h3>Works with the Wallet editor</h3>
+            <p>Create passes that you can still edit in Wallet and that never appear grouped.</p>
+        </li>
+        <li>
+            <h3>On iPhone, iPad, and Mac</h3>
+            <p>Use MakePass on every device. On iPad, where Wallet is not available, you can preview your passes and share or save them as files.</p>
+        </li>
+        <li>
+            <h3>Privacy by design</h3>
+            <p>MakePass works on your device. It only sends information when you use MakePass AI, which needs your description or the text of your images.</p>
+        </li>
+        <li>
+            <h3>MakePass Pro</h3>
+            <p>A subscription that adds barcodes, images, and passes that appear based on time or location.</p>
+        </li>
+        <li>
+            <h3>MakePass Ultra</h3>
+            <p>Everything in Pro, plus MakePass AI, Shortcuts, the command line on Mac, and Family Sharing.</p>
+        </li>
+    </ul>
+    <p class="note">Some features, such as posters, semantic passes, header icons, featured actions, and linked photos, are not available on older system versions.</p>
+</section>
+
+<section class="ending">
+    {% include app-icon.html %}
+    <h2>Make your first pass</h2>
+    {% include app-action.html %}
+</section>
