@@ -91,9 +91,16 @@ nav {
 
 /* Hero */
 .hero {
-    padding: clamp(28px, 4vw, 56px) var(--gutter) 0;
+    --overlap: 130px;
+
+    padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(56px, 7vw, 104px);
+    background: var(--surface);
+
     /* The frames cross the edge of the color: */
-    background: linear-gradient(var(--surface) calc(100% - 130px), var(--background) calc(100% - 130px));
+    &:has(.frames) {
+        padding-bottom: 0;
+        background: linear-gradient(var(--surface) calc(100% - var(--overlap)), var(--background) calc(100% - var(--overlap)));
+    }
 
     .introduction {
         display: grid;
@@ -264,7 +271,7 @@ nav {
     }
 }
 
-.hero + .feature {
+.hero:has(.frames) + .feature {
     padding-top: clamp(96px, 10vw, 150px);
 }
 
@@ -345,6 +352,6 @@ footer {
     }
 
     .hero {
-        background: linear-gradient(var(--surface) calc(100% - 60px), var(--background) calc(100% - 60px));
+        --overlap: 60px;
     }
 }
