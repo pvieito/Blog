@@ -357,7 +357,7 @@ nav {
     font: 15px/1.7 ui-monospace, "SF Mono", Menlo, monospace;
 
     b {
-        color: #6AC4FF;
+        color: oklch(from var(--accent) 0.7 min(c, 0.19) h);
         font-weight: 600;
     }
 
