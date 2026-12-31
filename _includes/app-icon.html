@@ -1,5 +1,5 @@
 <picture class="icon">
-    <source srcset="{% include app-resource.html app=page.slug name="icon-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+    {% if page.adaptive_icon %}<source srcset="{% include app-resource.html app=page.slug name="icon-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">{% endif %}
     <source srcset="{% include app-resource.html app=page.slug name="icon.web.avif" %}" type="image/avif">
     <img src="{% include app-resource.html app=page.slug name="icon.web.png" %}" alt="" width="512" height="512">
 </picture>
