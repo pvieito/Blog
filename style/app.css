@@ -173,7 +173,7 @@ nav {
     }
 
     /* The bezel and the corners keep the proportions of the device at any size: */
-    &:is(.iphone, .iphone-duo, .ipad) {
+    &:is(.iphone, .iphone-landscape, .iphone-duo, .ipad) {
         width: var(--width);
         overflow: hidden;
         border: var(--bezel) solid #0B0B0B;
@@ -190,6 +190,12 @@ nav {
         --width: min(270px, 68cqw);
         --bezel: calc(var(--width) * 0.03);
         --corner: calc(var(--width) * 0.175);
+    }
+
+    &.iphone-landscape {
+        --width: 100cqw;
+        --bezel: calc(var(--width) * 0.0138);
+        --corner: calc(var(--width) * 0.08);
     }
 
     &.iphone-duo, &.ipad {
@@ -277,6 +283,66 @@ nav {
 
 .hero:has(.frames) + .feature {
     padding-top: clamp(96px, 10vw, 150px);
+}
+
+/* Advanced features, with an image or a drawing in each one */
+.advanced {
+    padding: clamp(56px, 7vw, 104px) var(--gutter);
+
+    ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin: clamp(28px, 4vw, 48px) 0 0;
+        padding: 0;
+        list-style: none;
+
+        @media (max-width: 800px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    li {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px) 0;
+        border-radius: 28px;
+        background: #000000;
+        box-shadow: 0 0 0 1px light-dark(transparent, #333333);
+        color: #FFFFFF;
+
+        > p {
+            max-width: 27em;
+            margin: 8px 0 0;
+            font-size: 17px;
+            color: #A9A9A9;
+        }
+    }
+
+    .art {
+        display: flex;
+        flex-direction: column;
+        flex: none;
+        align-items: center;
+        height: 380px;
+        margin-top: 28px;
+
+        img {
+            display: block;
+            width: min(380px, 100%);
+            height: auto;
+            margin-inline: auto;
+        }
+    }
+
+    .wide {
+        grid-column: 1 / -1;
+
+        .art {
+            height: auto;
+        }
+    }
 }
 
 /* Example commands */

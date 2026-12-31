@@ -8,6 +8,348 @@ action:
   url: https://testflight.apple.com/join/tEtbFscJ
 ---
 
+<style>
+    .services {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        justify-content: start;
+        gap: clamp(20px, 2.6vw, 34px);
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 14px;
+        font-weight: 600;
+
+        li {
+            display: grid;
+            justify-items: center;
+            gap: 9px;
+        }
+
+        img {
+            width: 54px;
+        }
+    }
+
+    .control {
+        padding: clamp(64px, 8vw, 120px) var(--gutter);
+        background: #000000;
+        color: #FFFFFF;
+        text-align: center;
+
+        .descriptions, .stage {
+            display: grid;
+
+            > * {
+                grid-area: 1 / 1;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.25s ease, visibility 0.25s;
+            }
+        }
+
+        .descriptions {
+            max-width: 38em;
+            margin: 16px auto 28px;
+            color: #A9A9A9;
+            text-wrap: balance;
+
+            p {
+                margin: 0;
+                text-wrap: inherit;
+            }
+        }
+
+        .stage {
+            place-items: center;
+            max-width: 880px;
+            height: 580px;
+            margin: clamp(28px, 4vw, 44px) auto 0;
+            container-type: inline-size;
+
+            @media (max-width: 800px) {
+                height: 350px;
+            }
+
+            .frame {
+                filter: none;
+            }
+
+            .mac { width: min(840px, 100%); }
+            .iphone:not(.iphone-landscape) { --width: min(264px, 49cqw); }
+            .iphone-landscape { --width: min(840px, 100cqw); }
+            .iphone-duo { --width: min(800px, 100cqw); }
+            .ipad { --width: min(750px, 100cqw); }
+        }
+
+        &:has(#service-ssh:checked) .descriptions .ssh,
+        &:has(#service-screen:checked) .descriptions .screen,
+        &:has(#service-ssh:checked):has(#device-mac:checked) .ssh.mac,
+        &:has(#service-ssh:checked):has(#device-ipad:checked) .ssh.ipad,
+        &:has(#service-ssh:checked):has(#device-iphone:checked) .ssh.iphone,
+        &:has(#service-ssh:checked):has(#device-iphone-duo:checked) .ssh.iphone-duo,
+        &:has(#service-screen:checked):has(#device-mac:checked) .screen.mac,
+        &:has(#service-screen:checked):has(#device-ipad:checked) .screen.ipad,
+        &:has(#service-screen:checked):has(#device-iphone:checked) .screen.iphone-landscape,
+        &:has(#service-screen:checked):has(#device-iphone-duo:checked) .screen.iphone-duo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .pickers {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 16px;
+        }
+
+        fieldset {
+            display: flex;
+            max-width: 100%;
+            margin: 0;
+            padding: 4px;
+            border: 0;
+            border-radius: 100px;
+            background: #252525;
+        }
+
+        label {
+            padding: 9px clamp(13px, 2.4vw, 24px);
+            border-radius: 100px;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.4;
+            white-space: nowrap;
+            color: #B8B8B8;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                color: #FFFFFF;
+            }
+
+            &:has(:checked) {
+                background: #FFFFFF;
+                color: #000000;
+            }
+
+            &:has(:focus-visible) {
+                outline: 3px solid var(--accent);
+                outline-offset: 3px;
+            }
+
+            @media (max-width: 800px) {
+                font-size: 15px;
+            }
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+
+    .tile {
+        display: grid;
+        flex: none;
+        justify-items: center;
+        width: 150px;
+        padding: 18px 10px 14px;
+        border-radius: 24px;
+        background: #202020;
+        box-shadow: inset 0 0 0 1px #343434;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.35;
+        text-align: center;
+
+        .art & img {
+            width: auto;
+            height: 68px;
+            margin-bottom: 12px;
+        }
+
+        small {
+            max-width: 100%;
+            overflow: hidden;
+            font-size: 12px;
+            font-weight: 400;
+            text-overflow: ellipsis;
+            color: #9A9A9A;
+        }
+    }
+
+    .advanced {
+        .identities {
+            overflow: hidden;
+
+            img {
+                width: min(470px, 100%);
+                max-width: none;
+
+                @media (max-width: 800px) {
+                    width: 470px;
+                    margin: 0;
+                }
+            }
+
+            @media (max-width: 800px) {
+                align-items: flex-start;
+            }
+        }
+
+        .discover {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 14px;
+            padding-bottom: clamp(24px, 3vw, 36px);
+
+            .tile {
+                width: 100%;
+            }
+
+            @media (max-width: 800px) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .tunnel {
+            position: relative;
+            flex-direction: row;
+            justify-content: space-between;
+            padding-bottom: 28px;
+
+            @media (max-width: 800px) {
+                height: 190px;
+            }
+
+            .tile {
+                z-index: 1;
+                width: 26%;
+
+                @media (max-width: 800px) {
+                    width: 30%;
+                    padding-inline: 4px;
+                    font-size: 12px;
+                }
+            }
+
+            /* The connection crosses the first server to reach the second one: */
+            .line {
+                position: absolute;
+                inset: calc(50% - 16px) 12% auto;
+                height: 4px;
+                overflow: hidden;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0 0 0 -20px;
+                    background: repeating-linear-gradient(90deg, #30D158 0 10px, transparent 10px 20px);
+                }
+            }
+        }
+
+        .cloud {
+            position: relative;
+            display: block;
+            container-type: inline-size;
+
+            .frame {
+                position: absolute;
+            }
+
+            .ipad {
+                --width: min(500px, 108cqw);
+
+                top: 0;
+                left: 0;
+            }
+
+            .iphone {
+                --width: 168px;
+
+                top: 64px;
+                right: 0;
+                box-shadow: 0 0 0 1px #4A4A4A, 0 0 40px 12px #000000;
+            }
+
+            img {
+                width: 100%;
+            }
+        }
+
+        /* A lattice, which is the base of the post-quantum algorithms: */
+        .lattice {
+            position: relative;
+            justify-content: center;
+            gap: 14px;
+            margin-inline: calc(-1 * clamp(24px, 3vw, 36px));
+
+            .points {
+                position: absolute;
+                inset: 0;
+                overflow: hidden;
+                mask: radial-gradient(closest-side, #000000 45%, transparent);
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0 0 0 -34px;
+                    background: radial-gradient(circle, #FF6B70 0 2.6px, transparent 3.2px) 0 50% / 34px 34px;
+                }
+            }
+
+            span {
+                position: relative;
+                padding: 10px 30px;
+                border-radius: 100px;
+                background: #202020;
+                box-shadow: inset 0 0 0 1px #4A4A4A, 0 0 24px 10px #000000;
+                font-size: clamp(32px, 4vw, 46px);
+                font-weight: 700;
+                line-height: 1.3;
+                letter-spacing: -0.02em;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        /* Moving a layer is smooth, but moving a background jumps between pixels: */
+        .line::before, .points::before {
+            animation: slide var(--duration) linear infinite;
+            will-change: transform;
+        }
+
+        .line::before {
+            --step: 20px;
+            --duration: 0.9s;
+        }
+
+        .points::before {
+            --step: 34px;
+            --duration: 3s;
+        }
+
+        @supports (animation-timeline: view()) {
+            .discover .tile {
+                animation: appear linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry calc(45% + var(--order) * 9%);
+            }
+        }
+    }
+
+    @keyframes slide {
+        to { transform: translateX(var(--step)); }
+    }
+
+    @keyframes appear {
+        from { opacity: 0; transform: translateY(40px) scale(0.9); }
+    }
+</style>
+
 <header class="hero">
     <div class="introduction">
         {% include app-icon.html %}
@@ -22,8 +364,15 @@ action:
 
 <section class="feature">
     <div class="text">
-        <h2>One place for each device</h2>
-        <p>A device keeps its addresses and services together. Give it a local name, an IP address, and a VPN address: DeviceControl uses the first one that responds, so you open it in the same way at home and away. Group your devices by network, such as home or office, and see at a glance which networks are active.</p>
+        <h2>One place to rule them all</h2>
+        <p>Add your computers, servers, and routers yourself, or let Discover find them. Give each one a local name, an IP address, and a VPN address: DeviceControl uses the first one that responds, at home and away. Group them by network, and see at a glance which networks are active.</p>
+        <p>Then add the services that you use on each one. They open right inside DeviceControl, with an advanced SSH terminal, Screen Sharing, and a web browser built in. Prefer another app? Open them in your default one, or choose a specific one on your Mac, such as Ghostty or Safari.</p>
+        <p>You can even add several services of the same type to a device, each with its own port, identity, and app.</p>
+        <ul class="services">
+            <li>{% include app-image.html name="service-web-interface" alt="" width="108" height="108" loading="lazy" %}Web Interface</li>
+            <li>{% include app-image.html name="service-ssh" alt="" width="108" height="108" loading="lazy" %}SSH</li>
+            <li>{% include app-image.html name="service-screen-sharing" alt="" width="108" height="108" loading="lazy" %}Screen Sharing</li>
+        </ul>
     </div>
     <div class="frames">
         {% include app-frame.html frame="mac-window" name="mac-device" alt="The addresses and services of a home server." %}
@@ -31,56 +380,92 @@ action:
     </div>
 </section>
 
-<section class="feature">
-    <div class="frames">
-        {% include app-frame.html frame="iphone-duo" name="iphone-duo-ssh" alt="An SSH session on an iPhone Duo, with extra keys above the keyboard." %}
+<section class="control">
+    <h2>Take control from any screen</h2>
+    <div class="descriptions">
+        <p class="ssh">The built-in SSH terminal adds the keys that a touch keyboard lacks: Control, Escape, Tab, arrows, and function keys. On a Mac, you can open Terminal, iTerm, or Ghostty instead.</p>
+        <p class="screen">Control your Mac, Windows, and Linux computers over VNC, as if you were in front of them. Use your finger as a trackpad or touch the screen directly, switch between displays, share the clipboard, and send special keys. You can even hide the screen of a remote Mac while you use it.</p>
     </div>
-    <div class="text">
-        <h2>A terminal on every screen</h2>
-        <p>The built-in SSH terminal adds the keys that a touch keyboard lacks: Control, Escape, Tab, arrows, and function keys. On a Mac, you can open Terminal, iTerm, or Ghostty instead.</p>
+    <div class="pickers">
+        <fieldset aria-label="Service">
+            <label><input type="radio" name="service" id="service-ssh" checked>Terminal</label>
+            <label><input type="radio" name="service" id="service-screen">Screen Sharing</label>
+        </fieldset>
+        <fieldset aria-label="Device">
+            <label><input type="radio" name="device" id="device-mac" checked>Mac</label>
+            <label><input type="radio" name="device" id="device-iphone">iPhone</label>
+            <label><input type="radio" name="device" id="device-iphone-duo">iPhone Duo</label>
+            <label><input type="radio" name="device" id="device-ipad">iPad</label>
+        </fieldset>
+    </div>
+    <div class="stage">
+        <div class="frame mac ssh">{% include app-image.html name="mac-ssh" alt="An SSH session on a Mac." width="1520" height="960" loading="lazy" %}</div>
+        <div class="frame iphone ssh">{% include app-image.html name="iphone-ssh" alt="An SSH session on an iPhone, with extra keys above the keyboard." width="720" height="1564" loading="lazy" %}</div>
+        <div class="frame iphone-duo ssh">{% include app-image.html name="iphone-duo-ssh" alt="An SSH session on an iPhone Duo, with extra keys above the keyboard." width="1600" height="1126" loading="lazy" %}</div>
+        <div class="frame ipad ssh">{% include app-image.html name="ipad-ssh" alt="An SSH session on an iPad, with extra keys above the keyboard." width="1600" height="1200" loading="lazy" %}</div>
+        <div class="frame mac screen">{% include app-image.html name="mac-screen-sharing" alt="The screen of another Mac in a window." width="1800" height="1228" loading="lazy" %}</div>
+        <div class="frame iphone-landscape screen">{% include app-image.html name="iphone-screen-sharing" alt="The screen of a Mac on an iPhone." width="1564" height="720" loading="lazy" %}</div>
+        <div class="frame iphone-duo screen">{% include app-image.html name="iphone-duo-screen-sharing" alt="The screen of a Mac on an iPhone Duo." width="1600" height="1126" loading="lazy" %}</div>
+        <div class="frame ipad screen">{% include app-image.html name="ipad-screen-sharing" alt="The screen of a Mac on an iPad." width="1600" height="1200" loading="lazy" %}</div>
     </div>
 </section>
 
-<section class="feature">
-    <div class="text">
-        <h2>The screen of any computer</h2>
-        <p>See and control a Mac, or a Windows or Linux computer with a VNC server. Use your finger as a trackpad, or touch the screen directly. Choose one display or see all of them, adapt the resolution, share the clipboard, send special keys, or hide the screen of the remote Mac.</p>
-    </div>
-    <div class="frames">
-        {% include app-frame.html frame="ipad" name="ipad-screen-sharing" alt="The screen of a Mac on an iPad." %}
-    </div>
-</section>
-
-<section class="feature">
-    <div class="frames">
-        {% include app-frame.html frame="mac-settings-window" name="mac-authentication" alt="Three identities and two keys in the settings of DeviceControl." %}
-    </div>
-    <div class="text">
-        <h2>Save each identity once</h2>
-        <p>An identity is a username with its password, SSH keys, or both. Save it once, use it on as many devices as you want, and change it in one place. Create new RSA, ECDSA, Ed25519, or ML‑DSA keys, or import your own, even if they are protected with a passphrase.</p>
-    </div>
-</section>
-
-<section class="feature">
-    <div class="text">
-        <h2>Add devices without typing</h2>
-        <p>Discover finds the devices on your local network and in your Tailscale accounts. Add one, and its services are already set up.</p>
-    </div>
-    <div class="frames">
-        {% include app-frame.html frame="mac-window" name="mac-discover" alt="Local and remote devices that DeviceControl found on the network." %}
-    </div>
+<section class="advanced">
+    <h2>There is more to a connection</h2>
+    <ul>
+        <li>
+            <h3>Save each identity once</h3>
+            <p>Keep a username with its password and SSH keys, and use it on any device. Create RSA, ECDSA, Ed25519, or ML‑DSA keys, or import your own.</p>
+            <div class="art identities">{% include app-image.html name="mac-authentication" alt="Three identities and two keys in the settings of DeviceControl." width="1080" height="1016" loading="lazy" %}</div>
+        </li>
+        <li>
+            <h3>Through one, to another</h3>
+            <p>Reach a device that is not on your network with an SSH tunnel through one that you can open. It works for both SSH and VNC.</p>
+            <div class="art tunnel">
+                <div class="line"></div>
+                <div class="tile">{% include app-image.html name="device-laptop" alt="" loading="lazy" %}MacBook Pro</div>
+                <div class="tile">{% include app-image.html name="device-server" alt="" loading="lazy" %}Bastion Host</div>
+                <div class="tile">{% include app-image.html name="device-server" alt="" loading="lazy" %}Database</div>
+            </div>
+        </li>
+        <li class="wide">
+            <h3>Add devices without typing</h3>
+            <p>Discover finds the devices on your local network and in your Tailscale accounts. Add one, and its services are already set up.</p>
+            <div class="art discover">
+                <div class="tile" style="--order: 0">{% include app-image.html name="device-laptop" alt="" loading="lazy" %}MacBook Air<small>macbook-air.local</small></div>
+                <div class="tile" style="--order: 1">{% include app-image.html name="device-server" alt="" loading="lazy" %}Media Server<small>media-server.local</small></div>
+                <div class="tile" style="--order: 2">{% include app-image.html name="device-other" alt="" loading="lazy" %}Office Printer<small>office-printer.local</small></div>
+                <div class="tile" style="--order: 3">{% include app-image.html name="device-other" alt="" loading="lazy" %}Speaker<small>speaker.local</small></div>
+                <div class="tile" style="--order: 4">{% include app-image.html name="device-desktop" alt="" loading="lazy" %}Studio<small>studio.local</small></div>
+                <div class="tile" style="--order: 5">{% include app-image.html name="device-server" alt="" loading="lazy" %}Server<small>server.example.ts.net</small></div>
+            </div>
+        </li>
+        <li>
+            <h3>Sync with iCloud, if you want</h3>
+            <p>Your devices stay up to date everywhere, and your passwords and keys use iCloud Keychain, end-to-end encrypted. Or keep everything, or a single key, on one device.</p>
+            <div class="art cloud">
+                {% include app-frame.html frame="ipad" name="ipad-devices" alt="The devices of two networks on an iPad." %}
+                {% include app-frame.html frame="iphone" name="iphone-devices" alt="The same devices on an iPhone." %}
+            </div>
+        </li>
+        <li>
+            <h3>Post-quantum ready</h3>
+            <p>SSH connections use ML‑KEM when the server supports it, to protect them from future quantum computers. You can also sign in with ML‑DSA keys.</p>
+            <div class="art lattice" aria-hidden="true"><div class="points"></div><span>ML‑KEM</span><span>ML‑DSA</span></div>
+        </li>
+    </ul>
 </section>
 
 <section class="feature">
     <div class="terminals">
-        <pre class="terminal" tabindex="0" role="region" aria-label="Example commands"><code><i># Add a server</i>
-<b>devicecontrol-cli</b> add-device --name "Build Server" \
-    --type server --addresses build.example.com \
+        <pre class="terminal" tabindex="0" role="region" aria-label="Example commands"><code><i># Add a bastion host</i>
+<b>devicecontrol-cli</b> add-device --name "Bastion Host" \
+    --type server --addresses bastion.example.com \
     --network Office --services ssh
 
-<i># Reach another server through it</i>
+<i># Reach a server through it</i>
 <b>devicecontrol-cli</b> edit-service --device Database \
-    --service ssh --tunnel-device "Build Server" \
+    --service ssh --tunnel-device "Bastion Host" \
     --tunnel-service ssh
 
 <i># See all the devices in the office</i>
@@ -105,28 +490,12 @@ action:
             <p>The standard controls, menus, and shortcuts of macOS, iOS, and iPadOS, so there is nothing new to learn.</p>
         </li>
         <li>
-            <h3>Your favorite apps</h3>
-            <p>Open each service, even the web interface of your router or server, inside DeviceControl or in another app that supports it.</p>
-        </li>
-        <li>
             <h3>Sessions that wait for you</h3>
             <p>Keep several sessions open and switch between them. They connect again when you return to the app, and on iPhone and iPad they can keep running for a limited time after you leave it.</p>
         </li>
         <li>
-            <h3>iCloud, if you want it</h3>
-            <p>Sync your devices, networks, and identities with iCloud, and your passwords and keys with iCloud Keychain, end-to-end encrypted. You can also keep everything, or a single password or key, on one device.</p>
-        </li>
-        <li>
             <h3>Host key verification</h3>
             <p>DeviceControl asks before it trusts a new SSH server, and stops the connection if the key of the server changes.</p>
-        </li>
-        <li>
-            <h3>SSH tunnels</h3>
-            <p>Reach a device through another one, for both SSH and VNC.</p>
-        </li>
-        <li>
-            <h3>Post-quantum ready</h3>
-            <p>SSH connections use ML‑KEM when the server supports it, to protect them from future quantum computers. You can also sign in with post-quantum ML‑DSA keys.</p>
         </li>
         <li>
             <h3>Privacy by design</h3>
