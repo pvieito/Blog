@@ -1,0 +1,50 @@
+{%- assign app = site.data.apps | where: "id", page.slug | first -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="color-scheme" content="light dark">
+        <meta name="description" content="{{ app.description | escape }}">
+        {% if app.app_store_identifier %}<meta name="apple-itunes-app" content="app-id={{ app.app_store_identifier }}">{% endif %}
+
+        <title>{{ app.name }}: {{ app.subtitle }}</title>
+        <link rel="canonical" href="{{ page.url | absolute_url }}">
+        <link rel="stylesheet" href="/style/app.css">
+        <link rel="icon" href="{% include app-resource.html app=page.slug name="icon.web.png" %}">
+
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="{{ site.title }}">
+        <meta property="og:url" content="{{ page.url | absolute_url }}">
+        <meta property="og:title" content="{{ app.name }}: {{ app.subtitle }}">
+        <meta property="og:description" content="{{ app.description | escape }}">
+        <meta property="og:image" content="{{ site.url }}{% include app-resource.html app=page.slug name="card.jpg" %}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:creator" content="@pvieito">
+        {% include analytics.html %}
+    </head>
+    <body{% if page.accent %} style="--accent: {{ page.accent }}"{% endif %}>
+        <nav>
+            <a href="/"><img src="/resources/logo.svg" alt="{{ site.title }}" width="120"></a>
+            <a href="/apps">All Apps</a>
+        </nav>
+        <main>
+            {{ content }}
+        </main>
+        <footer>
+            <p>© {{ site.time | date: "%Y" }} <a href="/">{{ site.author }}</a></p>
+            <p><a href="/app-support">App Support</a> <a href="/app-privacy">App Privacy</a></p>
+        </footer>
+        <script>
+            for (const video of document.querySelectorAll("video")) {
+                const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+                const update = () => {
+                    video.controls = motion.matches;
+                    motion.matches ? video.pause() : video.play().catch(() => { video.controls = true; });
+                };
+                motion.addEventListener("change", update);
+                update();
+            }
+        </script>
+    </body>
+</html>

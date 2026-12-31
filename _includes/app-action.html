@@ -1,0 +1,11 @@
+{%- assign app = site.data.apps | where: "id", page.slug | first -%}
+{%- if app.app_store_url -%}
+{%- assign separator = "?" -%}
+{%- if app.app_store_url contains "?" -%}{%- assign separator = "&" -%}{%- endif -%}
+{%- capture store_url -%}{{ app.app_store_url }}{{ separator }}pt={{ site.app_store_provider }}&ct={{ page.slug }}-landing{%- endcapture -%}
+{%- endif -%}
+{%- capture store_subtitle -%}Available for {{ app.platforms | array_to_sentence_string }}.{%- endcapture -%}
+<div class="action">
+    <a class="button" href="{{ page.action.url | default: store_url | escape }}">{{ page.action.title | default: "Download on the App Store" }}</a>
+    <p>{{ page.action.subtitle | default: store_subtitle }}</p>
+</div>

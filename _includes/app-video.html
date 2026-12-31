@@ -1,0 +1,2 @@
+{%- capture path -%}{% include app-resource.html app=page.slug name=include.name %}{%- endcapture -%}
+<video src="{{ path }}.mp4" poster="{{ path }}.jpg" width="1080" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="{{ include.alt | escape }}"></video>

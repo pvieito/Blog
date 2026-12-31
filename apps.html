@@ -9,12 +9,16 @@ layout: default
     if (redirect !== null) {
         var appNodeId = redirect == "" ? window.location.hash.substring(1) : "app-" + redirect;
         var appNode = document.getElementById(appNodeId);
-        var appStoreURL = new URL(appNode.attributes["app-store-url"].value);
-        var utmCampaign = urlParams.get("utm_campaign") || "pvieito-apps";
-        if (utmCampaign) {
-            appStoreURL.searchParams.set("pt", 111063803);
-            appStoreURL.searchParams.set("ct", utmCampaign);
+        var appStoreURLValue = appNode.getAttribute("app-store-url");
+        if (appStoreURLValue === null) {
+            window.location.replace(appNode.querySelector("a.app-block-link").href);
         }
-        window.location.replace(appStoreURL);
+        else {
+            var appStoreURL = new URL(appStoreURLValue);
+            var utmCampaign = urlParams.get("utm_campaign") || "pvieito-apps";
+            appStoreURL.searchParams.set("pt", {{ site.app_store_provider }});
+            appStoreURL.searchParams.set("ct", utmCampaign);
+            window.location.replace(appStoreURL);
+        }
     }
 </script>

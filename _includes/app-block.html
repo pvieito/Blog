@@ -1,0 +1,27 @@
+{%- capture default_url -%}/apps?redirect={{ include.app.id }}#app-{{ include.app.id }}{%- endcapture -%}
+{%- assign url = include.landing.url | default: default_url -%}
+<div class="app-block" id="app-{{ include.app.id }}" app-name="{{ include.app.name | escape }}"{% if include.app.app_store_url %} app-store-identifier="{{ include.app.app_store_identifier }}" app-store-url="{{ include.app.app_store_url | escape }}"{% endif %} style="margin: 3em 0 4em; overflow: auto;">
+    <div style="float: left; width: 30%;">
+        <a class="app-block-link" href="{{ url }}">
+            {% include app-image.html app=include.app.id name="icon" alt=include.app.name %}
+        </a>
+    </div>
+    <div style="float: right; width: 70%; padding-top: 12px;">
+        <header style="overflow: auto;">
+            <h2 class="title" style="margin-top: 0;">
+                <a class="app-block-link" href="{{ url }}">{{ include.app.name | escape }}</a>
+            </h2>
+            <p class="meta">
+                <i>
+                    <span>{{ include.app.subtitle | escape }}</span>
+                </i>
+                {% for platform in include.app.platforms %}
+                <span class="lang">{{ platform }}</span>
+                {% endfor %}
+            </p>
+        </header>
+        <div class="content">
+            <span>{{ include.app.description | escape }}</span>
+        </div>
+    </div>
+</div>

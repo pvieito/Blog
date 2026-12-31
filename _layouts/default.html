@@ -23,44 +23,7 @@
         <link rel="me" href="https://mastodon.social/@pvieito" />
         <link rel="me" href="https://www.youtube.com/@pvieito" />
 
-        <!-- Google Analytics -->
-        <script async src="//www.google-analytics.com/analytics.js"></script>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-6VBC2YFBCG"></script>
-        <script>
-            var urlParams = new URLSearchParams(window.location.search);
-            var utmSource = urlParams.get("utm_source");
-            var utmMedium = urlParams.get("utm_medium");
-            var utmCampaign = urlParams.get("utm_campaign");
-
-            if (utmCampaign) {
-                if (!utmSource) {
-                    utmSource = utmCampaign.split("-")[0];
-                }
-                if (!utmMedium) {
-                    utmMedium = utmCampaign;
-                }
-            }
-
-            // analytics.js
-            window.ga=window.ga||function(){(ga.q=ga.q||[]).push(arguments)};ga.l=+new Date;
-            ga("create", "UA-33067442-1", "auto");
-            ga("set", "campaignSource", utmSource);
-            ga("set", "campaignMedium", utmMedium);
-            ga("set", "campaignName", utmCampaign);
-            ga("send", "pageview");
-
-            // gtag.js
-            window.dataLayer = window.dataLayer || [];
-            function gtag() { dataLayer.push(arguments); }
-            gtag("js", new Date());
-            gtag("config", "G-6VBC2YFBCG", {
-                campaign: {
-                    source: utmSource,
-                    medium: utmMedium,
-                    name: utmCampaign,
-                }
-            });
-        </script>
+        {% include analytics.html %}
     </head>
     <body>
         <section id="wrapper">

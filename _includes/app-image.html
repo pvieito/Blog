@@ -1,0 +1,7 @@
+{%- assign image_app = include.app | default: page.slug -%}
+{%- capture path -%}{% include app-resource.html app=image_app name=include.name %}{%- endcapture -%}
+<picture>
+    <source srcset="{{ path }}.web.avif" type="image/avif">
+    <source srcset="{{ path }}.web.webp" type="image/webp">
+    <img src="{{ path }}.web.png" alt="{{ include.alt | escape }}"{% if include.width %} width="{{ include.width }}" height="{{ include.height }}"{% endif %}{% if include.loading %} loading="{{ include.loading }}"{% endif %}>
+</picture>

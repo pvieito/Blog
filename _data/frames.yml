@@ -1,0 +1,19 @@
+# The frames that present the images of an app, with the size of their images in pixels.
+mac-window:
+  width: 2000
+  height: 1300
+mac-window-group:
+  width: 2400
+  height: 1425
+mac-settings-window:
+  width: 1080
+  height: 1016
+iphone:
+  width: 720
+  height: 1565
+iphone-duo:
+  width: 1600
+  height: 1126
+ipad:
+  width: 1600
+  height: 1200

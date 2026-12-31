@@ -17,6 +17,13 @@ paginate: 4
 paginate_path: "/page/:num/"
 permalink: "/:year/:month/:title"
 
+# Apps
+app_store_provider: 111063803
+collections:
+  apps:
+    output: true
+    permalink: "/apps/:name"
+
 # Feed
 feed_limit: 25
 
@@ -28,6 +35,12 @@ defaults:
     values:
       lang: en
       layout: "post"
+  - scope:
+      path: ""
+      type: "apps"
+    values:
+      lang: en
+      layout: "app"
 
 # Build
 destination: "_site.nosync"

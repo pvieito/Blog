@@ -1,0 +1,5 @@
+{%- assign size = site.data.frames[include.frame] -%}
+{%- assign loading = include.loading | default: "lazy" -%}
+<div class="frame {{ include.frame }}">
+    {% include app-image.html name=include.name alt=include.alt width=size.width height=size.height loading=loading %}
+</div>

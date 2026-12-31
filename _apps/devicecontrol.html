@@ -1,0 +1,132 @@
+---
+# From the ball of the joystick in the icon:
+accent: "#D70A12"
+
+# Replaces the title and URL of the default action, which is the App Store:
+action:
+  title: Join the Beta on TestFlight
+  url: https://testflight.apple.com/join/tEtbFscJ
+---
+
+<header class="hero">
+    <div class="introduction">
+        {% include app-icon.html %}
+        <h1>DeviceControl</h1>
+        <p class="tagline">The command center for your network. Keep your computers, servers, and routers in one place, and open their terminal, screen, or web interface in one click.</p>
+        {% include app-action.html %}
+    </div>
+    <div class="frames">
+        {% include app-frame.html frame="mac-window-group" name="mac-overview" alt="DeviceControl on a Mac, with its devices, an SSH session, the screen of another Mac, and the saved identities." loading="eager" %}
+    </div>
+</header>
+
+<section class="feature">
+    <div class="text">
+        <h2>One place for each device</h2>
+        <p>A device keeps its addresses and services together. Give it a local name, an IP address, and a VPN address: DeviceControl uses the first one that responds, so you open it in the same way at home and away. Group your devices by network, such as home or office, and see at a glance which networks are active.</p>
+    </div>
+    <div class="frames">
+        {% include app-frame.html frame="mac-window" name="mac-device" alt="The addresses and services of a home server." %}
+        {% include app-frame.html frame="iphone" name="iphone-devices" alt="The devices of two networks on an iPhone." %}
+    </div>
+</section>
+
+<section class="feature">
+    <div class="frames">
+        {% include app-frame.html frame="iphone-duo" name="iphone-duo-ssh" alt="An SSH session on an iPhone Duo, with extra keys above the keyboard." %}
+    </div>
+    <div class="text">
+        <h2>A terminal on every screen</h2>
+        <p>The built-in SSH terminal adds the keys that a touch keyboard lacks: Control, Escape, Tab, arrows, and function keys. On a Mac, you can open Terminal, iTerm, or Ghostty instead.</p>
+    </div>
+</section>
+
+<section class="feature">
+    <div class="text">
+        <h2>The screen of any computer</h2>
+        <p>See and control a Mac, or a Windows or Linux computer with a VNC server. Use your finger as a trackpad, or touch the screen directly. Choose one display or see all of them, adapt the resolution, share the clipboard, send special keys, or hide the screen of the remote Mac.</p>
+    </div>
+    <div class="frames">
+        {% include app-frame.html frame="ipad" name="ipad-screen-sharing" alt="The screen of a Mac on an iPad." %}
+    </div>
+</section>
+
+<section class="feature">
+    <div class="frames">
+        {% include app-frame.html frame="mac-settings-window" name="mac-authentication" alt="Three identities and two keys in the settings of DeviceControl." %}
+    </div>
+    <div class="text">
+        <h2>Save each identity once</h2>
+        <p>An identity is a username with its password, SSH keys, or both. Save it once, use it on as many devices as you want, and change it in one place. Create new RSA, ECDSA, Ed25519, or ML‑DSA keys, or import your own, even if they are protected with a passphrase.</p>
+    </div>
+</section>
+
+<section class="feature">
+    <div class="text">
+        <h2>Add devices without typing</h2>
+        <p>Discover finds the devices on your local network and in your Tailscale accounts. Add one, and its services are already set up.</p>
+    </div>
+    <div class="frames">
+        {% include app-frame.html frame="mac-window" name="mac-discover" alt="Local and remote devices that DeviceControl found on the network." %}
+    </div>
+</section>
+
+<section class="details">
+    <h2>Made for the platform</h2>
+    <ul>
+        <li>
+            <h3>Native on each device</h3>
+            <p>The standard controls, menus, and shortcuts of macOS, iOS, and iPadOS, so there is nothing new to learn.</p>
+        </li>
+        <li>
+            <h3>Your favorite apps</h3>
+            <p>Open each service inside DeviceControl or in another app that supports it. You choose one for each type, or for a single service.</p>
+        </li>
+        <li>
+            <h3>Web interfaces</h3>
+            <p>Open the settings page of your router, network storage, or server without remembering its address.</p>
+        </li>
+        <li>
+            <h3>Sessions that wait for you</h3>
+            <p>Keep several sessions open and switch between them. They connect again when you return to the app, and on iPhone and iPad they can keep running for a limited time after you leave it.</p>
+        </li>
+        <li>
+            <h3>Command line on Mac</h3>
+            <p>Manage your devices from Terminal, scripts, or AI agents with the included <code>devicecontrol-cli</code>.</p>
+        </li>
+        <li>
+            <h3>iCloud, if you want it</h3>
+            <p>Sync your devices, networks, and identities with iCloud, or keep everything on one device.</p>
+        </li>
+        <li>
+            <h3>Passwords and keys in your Keychain</h3>
+            <p>Sync them with iCloud Keychain, which is end-to-end encrypted. You can also keep a single password or private key on one device.</p>
+        </li>
+        <li>
+            <h3>Host key verification</h3>
+            <p>DeviceControl asks before it trusts a new SSH server, and stops the connection if the key of the server changes.</p>
+        </li>
+        <li>
+            <h3>Post-quantum ready</h3>
+            <p>SSH connections use ML‑KEM when the server supports it, to protect them from future quantum computers. You can also sign in with post-quantum ML‑DSA keys.</p>
+        </li>
+        <li>
+            <h3>Privacy by design</h3>
+            <p>DeviceControl connects directly to your devices, without a server of its own, and does not collect any data.</p>
+        </li>
+    </ul>
+</section>
+
+<section class="feature">
+    {% include app-video.html name="icon" alt="The joystick of the icon moves in a circle while its panel changes from light to dark." %}
+    <div class="text">
+        <h2>Quality in every detail</h2>
+        <p>DeviceControl is designed to feel like a part of your Mac, iPhone, and iPad. It uses the standard controls, iCloud, and Keychain instead of replacing them, and it treats your privacy as a part of the design. Everything gets the same care, down to the icon.</p>
+    </div>
+</section>
+
+<section class="ending">
+    {% include app-icon.html %}
+    <h2>Try it with your own devices</h2>
+    {% include app-action.html %}
+</section>
