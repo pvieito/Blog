@@ -71,6 +71,32 @@ action:
     </div>
 </section>
 
+<section class="feature">
+    <div class="terminals">
+        <pre class="terminal" tabindex="0" role="region" aria-label="Example commands"><code><i># Add a server</i>
+<b>devicecontrol-cli</b> add-device --name "Build Server" \
+    --type server --addresses build.example.com \
+    --network Office --services ssh
+
+<i># Reach another server through it</i>
+<b>devicecontrol-cli</b> edit-service --device Database \
+    --service ssh --tunnel-device "Build Server" \
+    --tunnel-service ssh
+
+<i># See all the devices in the office</i>
+<b>devicecontrol-cli</b> list-devices --network Office</code></pre>
+        <pre class="terminal" tabindex="0" role="region" aria-label="Example with an AI agent"><code><i>&gt;</i> Add the servers in my SSH configuration
+  to DeviceControl, and group them by network.
+
+<i>Done! I added 8 servers to Home and Office.</i></code></pre>
+    </div>
+    <div class="text">
+        <h2>Automate your setup</h2>
+        <p>DeviceControl for Mac includes <code>devicecontrol-cli</code>, a command-line tool to manage your devices, services, networks, identities, and keys from Terminal or your own scripts.</p>
+        <p>AI agents can use it too. Just say what you want, and they write the commands for you.</p>
+    </div>
+</section>
+
 <section class="details">
     <h2>Made for the platform</h2>
     <ul>
@@ -80,19 +106,11 @@ action:
         </li>
         <li>
             <h3>Your favorite apps</h3>
-            <p>Open each service inside DeviceControl or in another app that supports it. You choose one for each type, or for a single service.</p>
-        </li>
-        <li>
-            <h3>Web interfaces</h3>
-            <p>Open the settings page of your router, network storage, or server without remembering its address.</p>
+            <p>Open each service, even the web interface of your router or server, inside DeviceControl or in another app that supports it.</p>
         </li>
         <li>
             <h3>Sessions that wait for you</h3>
             <p>Keep several sessions open and switch between them. They connect again when you return to the app, and on iPhone and iPad they can keep running for a limited time after you leave it.</p>
-        </li>
-        <li>
-            <h3>Command line on Mac</h3>
-            <p>Manage your devices from Terminal, scripts, or AI agents with the included <code>devicecontrol-cli</code>.</p>
         </li>
         <li>
             <h3>iCloud, if you want it</h3>

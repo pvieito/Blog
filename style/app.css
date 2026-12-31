@@ -265,6 +265,10 @@ nav {
         color: var(--secondary);
     }
 
+    .text code {
+        white-space: nowrap;
+    }
+
     video {
         width: 100%;
         border-radius: 22.5%;
@@ -273,6 +277,34 @@ nav {
 
 .hero:has(.frames) + .feature {
     padding-top: clamp(96px, 10vw, 150px);
+}
+
+/* Example commands */
+.terminal {
+    overflow-x: auto;
+    margin: 0;
+    padding: 26px 28px;
+    border-radius: 16px;
+    background: #161616;
+    box-shadow: 0 0 0 1px #4A4A4A, 0 24px 44px rgb(0 0 0 / 0.28);
+    color: #F2F2F2;
+    font: 15px/1.7 ui-monospace, "SF Mono", Menlo, monospace;
+
+    b {
+        color: #6AC4FF;
+        font-weight: 600;
+    }
+
+    i {
+        color: #A0A0A0;
+        font-style: normal;
+    }
+}
+
+.terminals {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
 }
 
 /* Details */
