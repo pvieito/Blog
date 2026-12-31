@@ -153,6 +153,9 @@ nav {
 
 /* Frames */
 .frame {
+    flex: none;
+    width: 100%;
+
     img {
         width: 100%;
     }
@@ -194,13 +197,32 @@ nav {
     }
 }
 
+/* Several frames stand in a row, in the order of the page */
 .frames {
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4%;
     container-type: inline-size;
+
+    .iphone:not(:only-child) {
+        --width: min(270px, 44cqw);
+    }
+
+    /* These widths give a phone and a larger device a similar height: */
+    &:has(.iphone-duo, .ipad) .iphone:not(:only-child) {
+        --width: 24cqw;
+    }
+
+    :is(.iphone-duo, .ipad):not(:only-child) {
+        --width: 72cqw;
+    }
 
     /* A phone stands beside the window, over its edge: */
     .mac-window:has(+ .iphone) {
         width: 86%;
+        margin-right: auto;
     }
 
     .mac-window + .iphone {
@@ -320,10 +342,6 @@ footer {
 
     .feature .text {
         order: -1;
-    }
-
-    .feature .frames > .iphone:only-child {
-        margin: 0 auto;
     }
 
     .hero {
