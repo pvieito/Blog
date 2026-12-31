@@ -358,25 +358,36 @@ action:
         {% include app-action.html %}
     </div>
     <div class="frames">
-        {% include app-frame.html frame="mac-window-group" name="mac-overview" alt="DeviceControl on a Mac, with its devices, an SSH session, the screen of another Mac, and the saved identities." loading="eager" %}
+        {% include app-frame.html frame="mac-window-group" name="mac-overview" alt="DeviceControl on a Mac, with its devices, an SSH session, and the screen of another Mac." loading="eager" %}
     </div>
 </header>
 
 <section class="feature">
     <div class="text">
         <h2>One place to rule them all</h2>
-        <p>Add your computers, servers, and routers yourself, or let Discover find them. Give each one a local name, an IP address, and a VPN address: DeviceControl uses the first one that responds, at home and away. Group them by network, and see at a glance which networks are active.</p>
-        <p>Then add the services that you use on each one. They open right inside DeviceControl, with an advanced SSH terminal, Screen Sharing, and a web browser built in. Prefer another app? Open them in your default one, or choose a specific one on your Mac, such as Ghostty or Safari.</p>
-        <p>You can even add several services of the same type to a device, each with its own port, identity, and app.</p>
+        <p>Add your computers, servers, and routers yourself, or let Discover find them. Group them by network, and see at a glance which networks are active.</p>
+        <p>Give each device a local name, an IP address, and a VPN address: DeviceControl uses the first one that responds, at home and away.</p>
+    </div>
+    <div class="frames">
+        {% include app-frame.html frame="mac-window" name="mac-devices" alt="The devices of two networks on a Mac." %}
+        {% include app-frame.html frame="iphone" name="iphone-devices" alt="The same devices on an iPhone." %}
+    </div>
+</section>
+
+<section class="feature">
+    <div class="frames">
+        {% include app-frame.html frame="mac-window" name="mac-device" alt="The addresses and services of a home server on a Mac." %}
+        {% include app-frame.html frame="iphone" name="iphone-device" alt="The same server on an iPhone." %}
+    </div>
+    <div class="text">
+        <h2>Every service, one click away</h2>
+        <p>Add the services that you use on each device. They open right inside DeviceControl, with an advanced SSH terminal, Screen Sharing, and a web browser built in.</p>
+        <p>Prefer another app? Open them in your default one, or choose a specific one on your Mac, such as Ghostty or Safari. You can even add several services of the same type, each with its own port, identity, and app.</p>
         <ul class="services">
             <li>{% include app-image.html name="service-web-interface" alt="" width="108" height="108" loading="lazy" %}Web Interface</li>
             <li>{% include app-image.html name="service-ssh" alt="" width="108" height="108" loading="lazy" %}SSH</li>
             <li>{% include app-image.html name="service-screen-sharing" alt="" width="108" height="108" loading="lazy" %}Screen Sharing</li>
         </ul>
-    </div>
-    <div class="frames">
-        {% include app-frame.html frame="mac-window" name="mac-device" alt="The addresses and services of a home server." %}
-        {% include app-frame.html frame="iphone" name="iphone-devices" alt="The devices of two networks on an iPhone." %}
     </div>
 </section>
 
