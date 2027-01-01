@@ -1,0 +1,1515 @@
+---
+# From the yellow background of the icon:
+accent: "#FFB10A"
+---
+
+<style>
+    .button {
+        color: #000000;
+    }
+
+    .hero {
+        padding-inline: 0;
+        overflow-x: clip;
+    }
+
+    .introduction {
+        padding-inline: var(--gutter);
+    }
+
+    {% assign lamps = "lamp,ceiling,strip,counter,bedside,desk,garden" | split: "," %}
+    {%- for lamp in lamps %}
+    @property --{{ lamp }}-color { syntax: "<color>"; inherits: true; initial-value: #000000; }
+    {%- endfor %}
+
+    /* Each light of the house has its own image, and they are added like real light: */
+    .house {
+        --light: 0.8s ease;
+
+        position: absolute;
+        inset: 0;
+        container-type: inline-size;
+        isolation: isolate;
+        overflow: hidden;
+        background: #05070F;
+        color: #FFFFFF;
+        user-select: none;
+        transition: {% for lamp in lamps %}--{{ lamp }}-color var(--light){% unless forloop.last %}, {% endunless %}{% endfor %};
+    }
+
+    /* It ends behind the trees, so its color cannot show at the lower edge of the house: */
+    .sky {
+        position: absolute;
+        inset: 0 0 38%;
+        transition: opacity 1.4s ease;
+
+        &.evening { opacity: var(--evening); background: linear-gradient(#10183A, #3B3764 55%, #A8606A 94%, #B06864); }
+        &.morning { opacity: var(--day); background: linear-gradient(#7DB4E6, #CFE3F0); }
+        &.night { background: linear-gradient(#03050E, #101933); }
+    }
+
+    .light {
+        position: absolute;
+        inset: 0;
+        background-color: #000000;
+        background-size: 100% 100%;
+        transition: opacity var(--light);
+    }
+
+    /* The images pass over the edge, and the scene cuts them all together: */
+    .house > .light {
+        inset: -1px;
+    }
+
+    .light:is(.moon, .day) {
+        background-image: var(--image);
+    }
+
+    /* Over black, a lamp adds nothing until its image is ready: */
+    .light:not(.moon, .day) {
+        background-image: linear-gradient(var(--tint), var(--tint)), var(--image);
+        background-blend-mode: multiply, normal;
+        mix-blend-mode: plus-lighter;
+    }
+
+    .light:is(.moon, .day) { background-color: transparent; }
+    .moon { filter: brightness(calc(0.95 + 0.25 * var(--evening))); }
+    .day { opacity: var(--day); transition-duration: 1.4s; }
+    .lamp { --tint: var(--lamp-color); opacity: var(--lamp); }
+    .ceiling { --tint: var(--ceiling-color); opacity: var(--ceiling); }
+    .strip { --tint: var(--strip-color); opacity: var(--strip); }
+    .counter { --tint: var(--counter-color); opacity: var(--counter); }
+    .bedside { --tint: var(--bedside-color); opacity: var(--bedside); }
+    .desk { --tint: var(--desk-color); opacity: var(--desk); }
+    .garden { --tint: var(--garden-color); opacity: var(--garden); }
+
+    .blinds {
+        position: absolute;
+        overflow: hidden;
+        isolation: isolate;
+        clip-path: inset(0 0 calc(var(--open) * 94%) 0);
+        transition: clip-path 1.2s ease;
+
+        &.living { left: 18.84%; top: 54.2%; width: 9.1%; height: 12.64%; --open: var(--living-open); }
+        &.bedroom { left: 18.84%; top: 28.7%; width: 6.1%; height: 11.74%; --open: var(--bedroom-open); }
+    }
+
+    {% assign lights = "moon,day,lamp,ceiling,strip,counter,bedside,desk,garden" | split: "," %}
+    {%- for light in lights %}
+    {%- capture image %}{% include app-resource.html app=page.slug name="house-" %}{{ light }}{% endcapture %}
+    .house > .{{ light }} { --image: image-set(url("{{ image }}.web.avif") type("image/avif"), url("{{ image }}.web.webp") type("image/webp")); }
+    {%- endfor %}
+    {%- assign lights = "living-moon,living-day,living-lamp,living-ceiling,living-strip,bedroom-moon,bedroom-day,bedroom-bedside" | split: "," %}
+    {%- for name in lights %}
+    {%- assign parts = name | split: "-" %}
+    {%- capture image %}{% include app-resource.html app=page.slug name="blinds-" %}{{ name }}{% endcapture %}
+    .blinds.{{ parts[0] }} > .{{ parts[1] }} { --image: image-set(url("{{ image }}.web.avif") type("image/avif"), url("{{ image }}.web.webp") type("image/webp")); }
+    {%- endfor %}
+
+    .thermostat {
+        position: absolute;
+        left: 36.93%;
+        top: 58.6%;
+        width: 1.24%;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: #17181C;
+        box-shadow: inset 0 0 0 0.16cqw #FF9F45;
+    }
+
+    /* The items of the home, over the house: */
+    .pin {
+        --size: 13px;
+
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: 44px;
+        height: 44px;
+        translate: -50% -50%;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #FFFFFF;
+        font: inherit;
+        font-size: 12px;
+        line-height: 1.25;
+        text-align: left;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: calc(50% - var(--size) / 2);
+            border: 2px solid #FFFFFF;
+            border-radius: 50%;
+            box-shadow: 0 1px 5px rgb(0 0 0 / 0.6);
+            opacity: 0;
+            transition: opacity 0.25s, background-color 0.25s;
+        }
+
+        span {
+            position: absolute;
+            left: 50%;
+            bottom: 31px;
+            translate: -50% 0;
+            padding: 5px 10px 6px;
+            border-radius: 9px;
+            background: rgb(20 20 22 / 0.88);
+            box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 6px 18px rgb(0 0 0 / 0.4);
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s, visibility 0.25s;
+        }
+
+        b {
+            display: block;
+            font-weight: 600;
+        }
+
+        small {
+            font-size: inherit;
+            color: #C4C4C8;
+        }
+
+        &.below span { bottom: auto; top: 31px; }
+        &.left span { left: auto; right: 31px; bottom: 50%; translate: 0 50%; }
+        &.right span { left: 31px; bottom: 50%; translate: 0 50%; }
+
+        &.found {
+            z-index: 1;
+
+            &::before { opacity: 1; background: var(--accent); }
+            span { opacity: 1; visibility: visible; }
+        }
+    }
+
+    button.pin {
+        cursor: pointer;
+
+        &:not(.found)::before {
+            opacity: 0.55;
+            background: rgb(0 0 0 / 0.4);
+        }
+
+        &:is(:hover, :focus-visible) {
+            z-index: 2;
+
+            &::before { opacity: 1; }
+            span { opacity: 1; visibility: visible; }
+        }
+    }
+
+    /* The house and the automation that runs on it: */
+    .stage {
+        position: relative;
+        width: min(1360px, calc(100vw - 48px));
+        margin: clamp(36px, 5vw, 64px) auto 0;
+        overflow: hidden;
+        border-radius: 26px;
+        background: #05070F;
+        box-shadow: 0 0 0 1px light-dark(transparent, #333333), 0 30px 60px rgb(0 0 0 / 0.26);
+
+        @media (min-width: 1001px) {
+            aspect-ratio: 16 / 9;
+            min-height: 660px;
+            width: min(1360px, calc(100vw - 48px));
+        }
+    }
+
+    .console {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px;
+        color: #FFFFFF;
+        font-size: 15px;
+        line-height: 1.35;
+
+        @media (min-width: 1001px) {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            max-height: calc(100% - 40px);
+            width: 29%;
+            border-radius: 20px;
+            background: rgb(24 24 27 / 0.82);
+            box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 18px 44px rgb(0 0 0 / 0.36);
+            backdrop-filter: blur(24px) saturate(1.4);
+        }
+
+        button {
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+    }
+
+    /* One switch for all the examples of the page: */
+    .view {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 3px;
+        border-radius: 11px;
+        background: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.11));
+        font-size: 15px;
+        line-height: 1.35;
+
+        :is(.console, .search) & {
+            color-scheme: dark;
+        }
+
+        button {
+            padding: 6px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: none;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+
+            &[aria-pressed="true"] {
+                background: light-dark(#FFFFFF, rgb(255 255 255 / 0.22));
+                font-weight: 600;
+            }
+        }
+    }
+
+    [data-mode="shortcut"] [data-panel="terminal"], [data-mode="terminal"] [data-panel="shortcut"] {
+        display: none !important;
+    }
+
+    .automations {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 12px;
+            border: 0;
+            border-radius: 12px;
+            background: rgb(255 255 255 / 0.11);
+            text-align: left;
+
+            &:hover {
+                background: rgb(255 255 255 / 0.19);
+            }
+
+            &[aria-pressed="true"] {
+                background: var(--accent);
+                color: #000000;
+                font-weight: 600;
+            }
+
+            &::before {
+                content: "";
+                flex: none;
+                width: 9px;
+                height: 11px;
+                background: currentColor;
+                clip-path: polygon(0 0, 100% 50%, 0 100%);
+            }
+        }
+    }
+
+    .panel {
+        overflow-y: auto;
+        scrollbar-width: none;
+        margin: -3px;
+        padding: 3px;
+
+        &[data-panel="terminal"] {
+            display: flex;
+            max-height: 400px;
+        }
+
+        @media (max-width: 1000px) {
+            flex: none;
+            max-height: 400px;
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .step {
+        position: relative;
+        padding: 11px 14px 5px;
+        border-radius: 14px;
+        background: light-dark(#FFFFFF, #2C2C2E);
+        box-shadow: 0 0 0 0 var(--accent);
+        color: light-dark(#1D1D1F, #F2F2F2);
+        transition: box-shadow 0.25s;
+
+        & + & {
+            margin-top: 14px;
+
+            &::before {
+                content: "";
+                position: absolute;
+                bottom: 100%;
+                left: 50%;
+                width: 2px;
+                height: 14px;
+                background: rgb(255 255 255 / 0.4);
+            }
+        }
+
+        &.running {
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+
+        h3 {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding-bottom: 8px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        img {
+            width: 22px;
+        }
+
+        output {
+            margin-left: auto;
+            font-weight: 400;
+            color: var(--secondary);
+        }
+
+        dl {
+            margin: 0;
+        }
+
+        dl div {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 6px 0;
+            border-top: 1px solid light-dark(#E2E2E5, #444447);
+        }
+
+        dd {
+            margin: 0;
+            color: light-dark(#007AFF, #0A84FF);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .result {
+            padding: 1px 7px 2px;
+            border-radius: 6px;
+            background: light-dark(#E6F2FF, #17324F);
+            font-weight: 500;
+        }
+    }
+
+    .panel .terminal {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: rgb(0 0 0 / 0.62);
+        box-shadow: none;
+        font-size: 12px;
+        line-height: 1.55;
+        white-space: pre;
+        overflow: hidden;
+
+        code {
+            flex: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .log {
+            flex: 0 1 auto;
+            min-height: 5em;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #3A3A3C;
+            overflow-y: auto;
+            scrollbar-width: none;
+            color: #A9A9A9;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+
+            &:empty {
+                display: none;
+            }
+        }
+    }
+
+    .hint {
+        margin: 20px var(--gutter) 0;
+        font-size: 15px;
+        text-align: center;
+        color: var(--secondary);
+    }
+
+    /* On a small screen, the house fills the width and the automation goes below it: */
+    .view-of-house {
+        @media (max-width: 1000px) {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1.3;
+
+            .house {
+                inset: 0 auto auto 0;
+                width: 140%;
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        @media (min-width: 1001px) {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 round 26px);
+
+            .house {
+                inset: 0 auto auto 0;
+                min-width: 100%;
+                height: 100%;
+                aspect-ratio: 16 / 9;
+            }
+        }
+    }
+
+    @media (max-width: 800px) {
+        .stage {
+            width: 100%;
+            border-radius: 0;
+        }
+
+        .pin {
+            --size: 11px;
+
+            width: 36px;
+            height: 36px;
+            font-size: 10px;
+
+            span {
+                bottom: 25px;
+                padding: 2px 6px 3px;
+                border-radius: 6px;
+            }
+
+            &.below span { top: 25px; }
+            &.left span { right: 25px; }
+            &.right span { left: 25px; }
+        }
+
+        .pin small {
+            display: none;
+        }
+    }
+
+    /* The search: */
+    .search {
+        padding: clamp(64px, 8vw, 120px) 0 clamp(40px, 5vw, 72px);
+        background: #000000;
+        color: #FFFFFF;
+        text-align: center;
+
+        > h2, > p {
+            margin-inline: var(--gutter);
+        }
+
+        > p {
+            max-width: 34em;
+            margin: 16px auto 0;
+            padding-inline: 24px;
+            color: #A9A9A9;
+        }
+
+        .searches {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: clamp(28px, 4vw, 44px) 24px 0;
+        }
+
+        .searches button {
+            padding: 9px 18px;
+            border: 1px solid #4D4D4D;
+            border-radius: 100px;
+            background: none;
+            color: #FFFFFF;
+            font: inherit;
+            font-size: 16px;
+            cursor: pointer;
+
+            &:hover {
+                border-color: #FFFFFF;
+            }
+
+            &[aria-pressed="true"] {
+                border-color: var(--accent);
+                background: var(--accent);
+                color: #000000;
+            }
+        }
+
+        .view {
+            width: min(320px, calc(100% - 48px));
+            margin: clamp(28px, 4vw, 44px) auto 0;
+        }
+
+        .found {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+            gap: 24px;
+            width: min(980px, calc(100% - 48px));
+            margin: 28px auto 0;
+            text-align: left;
+
+            @media (max-width: 800px) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .results {
+            padding: 11px 18px 5px;
+            border-radius: 14px;
+            background: #1F1F21;
+            font-size: 16px;
+            line-height: 1.35;
+
+            @media (min-width: 801px) {
+                min-height: 312px;
+            }
+
+            h3 {
+                display: flex;
+                justify-content: space-between;
+                padding-bottom: 10px;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            output {
+                font-weight: 400;
+                color: #A9A9A9;
+            }
+
+            ul {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            li {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 0 14px;
+                padding: 10px 0;
+                border-top: 1px solid #3A3A3C;
+            }
+
+            span {
+                color: #A9A9A9;
+            }
+
+            small {
+                margin-left: 8px;
+                font-size: 14px;
+                color: #8E8E93;
+            }
+        }
+    }
+
+    /* The same example, as a shortcut or as a command: */
+    :is(.search, .advanced) {
+        .step {
+            padding: 14px 18px 8px;
+            color-scheme: dark;
+            background: #1F1F21;
+            color: #F2F2F2;
+            font-size: 16px;
+            line-height: 1.35;
+
+            h3 { font-size: 16px; }
+            img { width: 26px; margin: 0; }
+            dl div { border-color: #3A3A3C; padding: 9px 0; }
+        }
+
+        .example .terminal {
+            padding: 18px 20px;
+            box-shadow: 0 0 0 1px #333333;
+            font-size: 14px;
+        }
+    }
+
+    .step .on {
+        display: block;
+        width: 40px;
+        height: 22px;
+        border-radius: 22px;
+        background: radial-gradient(circle at 29px 50%, #FFFFFF 9px, #34C759 9.5px);
+    }
+
+    .advanced .heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .feature + .advanced {
+        padding-top: 0;
+
+        ul { margin-top: 0; }
+    }
+
+    .advanced .properties {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: clamp(28px, 5vw, 64px);
+        padding-bottom: clamp(24px, 3vw, 36px);
+
+        .example {
+            width: 100%;
+
+            @media (min-width: 801px) {
+                min-height: 330px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .controls {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 24px;
+        width: 100%;
+
+        label {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            font-size: 16px;
+            transition: color 0.2s;
+
+            &:not(.selected) {
+                color: #8E8E93;
+
+                input {
+                    background: linear-gradient(90deg, #6A6A6E var(--fill), #3A3A3C var(--fill));
+
+                    &::-webkit-slider-thumb { background: #A9A9AD; }
+                    &::-moz-range-thumb { background: #A9A9AD; }
+                }
+            }
+        }
+
+        .selected output {
+            color: var(--accent);
+        }
+
+        output {
+            color: #A9A9A9;
+            font-variant-numeric: tabular-nums;
+        }
+
+        input {
+            grid-column: 1 / -1;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            margin: 5px 0;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--accent) var(--fill), #3A3A3C var(--fill));
+            cursor: pointer;
+
+            &::-webkit-slider-thumb {
+                appearance: none;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: #FFFFFF;
+                box-shadow: 0 2px 7px rgb(0 0 0 / 0.5);
+            }
+
+            &::-moz-range-thumb {
+                width: 24px;
+                height: 24px;
+                border: 0;
+                border-radius: 50%;
+                background: #FFFFFF;
+            }
+        }
+
+        .selected .hue {
+            background: linear-gradient(90deg in hsl longer hue, hsl(0 90% 58%), hsl(360 90% 58%));
+        }
+    }
+
+    .advanced .code {
+        flex: 1 0 auto;
+        align-items: stretch;
+        height: auto;
+
+        .terminal {
+            flex: 1;
+            border-radius: 16px 16px 0 0;
+            box-shadow: 0 0 0 1px #333333;
+            font-size: 13px;
+            overflow: hidden;
+
+            i {
+                display: block;
+                white-space: pre-wrap;
+            }
+        }
+    }
+
+    .readings {
+        display: grid !important;
+        flex: 1 !important;
+        height: auto !important;
+        padding-bottom: 36px;
+        grid-template-columns: 1fr 1fr;
+        align-content: center;
+        gap: 34px 20px;
+        margin-bottom: 0;
+
+        dt {
+            color: #A9A9A9;
+            font-size: 16px;
+        }
+
+        dd {
+            margin: 0;
+            font-size: clamp(36px, 4.4vw, 56px);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+        }
+
+        small {
+            margin-left: 4px;
+            font-size: 0.42em;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: #A9A9A9;
+        }
+    }
+
+    .advanced .primary {
+        justify-content: center;
+
+        .example { width: min(360px, 100%); }
+    }
+
+    .terminals {
+        min-width: 0;
+
+        .terminal {
+            font-size: 14px;
+        }
+
+        .conversation {
+            white-space: pre-wrap;
+        }
+    }
+
+    @media (max-width: 1000px) {
+        .advanced .code .terminal {
+            font-size: 11px;
+        }
+    }
+
+    @media (max-width: 800px) {
+        :is(.search, .advanced) .example .terminal, .advanced .code .terminal, .terminals .terminal:not(.conversation) {
+            padding-inline: 14px;
+            font-size: 11px;
+        }
+
+        :is(.search, .advanced) .step {
+            padding-inline: 14px;
+            font-size: 15px;
+        }
+
+        .advanced .primary {
+            height: auto;
+            padding-bottom: 28px;
+        }
+
+        .advanced .code .data {
+            font-size: 10px;
+        }
+    }
+
+    /* The captures have the appearance of the system: */
+    .appearance {
+        @media (prefers-color-scheme: light) {
+            .dark { display: none; }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .light-mode { display: none; }
+        }
+    }
+
+    .examples {
+        .window {
+            flex: none;
+            width: min(462px, 54cqw);
+            filter: drop-shadow(0 24px 38px rgb(0 0 0 / 0.30));
+
+            img { width: 100%; }
+        }
+
+        .frame.iphone {
+            --width: min(300px, 36cqw);
+        }
+    }
+
+    /* On a small screen, one readable image instead of two small ones: */
+    @media (max-width: 800px) {
+        .feature .frames .frame.iphone {
+            --width: min(300px, 84cqw);
+        }
+
+        .feature .frames .frame.iphone:first-child, .examples .frames .frame.iphone {
+            display: none;
+        }
+
+        .examples .window {
+            width: min(420px, 100%);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .house, .house *, .step {
+            transition: none !important;
+        }
+    }
+</style>
+
+{% capture view %}<div class="view" role="group" aria-label="Show the examples in"><button type="button" data-view="shortcut" aria-pressed="true">Shortcuts</button><button type="button" data-view="terminal" aria-pressed="false">Command Line</button></div>{% endcapture %}
+
+<header class="hero">
+    <div class="introduction">
+        {% include app-icon.html %}
+        <h1>HomeBot</h1>
+        <p class="tagline">Automate your HomeKit home with Shortcuts and the command line. Find the items you need, and change them all at once.</p>
+        {% include app-action.html %}
+    </div>
+    <div class="stage">
+        <div class="view-of-house">
+            <div class="house" id="house" role="group" aria-label="A house that reacts to the automations"></div>
+        </div>
+        <div class="console">
+            {{ view }}
+            <div class="automations" role="group" aria-label="Example automations">
+                <button type="button" data-automation="good-morning" aria-pressed="false">Good Morning</button>
+                <button type="button" data-automation="movie-time" aria-pressed="true">Movie Time</button>
+                <button type="button" data-automation="good-night" aria-pressed="false">Good Night</button>
+                <button type="button" data-automation="dim" aria-pressed="false">Dim the Room</button>
+                <button type="button" data-automation="color" aria-pressed="false">Color the Lights</button>
+                <button type="button" data-automation="blinds" aria-pressed="false">Close the Blinds</button>
+            </div>
+            <div class="panel" data-panel="shortcut"></div>
+            <div class="panel" data-panel="terminal"><pre class="terminal"><code></code><samp class="log"></samp></pre></div>
+        </div>
+    </div>
+    <p class="hint">Run an automation, or select a light in the house.</p>
+</header>
+
+<template id="step">
+    <div class="step">
+        <h3>{% include app-image.html name="icon" alt="" width="512" height="512" %}<span></span><output></output></h3>
+        <dl></dl>
+    </div>
+</template>
+
+<section class="search">
+    <h2>Find exactly what you need</h2>
+    <p>Search by name, room, type, or status, by what an item can do, or by what you can change in it. Then use the results in the next step.</p>
+    <div class="searches" role="group" aria-label="Example searches">
+        <button type="button" data-search="living" aria-pressed="true">Lights in the Living Room</button>
+        <button type="button" data-search="active" aria-pressed="false">Everything That Is On</button>
+        <button type="button" data-search="sensors" aria-pressed="false">All the Sensors</button>
+        <button type="button" data-search="color" aria-pressed="false">Lights with Color</button>
+        <button type="button" data-search="bedroom" aria-pressed="false">The Bedroom</button>
+    </div>
+    {{ view }}
+    <div class="found">
+        <div class="example">
+            <div data-panel="shortcut"></div>
+            <pre class="terminal" data-panel="terminal"><code></code></pre>
+        </div>
+        <div class="results" aria-live="polite">
+            <h3>Home Items <output></output></h3>
+            <ul></ul>
+        </div>
+    </div>
+</section>
+
+<section class="advanced">
+    <div class="heading">
+        <h2>Control every detail</h2>
+        {{ view }}
+    </div>
+    <ul>
+        <li class="wide">
+            <h3>More than on and off</h3>
+            <p>Set the brightness and color of your lights, the target of your thermostats, the position of your blinds, the speed of your fans, and more.</p>
+            <div class="art properties">
+                <div class="controls">
+                    <label>Light Brightness <output></output><input type="range" min="0" max="100" value="70" data-property="light-brightness"></label>
+                    <label>Light Hue <output></output><input class="hue" type="range" min="0" max="360" value="28" data-property="light-hue"></label>
+                    <label>Target Position <output></output><input type="range" min="0" max="100" value="60" data-property="target-position"></label>
+                    <label>Target Temperature <output></output><input type="range" min="10" max="30" step="0.5" value="21" data-property="target-temperature"></label>
+                </div>
+                <div class="example">
+                    <div data-panel="shortcut"></div>
+                    <pre class="terminal" data-panel="terminal"><code></code></pre>
+                </div>
+            </div>
+        </li>
+        <li>
+            <h3>Read your sensors</h3>
+            <p>Use the readings of your home in your automations, from the temperature to the power of an outlet.</p>
+            <dl class="art readings">
+                <div><dt>Temperature</dt><dd>21.5<small>°C</small></dd></div>
+                <div><dt>Humidity</dt><dd>47<small>%</small></dd></div>
+                <div><dt>Carbon dioxide</dt><dd>612<small>ppm</small></dd></div>
+                <div><dt>Power</dt><dd>860<small>W</small></dd></div>
+            </dl>
+        </li>
+        <li>
+            <h3>The right home, every time</h3>
+            <p>Set your primary home by hand or in an automation. HomeBot shares it with HomeControl and with all your devices.</p>
+            <div class="art primary">
+                <div class="example">
+                    <div data-panel="shortcut">
+                        <div class="step"><h3>{% include app-image.html name="icon" alt="" width="512" height="512" %}Get Home Items</h3><dl><div><dt>Item Type</dt><dd>Home</dd></div><div><dt>Item Name</dt><dd>Beach House</dd></div></dl></div>
+                        <div class="step"><h3>{% include app-image.html name="icon" alt="" width="512" height="512" %}Run Home Action</h3><dl><div><dt>Action Type</dt><dd>Set Primary Home</dd></div><div><dt>Home Items</dt><dd><span class="result">Get Home Items</span></dd></div></dl></div>
+                    </div>
+                    <pre class="terminal" data-panel="terminal"><code><b>homebot-cli</b> run-home-action \
+  --item-type home \
+  --item-name 'Beach House' \
+  --action-type set-primary-home</code></pre>
+                </div>
+            </div>
+        </li>
+    </ul>
+</section>
+
+<section class="feature appearance">
+    <div class="text">
+        <h2>Two actions, endless shortcuts</h2>
+        <p>Get Home Items finds what you need in your home. Run Home Action changes it. Join them with any other action in Shortcuts to build your own automations.</p>
+        <p>Choose from a list, ask for a value, repeat with each room, or run everything at a time of the day.</p>
+    </div>
+    <div class="frames light-mode">
+        {% include app-frame.html frame="iphone" name="iphone-editor-light" alt="A shortcut on an iPhone where Get Home Items finds the thermostats." %}
+        {% include app-frame.html frame="iphone" name="iphone-action-light" alt="The same shortcut, where Run Home Action changes their temperature." %}
+    </div>
+    <div class="frames dark">
+        {% include app-frame.html frame="iphone" name="iphone-editor-dark" alt="A shortcut on an iPhone where Get Home Items finds the thermostats." %}
+        {% include app-frame.html frame="iphone" name="iphone-action-dark" alt="The same shortcut, where Run Home Action changes their temperature." %}
+    </div>
+</section>
+
+<section class="feature appearance examples">
+    <div class="frames light-mode">
+        <div class="window">{% include app-image.html name="mac-examples-light" alt="HomeBot on a Mac, with its list of example shortcuts." width="924" height="1464" loading="lazy" %}</div>
+        {% include app-frame.html frame="iphone" name="iphone-scenes-light" alt="An example shortcut on an iPhone that asks which scenes to run." %}
+    </div>
+    <div class="frames dark">
+        <div class="window">{% include app-image.html name="mac-examples-dark" alt="HomeBot on a Mac, with its list of example shortcuts." width="924" height="1464" loading="lazy" %}</div>
+        {% include app-frame.html frame="iphone" name="iphone-scenes-dark" alt="An example shortcut on an iPhone that asks which scenes to run." %}
+    </div>
+    <div class="text">
+        <h2>Start from an example</h2>
+        <p>Run several scenes together, switch all the lights in a room, take your lights through the rainbow, or save the status of your home to a file.</p>
+        <p>HomeBot includes shortcuts for all of this. Add one and try it, then open it to see how it works and make it yours.</p>
+    </div>
+</section>
+
+<section class="feature">
+    <div class="text">
+        <h2>For your scripts and your agents</h2>
+        <p>HomeBot for Mac includes <code>homebot-cli</code>, a command-line tool to use your home from Terminal and your own scripts.</p>
+        <p>AI agents can use it too. Tell them what you want, and they find the items and write the commands.</p>
+        <p><a href="{% post_url 2026-09-11-homebot-cli-automation %}">Get started with the command line</a></p>
+    </div>
+    <div class="terminals">
+        <pre class="terminal" tabindex="0" role="region" aria-label="Example script"><code><i># Close the blinds when the bedroom is warm</i>
+temperature=$(<b>homebot-cli</b> get-home-items \
+  --room-name Bedroom \
+  --item-name Temperature --json |
+  jq '.[0].temperature_sensor_measurement')
+
+if (( $(bc &lt;&lt;&lt; "$temperature > 25") )); then
+  <b>homebot-cli</b> run-home-action \
+    --room-name Bedroom \
+    --item-name Blinds \
+    --action-type change-device-property \
+    --property-type target-position \
+    --property-value 0
+fi</code></pre>
+        <pre class="terminal conversation"><code><i>&gt;</i> Which lights are on in the living room? Set them to 30%.
+
+<i>The Floor Lamp and the Light Strip were on. Both are now at 30%.</i></code></pre>
+    </div>
+</section>
+
+<section class="advanced">
+    <ul>
+        <li>
+            <h3>Check it first</h3>
+            <p>Add <code>--dry-run</code> to see which items a command would change, without changing them.</p>
+            <div class="art code"><pre class="terminal"><code><b>homebot-cli</b> run-home-action \
+  --dry-run \
+  --room-name 'Living Room' \
+  --item-service-type lightbulb \
+  --item-is-active true \
+  --action-type \
+    change-device-property \
+  --property-type light-brightness \
+  --property-value 30
+<i>
+[*] Dry Run: Executed action “change-device-property” (property: “light-brightness”, value: “30”) on item “Floor Lamp” (home: “Home”, identifier: …).
+[*] Dry Run: Executed action “change-device-property” (property: “light-brightness”, value: “30”) on item “Light Strip” (home: “Home”, identifier: …).</i></code></pre></div>
+        </li>
+        <li>
+            <h3>Data for your scripts</h3>
+            <p>Add <code>--json</code> to get every item with its details, ready for any other tool.</p>
+            <div class="art code"><pre class="terminal data"><code><b>homebot-cli</b> get-home-items \
+  --room-name Bedroom \
+  --item-name Temperature \
+  --json
+<i>
+[
+  {
+    "home_name" : "Home",
+    "item_is_reachable" : true,
+    "item_is_sensor" : true,
+    "item_name" : "Temperature",
+    "room_name" : "Bedroom",
+    "temperature_sensor_measurement" : 19.5
+  }
+]</i></code></pre></div>
+        </li>
+    </ul>
+</section>
+
+<section class="details">
+    <h2>Made for HomeKit</h2>
+    <ul>
+        <li>
+            <h3>Your devices</h3>
+            <p>Lights, outlets, switches, thermostats, heaters, humidifiers, fans, air purifiers, locks, doors, garage doors, windows, blinds, faucets, valves, and irrigation systems.</p>
+        </li>
+        <li>
+            <h3>Your sensors</h3>
+            <p>Temperature, humidity, air quality, carbon dioxide, carbon monoxide, light, contact, motion, occupancy, smoke, and leaks.</p>
+        </li>
+        <li>
+            <h3>Everything at once</h3>
+            <p>One action can change all the items that you find. If one fails, HomeBot still tries the others and tells you at the end.</p>
+        </li>
+        <li>
+            <h3>Scenes and groups</h3>
+            <p>Run, activate, or deactivate your scenes, and control your device groups in the same way as a single device.</p>
+        </li>
+        <li>
+            <h3>Protected command line</h3>
+            <p>The commands only work with the automation token that you find in the app. You can create a new one at any time.</p>
+        </li>
+        <li>
+            <h3>Privacy by design</h3>
+            <p>HomeBot works on your device. It does not collect any information about you or your home.</p>
+        </li>
+    </ul>
+</section>
+
+<section class="ending">
+    {% include app-icon.html %}
+    <h2>Put your home to work</h2>
+    {% include app-action.html %}
+</section>
+
+<script>
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const wait = time => new Promise(resolve => setTimeout(resolve, reducedMotion.matches ? 0 : time));
+    const warm = { hue: 32, saturation: 58 };
+
+    const items = {
+        lamp: { name: "Floor Lamp", room: "Living Room", x: 30.3, y: 62.6, color: true },
+        ceiling: { name: "Ceiling Light", room: "Living Room", x: 21.6, y: 58.2, side: "left" },
+        strip: { name: "Light Strip", room: "Living Room", x: 36.9, y: 66, side: "below", color: true },
+        counter: { name: "Counter Lights", room: "Kitchen", x: 49, y: 61.1 },
+        bedside: { name: "Bedside Lamp", room: "Bedroom", x: 25, y: 40.8, side: "right", color: true },
+        desk: { name: "Desk Lamp", room: "Office", x: 47.6, y: 37.2, color: true },
+        garden: { name: "Garden Lights", room: "Garden", x: 67.1, y: 93.4, side: "left" },
+        "living-blinds": { name: "Blinds", room: "Living Room", type: "window-covering", x: 19.8, y: 65.2, side: "below" },
+        "bedroom-blinds": { name: "Blinds", room: "Bedroom", type: "window-covering", x: 21.9, y: 33 },
+        coffee: { name: "Coffee Maker", room: "Kitchen", type: "outlet", x: 51.7, y: 65, side: "below" },
+        door: { name: "Front Door", room: "Entrance", type: "lock-mechanism", x: 55.3, y: 64.6, side: "right" },
+        purifier: { name: "Air Purifier", room: "Office", type: "air-purifier", x: 53.3, y: 45.2, side: "right" },
+        thermostat: { name: "Thermostat", room: "Living Room", type: "thermostat", x: 36.9, y: 55.9 },
+        temperature: { name: "Temperature", room: "Bedroom", status: "19.5 °C", sensor: true, x: 34.6, y: 36.2 },
+        humidity: { name: "Humidity", room: "Living Room", status: "47%", sensor: true, x: 15.6, y: 70 },
+        leak: { name: "Leak Sensor", room: "Kitchen", status: "No leak", sensor: true, x: 46, y: 70.6, side: "below" },
+        motion: { name: "Motion", room: "Entrance", status: "No motion", sensor: true, x: 61.5, y: 59, side: "left" },
+        dioxide: { name: "Carbon Dioxide", room: "Office", status: "612 ppm", sensor: true, x: 58.6, y: 35.4 },
+    };
+    const lights = Object.keys(items).filter(name => !items[name].type && !items[name].sensor);
+
+    const scenes = {
+        "good-morning": { time: "morning", ceiling: { level: 40, ...warm }, lamp: { level: 0 }, strip: { level: 0 }, counter: { level: 80 }, bedside: { level: 0 }, desk: { level: 0 }, garden: { level: 0 }, "living-blinds": { level: 100 }, "bedroom-blinds": { level: 100 }, coffee: { level: 100 }, thermostat: { level: 21 } },
+        "movie-time": { time: "evening", ceiling: { level: 0 }, lamp: { level: 45, ...warm }, strip: { level: 75, hue: 262, saturation: 80 }, counter: { level: 25 }, bedside: { level: 0 }, desk: { level: 0 }, garden: { level: 70 }, "living-blinds": { level: 0 } },
+        "good-night": { time: "night", ceiling: { level: 0 }, lamp: { level: 0 }, strip: { level: 0 }, counter: { level: 0 }, bedside: { level: 25, ...warm }, desk: { level: 0 }, garden: { level: 0 }, "living-blinds": { level: 0 }, "bedroom-blinds": { level: 0 }, coffee: { level: 0 }, door: { level: 0 }, thermostat: { level: 18 } },
+    };
+
+    const initialState = () => {
+        const state = { time: "evening" };
+        for (const name of Object.keys(items)) state[name] = { level: 0, ...warm };
+        Object.assign(state.coffee, { level: 0 });
+        Object.assign(state["living-blinds"], { level: 100 });
+        Object.assign(state["bedroom-blinds"], { level: 100 });
+        Object.assign(state.door, { level: 100 });
+        Object.assign(state.purifier, { level: 40 });
+        Object.assign(state.thermostat, { level: 21 });
+        return state;
+    };
+
+    // The brightness that the eye sees is not linear:
+    const glow = level => (level / 100) ** 0.6;
+    const color = ({ hue, saturation }) => `hsl(${hue} 100% ${100 - saturation / 2}%)`;
+
+    const statusOf = (name, { level }) => {
+        const { type, status } = items[name];
+        if (status) return status;
+        switch (type) {
+            case "window-covering": return level ? level === 100 ? "Open" : `Open, ${level}%` : "Closed";
+            case "lock-mechanism": return level ? "Unlocked" : "Locked";
+            case "thermostat": return `Heat to ${level} °C`;
+            case "outlet": return level ? "On" : "Off";
+            default: return level ? `On, ${level}%` : "Off";
+        }
+    };
+
+    class House {
+        constructor(element, { pins = Object.keys(items), interactive = false } = {}) {
+            this.element = element;
+            this.state = initialState();
+            this.pins = {};
+            const layer = (...names) => {
+                const element = document.createElement("div");
+                element.classList.add(...names);
+                return element;
+            };
+            const layers = names => names.map(name => layer("light", name));
+            const living = layer("blinds", "living");
+            const bedroom = layer("blinds", "bedroom");
+            living.append(...layers(["moon", "day", "lamp", "ceiling", "strip"]));
+            bedroom.append(...layers(["moon", "day", "bedside"]));
+            element.append(layer("sky", "night"), layer("sky", "evening"), layer("sky", "morning"), ...layers(["moon", "day", ...lights]), living, bedroom, layer("thermostat"));
+
+            for (const name of pins) {
+                const { name: title, x, y, side } = items[name];
+                const canSwitch = interactive && !items[name].sensor && !["thermostat", "door", "purifier"].includes(name);
+                const pin = document.createElement(canSwitch ? "button" : "div");
+                if (canSwitch) pin.type = "button";
+                pin.className = `pin ${side ?? ""}`;
+                pin.dataset.item = name;
+                pin.style.setProperty("--x", `${x}%`);
+                pin.style.setProperty("--y", `${y}%`);
+                const label = document.createElement("span");
+                label.append(Object.assign(document.createElement("b"), { textContent: title }), document.createElement("small"));
+                pin.append(label);
+                this.pins[name] = pin;
+                element.append(pin);
+            }
+            this.show();
+        }
+
+        set(changes) {
+            for (const [name, change] of Object.entries(changes)) {
+                name === "time" ? this.state.time = change : Object.assign(this.state[name], change);
+            }
+            this.show();
+        }
+
+        show() {
+            const { state, element } = this;
+            const values = {
+                "--day": state.time === "morning" ? 1 : 0,
+                "--evening": state.time === "evening" ? 1 : 0,
+                "--living-open": state["living-blinds"].level / 100,
+                "--bedroom-open": state["bedroom-blinds"].level / 100,
+            };
+            for (const light of lights) {
+                values[`--${light}`] = glow(state[light].level) * (state.time === "morning" ? 0.6 : 1);
+                values[`--${light}-color`] = color(state[light]);
+            }
+            for (const [name, value] of Object.entries(values)) element.style.setProperty(name, value);
+            for (const [name, pin] of Object.entries(this.pins)) pin.querySelector("small").textContent = statusOf(name, state[name]);
+        }
+
+        find(names) {
+            for (const [name, pin] of Object.entries(this.pins)) pin.classList.toggle("found", names.includes(name));
+        }
+    }
+
+    // The code of a command, with its name highlighted:
+    const writeCommand = (code, ...commands) => {
+        code.replaceChildren(...commands.flatMap((command, index) => {
+            const [action, ...options] = command.split(" --");
+            const tool = Object.assign(document.createElement("b"), { textContent: "homebot-cli" });
+            return [index ? "\n\n" : "", tool, ` ${action}`, ...options.map(option => ` \\\n  --${option}`)];
+        }));
+    };
+
+    // Hero
+    const house = new House(document.querySelector("#house"), { interactive: true });
+    house.set({ ...scenes["movie-time"], bedside: { level: 60, ...warm }, desk: { level: 60, ...warm } });
+
+    const homeItems = ["Home Items", "Get Home Items"];
+    const colorLights = lights.filter(name => items[name].color);
+    const scene = name => ({
+        query: [["Item Type", "Scene"], ["Item Name", name]],
+        found: [],
+        count: 1,
+        steps: [{
+            rows: [["Action Type", "Trigger Scene"], homeItems],
+            command: `run-home-action --item-name '${name}' --action-type trigger-scene`,
+            log: [`trigger-scene” on item “${name}”`],
+            changes: scenes[name.toLowerCase().replace(" ", "-")],
+        }],
+    });
+    const change = (filter, names, title, type, value, changes) => ({
+        rows: [["Action Type", "Change Device Property"], homeItems, ["Property Type", title], ["Property Value", value]],
+        command: `run-home-action ${filter} --action-type change-device-property --property-type ${type} --property-value ${value}`,
+        log: names.map(name => `change-device-property” (property: “${type}”, value: “${value}”) on item “${items[name].name}”`),
+        changes: Object.fromEntries(names.map(name => [name, changes])),
+    });
+    const switchStatus = (filter, names, mode, changes) => ({
+        rows: [["Action Type", "Switch Device Status"], homeItems, ["Activation Mode", mode]],
+        command: `run-home-action ${filter} --action-type switch-device-status --activation-mode ${mode.toLowerCase()}`,
+        log: names.map(name => `switch-device-status” (activation mode: “${mode.toLowerCase()}”) on item “${items[name].name}”`),
+        changes,
+    });
+
+    const livingLights = ["ceiling", "lamp", "strip"];
+    const blinds = ["bedroom-blinds", "living-blinds"];
+    const automations = {
+        "good-morning": () => scene("Good Morning"),
+        "movie-time": () => scene("Movie Time"),
+        "good-night": () => scene("Good Night"),
+        "dim": () => ({
+            query: [["Item Service Type", "Lightbulb"], ["Room Name", "Living Room"]],
+            found: livingLights,
+            steps: [change("--room-name 'Living Room' --item-service-type lightbulb", livingLights, "Light Brightness", "light-brightness", "20", { level: 20 })],
+        }),
+        "color": () => ({
+            query: [["Item Property Types", "Light Hue"]],
+            found: colorLights,
+            steps: [
+                switchStatus("--item-property-types light-hue", colorLights, "Activate", Object.fromEntries(colorLights.map(name => [name, { level: house.state[name].level || 100 }]))),
+                change("--item-property-types light-hue", colorLights, "Light Hue", "light-hue", "310", { hue: 310, saturation: 80 }),
+            ],
+        }),
+        "blinds": () => ({
+            query: [["Item Service Type", "Window Covering"]],
+            found: blinds,
+            steps: [change("--item-service-type window-covering", blinds, "Target Position", "target-position", "0", { level: 0 })],
+        }),
+    };
+
+    const template = document.querySelector("#step");
+    const shortcut = document.querySelector("[data-panel=shortcut]");
+    const terminal = document.querySelector("[data-panel=terminal]");
+    const code = terminal.querySelector("code");
+    const log = terminal.querySelector(".log");
+    const automationButtons = document.querySelectorAll("[data-automation]");
+    const viewButtons = document.querySelectorAll("[data-view]");
+
+    const makeStep = (title, rows) => {
+        const step = template.content.firstElementChild.cloneNode(true);
+        step.querySelector("span").textContent = title;
+        step.querySelector("dl").append(...rows.map(([name, value]) => {
+            const row = document.createElement("div");
+            const content = document.createElement("dd");
+            if (value === true) content.append(Object.assign(document.createElement("span"), { className: "on", role: "img", ariaLabel: "On" }));
+            else content.append(name === "Home Items" ? Object.assign(document.createElement("span"), { className: "result", textContent: value }) : value);
+            row.append(Object.assign(document.createElement("dt"), { textContent: name }), content);
+            return row;
+        }));
+        return step;
+    };
+
+    const present = ({ query, steps }) => {
+        shortcut.replaceChildren(makeStep("Get Home Items", query), ...steps.map(({ rows }) => makeStep("Run Home Action", rows)));
+        writeCommand(code, ...steps.map(({ command }) => command));
+        log.replaceChildren();
+    };
+
+    const appendLog = lines => {
+        log.append(...lines.map((line, index) => `${index || log.textContent ? "\n" : ""}[*] Executed action “${line} (home: “Home”, identifier: …).`));
+        log.scrollTop = log.scrollHeight;
+    };
+
+    let currentRun = 0;
+    const run = async (identifier, automation) => {
+        const run = ++currentRun;
+        const isCurrent = () => run === currentRun;
+        const { found, steps, count = found.length } = automation;
+        for (const button of automationButtons) button.setAttribute("aria-pressed", button.dataset.automation === identifier);
+        present(automation);
+        const [query, ...actions] = shortcut.children;
+        house.find([]);
+        shortcut.scrollTop = 0;
+
+        // The changes of the lights are easier to see without the sun:
+        if (found.some(name => lights.includes(name)) && house.state.time === "morning") house.set({ time: "evening" });
+
+        query.classList.add("running");
+        await wait(500);
+        if (!isCurrent()) return;
+        house.find(found);
+        query.querySelector("output").textContent = count === 1 ? "1 item" : `${count} items`;
+        await wait(900);
+
+        for (const [index, { changes, log: lines }] of steps.entries()) {
+            if (!isCurrent()) return;
+            const { time, ...devices } = changes;
+            [query, ...actions].forEach(step => step.classList.toggle("running", step === actions[index]));
+            shortcut.scrollTo({ top: actions[index].offsetTop - shortcut.offsetTop, behavior: reducedMotion.matches ? "auto" : "smooth" });
+
+            // The items with a real change, and then their pins:
+            const changed = Object.keys(devices).filter(name => Object.entries(devices[name]).some(([key, value]) => key === "level" ? house.state[name].level !== value : found.length && house.state[name][key] !== value));
+            if (time) house.set({ time });
+            for (const name of Object.keys(devices)) {
+                house.set({ [name]: devices[name] });
+                if (!changed.includes(name)) continue;
+                if (!found.length) house.pins[name].classList.add("found");
+                await wait(160);
+                if (!isCurrent()) return;
+            }
+            appendLog(lines);
+            actions[index].querySelector("output").textContent = "Done";
+            await wait(900);
+        }
+        if (!isCurrent()) return;
+        for (const step of actions) step.classList.remove("running");
+        await wait(1800);
+        if (isCurrent()) house.find([]);
+    };
+
+    for (const button of automationButtons) button.addEventListener("click", () => run(button.dataset.automation, automations[button.dataset.automation]()));
+
+    house.element.addEventListener("click", ({ target }) => {
+        const name = target.closest("button.pin")?.dataset.item;
+        if (!name) return;
+        const { name: title, room, type } = items[name];
+        const isActive = house.state[name].level > 0;
+        const filter = `--item-name '${title}' --room-name '${room}'`;
+        run(null, {
+            query: [["Item Name", title], ["Room Name", room]],
+            found: [name],
+            steps: [switchStatus(filter, [name], isActive ? "Deactivate" : "Activate", { [name]: { level: isActive ? 0 : 100 } })],
+        });
+    });
+
+    const showMode = mode => {
+        document.body.dataset.mode = mode;
+        for (const button of viewButtons) button.setAttribute("aria-pressed", button.dataset.view === mode);
+    };
+    for (const button of viewButtons) {
+        button.addEventListener("click", () => {
+            const { top } = button.getBoundingClientRect();
+            showMode(button.dataset.view);
+            window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" });
+        });
+    }
+    showMode("shortcut");
+
+    present(automations["movie-time"]());
+
+    const showExample = (example, steps, command) => {
+        example.querySelector("[data-panel=shortcut]").replaceChildren(...steps.map(step => makeStep(...step)));
+        writeCommand(example.querySelector("code"), command);
+    };
+
+    // Search
+    const searchState = initialState();
+    Object.assign(searchState.lamp, { level: 80 });
+    Object.assign(searchState.strip, { level: 60 });
+    Object.assign(searchState.counter, { level: 60 });
+    Object.assign(searchState["bedroom-blinds"], { level: 0 });
+    const isActive = name => !items[name].sensor && items[name].type !== "lock-mechanism" && searchState[name].level > 0;
+    const searches = {
+        living: { rows: [["Item Service Type", "Lightbulb"], ["Room Name", "Living Room"]], options: "--item-service-type lightbulb --room-name 'Living Room'", match: name => livingLights.includes(name) },
+        active: { rows: [["Item Type", "Device"], ["Item Is Active", true]], options: "--item-type device --item-is-active true", match: isActive },
+        sensors: { rows: [["Item Is Sensor", true]], options: "--item-is-sensor true", match: name => items[name].sensor },
+        color: { rows: [["Item Property Types", "Light Hue"]], options: "--item-property-types light-hue", match: name => items[name].color },
+        bedroom: { rows: [["Item Type", "Device"], ["Room Name", "Bedroom"]], options: "--item-type device --room-name Bedroom", match: name => items[name].room === "Bedroom" },
+    };
+    const searchSection = document.querySelector(".search");
+    const searchButtons = document.querySelectorAll("[data-search]");
+    const search = identifier => {
+        const { rows, options, match } = searches[identifier];
+        for (const button of searchButtons) button.setAttribute("aria-pressed", button.dataset.search === identifier);
+        showExample(searchSection.querySelector(".example"), [["Get Home Items", rows]], `get-home-items ${options}`);
+        const found = Object.keys(items).filter(match);
+        searchSection.querySelector(".results output").textContent = `${found.length} items`;
+        searchSection.querySelector(".results ul").replaceChildren(...found.map(name => {
+            const row = document.createElement("li");
+            const title = document.createElement("div");
+            title.append(items[name].name, Object.assign(document.createElement("small"), { textContent: items[name].room }));
+            row.append(title, Object.assign(document.createElement("span"), { textContent: statusOf(name, searchState[name]) }));
+            return row;
+        }));
+    };
+    for (const button of searchButtons) button.addEventListener("click", () => search(button.dataset.search));
+    search("living");
+
+    // Properties
+    const properties = {
+        "light-brightness": { title: "Light Brightness", item: "Floor Lamp", unit: "%" },
+        "light-hue": { title: "Light Hue", item: "Floor Lamp", unit: "°" },
+        "target-position": { title: "Target Position", item: "Blinds", unit: "%" },
+        "target-temperature": { title: "Target Temperature", item: "Thermostat", unit: " °C" },
+    };
+    const propertyInputs = [...document.querySelectorAll("[data-property]")];
+    const changeProperty = input => {
+        const { property } = input.dataset;
+        const { title, item, unit } = properties[property];
+        const value = Number(input.value);
+        input.style.setProperty("--fill", `${(value - input.min) / (input.max - input.min) * 100}%`);
+        input.parentElement.querySelector("output").textContent = `${value}${unit}`;
+        for (const other of propertyInputs) other.parentElement.classList.toggle("selected", other === input);
+        showExample(document.querySelector(".properties .example"), [
+            ["Get Home Items", [["Item Name", item], ["Room Name", "Living Room"]]],
+            ["Run Home Action", [["Action Type", "Change Device Property"], homeItems, ["Property Type", title], ["Property Value", `${value}`]]],
+        ], `run-home-action --room-name 'Living Room' --item-name '${item}' --action-type change-device-property --property-type ${property} --property-value ${value}`);
+    };
+    for (const input of propertyInputs.toReversed()) {
+        changeProperty(input);
+        for (const event of ["input", "focus"]) input.addEventListener(event, () => changeProperty(input));
+        input.parentElement.addEventListener("click", () => changeProperty(input));
+    }
+</script>
