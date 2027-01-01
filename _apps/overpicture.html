@@ -228,61 +228,21 @@ accent: "#D2412A"
         }
     }
 
-    /* The three devices with the same height, on black: */
-    .devices {
+    .elsewhere {
         overflow: hidden;
-        padding: clamp(56px, 7vw, 104px) 0;
+        padding: clamp(56px, 7vw, 104px) var(--gutter);
         background: #000000;
         color: #FFFFFF;
-
-        p {
-            margin-top: 16px;
-            color: #A9A9A9;
-        }
 
         .text {
             max-width: 40em;
             margin: 0 auto;
-            padding: 0 24px;
             text-align: center;
         }
 
-        ol {
-            display: grid;
-            grid-template-columns: 0.47fr 1.42fr 1.33fr;
-            gap: clamp(20px, 3.4vw, 48px);
-            max-width: calc(1040px + 2 * var(--gutter));
-            margin: clamp(36px, 5vw, 60px) auto 0;
-            padding: 0 var(--gutter);
-            list-style: none;
-
-            @media (max-width: 800px) {
-                grid-template-columns: 38vw 114vw 107vw;
-                gap: 24px;
-                overflow-x: auto;
-                padding-block: 2px 12px;
-                scroll-snap-type: x proximity;
-                scroll-padding: var(--gutter);
-            }
-        }
-
-        li {
-            display: flex;
-            flex-direction: column;
-            container-type: inline-size;
-            scroll-snap-align: start;
-            text-align: center;
-
-            p {
-                margin-top: auto;
-                padding-top: 16px;
-            }
-        }
-
-        li .frame {
-            --width: 100cqw;
-
-            box-shadow: 0 0 0 1px #5A5A5A;
+        .text p {
+            margin-top: 16px;
+            color: #A9A9A9;
         }
     }
 
@@ -597,49 +557,12 @@ accent: "#D2412A"
     </picture>
 </section>
 
-<section class="devices">
+<section class="elsewhere">
     <div class="text">
         <h2>Also on iPhone and iPad</h2>
         <p>The same extension works in Safari on your other devices. Choose OverPicture from the page menu, and the video follows you to any other app.</p>
     </div>
-    <ol tabindex="0" aria-label="OverPicture on iPhone and iPad">
-        <li>
-            <div class="frame iphone">
-                <picture>
-                    <source srcset="{% include app-resource.html app=page.slug name="iphone-menu-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
-                    <source srcset="{% include app-resource.html app=page.slug name="iphone-menu-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
-                    <source srcset="{% include app-resource.html app=page.slug name="iphone-menu.web.avif" %}" type="image/avif">
-                    <source srcset="{% include app-resource.html app=page.slug name="iphone-menu.web.webp" %}" type="image/webp">
-                    <img src="{% include app-resource.html app=page.slug name="iphone-menu.web.png" %}" alt="The page menu of Safari on iPhone, with OverPicture near the end." width="720" height="1565" loading="lazy">
-                </picture>
-            </div>
-            <p>iPhone</p>
-        </li>
-        <li>
-            <div class="frame iphone-duo">
-                <picture>
-                    <source srcset="{% include app-resource.html app=page.slug name="iphone-duo-article-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
-                    <source srcset="{% include app-resource.html app=page.slug name="iphone-duo-article-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
-                    <source srcset="{% include app-resource.html app=page.slug name="iphone-duo-article.web.avif" %}" type="image/avif">
-                    <source srcset="{% include app-resource.html app=page.slug name="iphone-duo-article.web.webp" %}" type="image/webp">
-                    <img src="{% include app-resource.html app=page.slug name="iphone-duo-article.web.png" %}" alt="An article in Safari on iPhone Duo, with the video in a large floating window." width="1600" height="1126" loading="lazy">
-                </picture>
-            </div>
-            <p>iPhone Duo</p>
-        </li>
-        <li>
-            <div class="frame ipad">
-                <picture>
-                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
-                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
-                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders.web.avif" %}" type="image/avif">
-                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders.web.webp" %}" type="image/webp">
-                    <img src="{% include app-resource.html app=page.slug name="ipad-reminders.web.png" %}" alt="A list of reminders for a trip on iPad, with a video of an aurora in a floating window." width="1600" height="1200" loading="lazy">
-                </picture>
-            </div>
-            <p>iPad</p>
-        </li>
-    </ol>
+    {% include app-device-scene.html iphone="iphone-menu" iphone_alt="The page menu of Safari on iPhone, with OverPicture near the end." ipad="ipad-reminders" ipad_alt="A list of reminders for a trip on iPad, with a video of an aurora in a floating window." %}
 </section>
 
 <section class="details">

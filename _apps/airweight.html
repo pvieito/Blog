@@ -382,63 +382,6 @@ accent: "#1B8439"
         .text p {
             color: var(--secondary);
         }
-
-        .devices {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            align-items: center;
-            justify-items: center;
-            margin-top: clamp(32px, 5vw, 64px);
-            container-type: inline-size;
-        }
-
-        /* The iPhone stands in front of the other devices: */
-        .iphone {
-            --width: 310px;
-
-            z-index: 1;
-            grid-area: 1 / 1 / 2 / 3;
-        }
-
-        .mac {
-            display: block;
-            grid-area: 1 / 1;
-            justify-self: start;
-            width: 47cqw;
-            filter: drop-shadow(0 24px 38px rgb(0 0 0 / 0.30));
-
-            img {
-                width: 100%;
-            }
-        }
-
-        .ipad {
-            --width: 40cqw;
-
-            grid-area: 1 / 2;
-            justify-self: end;
-        }
-
-        @media (max-width: 800px) {
-            .devices {
-                row-gap: 36px;
-            }
-
-            .iphone {
-                --width: min(300px, 80cqw);
-            }
-
-            .mac {
-                grid-area: 2 / 1;
-                width: 52cqw;
-            }
-
-            .ipad {
-                --width: 42cqw;
-
-                grid-area: 2 / 2;
-            }
-        }
     }
 
     /* iPhone Duo, in two halves that turn on the hinge */
@@ -789,27 +732,7 @@ accent: "#1B8439"
         <h2>A bad day is only a point in the graph</h2>
         <p>Look at the last week, month, or year, or at everything since your first measurement. Turn on iCloud sync, and the history that you keep in Health is also on your Mac.</p>
     </div>
-    <div class="devices">
-        <div class="frame iphone">
-            <picture>
-                <source srcset="{% include app-resource.html app=page.slug name="iphone-history-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
-                <source srcset="{% include app-resource.html app=page.slug name="iphone-history.web.avif" %}" type="image/avif">
-                <img src="{% include app-resource.html app=page.slug name="iphone-history.web.png" %}" alt="AirWeight on an iPhone, with the weight, the body mass index, and a graph of one year." width="720" height="1565" loading="lazy">
-            </picture>
-        </div>
-        <picture class="mac">
-            <source srcset="{% include app-resource.html app=page.slug name="mac-history-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
-            <source srcset="{% include app-resource.html app=page.slug name="mac-history.web.avif" %}" type="image/avif">
-            <img src="{% include app-resource.html app=page.slug name="mac-history.web.png" %}" alt="The same graph of one year on a Mac." width="2000" height="1250" loading="lazy">
-        </picture>
-        <div class="frame ipad">
-            <picture>
-                <source srcset="{% include app-resource.html app=page.slug name="ipad-history-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
-                <source srcset="{% include app-resource.html app=page.slug name="ipad-history.web.avif" %}" type="image/avif">
-                <img src="{% include app-resource.html app=page.slug name="ipad-history.web.png" %}" alt="The same graph of one year on an iPad." width="1600" height="1200" loading="lazy">
-            </picture>
-        </div>
-    </div>
+    {% include app-device-scene.html iphone="iphone-history" iphone_alt="AirWeight on an iPhone, with the weight, the body mass index, and a graph of one year." ipad="ipad-history" ipad_alt="The same graph of one year on an iPad." %}
 </section>
 
 <section class="advanced">

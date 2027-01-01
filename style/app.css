@@ -210,6 +210,38 @@ nav {
     }
 }
 
+/* An iPhone in front of a small iPad, in millimeters of the real devices */
+.device-scene {
+    max-width: 880px;
+    margin: clamp(32px, 5vw, 60px) auto 0;
+    container-type: inline-size;
+
+    .devices {
+        --millimeter: calc(100cqw / 260);
+
+        position: relative;
+        height: calc(162 * var(--millimeter));
+    }
+
+    .frame {
+        position: absolute;
+    }
+
+    .frame.ipad {
+        --width: calc(195 * var(--millimeter));
+
+        top: 0;
+        right: 0;
+    }
+
+    .frame.iphone {
+        --width: calc(71 * var(--millimeter));
+
+        bottom: 0;
+        left: 0;
+    }
+}
+
 /* Several frames stand in a row, in the order of the page */
 .frames {
     position: relative;
