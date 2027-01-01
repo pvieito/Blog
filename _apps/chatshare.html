@@ -640,7 +640,7 @@ accent: "#25832A"
             animation: open 0.35s 2.9s ease-out both;
         }
 
-        /* The story waits until the chat is on the screen: */
+        /* The story waits until the scene is on the screen: */
         @media (scripting: enabled) {
             .frames:not(.visible) :is(.menu, .shared, .reply) {
                 animation-play-state: paused;
@@ -1187,11 +1187,11 @@ accent: "#25832A"
 
 <script>
     const frames = document.querySelector(".frames");
-    const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+    const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
             observer.disconnect();
             frames.classList.add("visible");
         }
-    }, { rootMargin: "0px 0px -30% 0px" });
-    frames.querySelectorAll(".messages").forEach((messages) => observer.observe(messages));
+    }, { threshold: 0.35 });
+    observer.observe(frames);
 </script>
