@@ -29,7 +29,7 @@ accent: "#F5B93F"
 
         /* It is the screen of a MacBook Pro, with the interface at its real scale. Like a Mac, it is light by day and dark by night: */
         --point: calc(100cqw / 1512);
-        --menu-left: 68.9cqw;
+        --menu-left: 68.3cqw;
         color-scheme: dark;
 
         &[data-time="morning"] {
@@ -135,16 +135,10 @@ accent: "#F5B93F"
         top: 45.44%;
         width: 1.9%;
         aspect-ratio: 1;
-        display: grid;
-        place-items: center;
         translate: -50% -50%;
         border-radius: 50%;
-        box-shadow: inset 0 0 0 0.12cqw #FF9F45;
-        color: #FFFFFF;
-        font-size: 0.72cqw;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-        transition: opacity 0.4s;
+        box-shadow: inset 0 0 0 0.2cqw var(--thermostat, #FF9F45);
+        transition: opacity 0.4s, box-shadow 0.4s;
     }
 
     .purifier {
@@ -440,6 +434,10 @@ accent: "#F5B93F"
         }
     }
 
+    .menu .compact, .menu [hidden] {
+        display: none;
+    }
+
     .submenu input {
         display: block;
         width: calc(100% - 26 * var(--point));
@@ -495,99 +493,138 @@ accent: "#F5B93F"
         color: var(--secondary);
     }
 
-    /* On a small screen, the menu goes below the room, with larger rows: */
-    @media (max-width: 1180px) {
+    /* A small screen shows the top right corner of the same Mac, with the interface at almost its real size: */
+    @media (max-width: 1100px) {
         .desktop {
-            --point: 1px;
+            --point: clamp(0.5px, calc(100cqw / 400), 1px);
+            --right: env(safe-area-inset-right, 0px);
+            --menu-left: max(8 * var(--point), 100cqw - var(--right) - 470 * var(--point));
+            --room-left: calc(100cqw - 1512 * var(--point));
 
             width: 100%;
-            color-scheme: light dark;
-
-            &[data-time="morning"] {
-                color-scheme: light dark;
-            }
         }
 
         .screen {
-            aspect-ratio: 1.3;
-            max-height: 72vh;
-            width: 100%;
+            height: calc(945 * var(--point));
+            aspect-ratio: auto;
             border-radius: 0;
             box-shadow: none;
         }
 
         .room {
-            inset: 0 auto auto -4%;
-            width: 123.1%;
-            aspect-ratio: 16 / 10;
+            inset: 0 auto auto var(--room-left);
+            width: calc(1512 * var(--point));
+            height: 100%;
+            container-type: inline-size;
         }
 
-        .bar, .status, .rest {
+        .bar {
+            padding-inline: var(--margin);
+        }
+
+        .bar span {
             display: none;
         }
 
-        .menu {
-            position: relative;
-            inset: auto;
-            width: auto;
-            max-width: 560px;
-            margin: -28px 16px 0;
-            padding: 10px;
-            border-radius: 20px;
-            font-size: 16px;
-
-            @media (min-width: 592px) {
-                margin-inline: auto;
-            }
-
-            &::before {
-                background: light-dark(rgb(250 250 250 / 0.93), rgb(34 34 36 / 0.93));
-            }
-
-            h3, h4 {
-                height: auto;
-                padding-block: 7px 4px;
-                font-size: 13px;
-            }
-        }
-
-        .item {
-            flex-wrap: wrap;
-
-            > button, > p {
-                min-height: 44px;
-            }
-
-            > button + .more {
-                width: 44px;
-                padding-right: 9px;
-            }
-
-            &.open > .more::after {
-                rotate: 135deg;
-            }
-
-            kbd {
-                display: none;
-            }
-        }
-
+        /* Without enough space at its side, the submenu covers part of the menu, like on a Mac: */
         .submenu {
-            position: static;
-            width: 100%;
-            padding: 0 0 10px 24px;
-
-            &::before {
-                display: none;
-            }
-
-            input {
-                height: 38px;
-            }
+            left: min(100%, 100cqw - var(--right) - var(--menu-left) - 232 * var(--point));
         }
 
         .try {
             padding-inline: 24px;
+        }
+    }
+
+    /* A narrow or portrait screen has the whole room below the menu, of a home with only one room and more items in "Other": */
+    @media (max-width: 640px), (max-width: 1100px) and (orientation: portrait) {
+        .desktop {
+            --point: clamp(1px, calc(100cqw / 760), 1.3px);
+            --room-point: calc(100cqw / 360);
+            --menu-left: min(50cqw - 127 * var(--point), 100cqw - 486 * var(--point));
+            --room-left: 0;
+        }
+
+        .screen {
+            height: calc(438 * var(--point) + 260 * var(--room-point));
+        }
+
+        .room {
+            top: auto;
+            bottom: calc(-16 * var(--room-point));
+            width: 100%;
+            height: calc(812 * var(--room-point));
+        }
+
+        .menu .compact {
+            display: block;
+        }
+
+        .sky, .window {
+            left: 3.77%;
+            top: 70.71%;
+            width: 26.25%;
+            height: 13.07%;
+        }
+
+        .sky {
+            mask-image: url("{% include app-resource.html app=page.slug name="room-phone-panes.web.webp" %}");
+        }
+
+        {% for light in lights %}
+        {%- capture image %}{% include app-resource.html app=page.slug name="room-phone-" %}{{ light }}{% endcapture %}
+        .room > .{{ light }} { background-image: image-set(url("{{ image }}.web.avif") type("image/avif"), url("{{ image }}.web.webp") type("image/webp")); }
+        .window > .{{ light }} { background-image: image-set(url("{{ image }}-blinds.web.avif") type("image/avif"), url("{{ image }}-blinds.web.webp") type("image/webp")); }
+        {% endfor %}
+
+        .thermostat {
+            left: 34.98%;
+            top: 78.40%;
+            width: 2.9%;
+            box-shadow: inset 0 0 0 0.45cqw var(--thermostat, #FF9F45);
+        }
+
+        .purifier {
+            left: 20.19%;
+            top: 88.49%;
+            width: 0.9%;
+            box-shadow: 0 0 1.6cqw 0.4cqw rgb(110 240 160 / 0.7);
+        }
+
+        .rest > :not(.app, .app ~ *) {
+            display: none;
+        }
+
+        .submenu .submenu {
+            left: auto;
+            right: calc(-9 * var(--point));
+            top: 100%;
+            z-index: 2;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .desktop {
+            --point: min(var(--room-point), 1.3px);
+            --menu-left: calc(50cqw - 127 * var(--point));
+        }
+
+        .bar :is(.logo, b) {
+            display: none;
+        }
+
+        /* The submenu opens below its row, so the name and the arrow of the device stay in view: */
+        .menu > .item > .submenu, .rest > .item > .submenu {
+            left: auto;
+            right: calc(-44 * var(--point));
+            top: 100%;
+        }
+    }
+
+    /* With touch, the arrow reacts in a wider area: */
+    @media (hover: none) {
+        .item > button + .more {
+            width: calc(64 * var(--point));
         }
     }
 
@@ -792,7 +829,7 @@ accent: "#F5B93F"
                     <div class="light lamp"></div>
                     <div class="light strip"></div>
                 </div>
-                <span class="thermostat">21</span>
+                <span class="thermostat"></span>
                 <span class="purifier"></span>
             </div>
             <div class="bar" aria-hidden="true">
@@ -807,17 +844,18 @@ accent: "#F5B93F"
             <h3>Scenes</h3>
             <div class="item"><button type="button" data-scene="morning" aria-pressed="false"><svg aria-hidden="true"><use href="#sun"/></svg>Good Morning<kbd aria-hidden="true">⌥⌘1</kbd></button></div>
             <div class="item"><button type="button" data-scene="movie" aria-pressed="true"><svg aria-hidden="true"><use href="#home"/></svg>Movie Time<kbd aria-hidden="true">⌥⌘2</kbd></button></div>
-            <div class="item"><button type="button" data-scene="night" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg>Good Night<kbd aria-hidden="true">⌥⌘3</kbd></button></div>
+            <div class="item" data-compact="scenes"><button type="button" data-scene="night" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg>Good Night<kbd aria-hidden="true">⌥⌘3</kbd></button></div>
             <div class="item">
                 <button type="button" class="more" aria-expanded="false"><svg aria-hidden="true"><use href="#dots"/></svg>Other</button>
                 <div class="submenu">
+                    <hr data-slot="scenes" hidden>
                     <div class="item"><button type="button" data-scene="arrive" aria-pressed="false"><svg aria-hidden="true"><use href="#home"/></svg>Arrive Home</button></div>
                     <div class="item"><button type="button" data-scene="leave" aria-pressed="false"><svg aria-hidden="true"><use href="#home"/></svg>Leave Home</button></div>
                 </div>
             </div>
             <hr>
             <h3>Living Room</h3>
-            <div class="item">
+            <div class="item" data-compact="devices">
                 <button type="button" data-device="purifier" aria-pressed="true"><svg aria-hidden="true"><use href="#air"/></svg>Air Purifier</button>
                 <button type="button" class="more" aria-expanded="false" aria-label="Air Purifier options"></button>
                 <div class="submenu">
@@ -852,7 +890,7 @@ accent: "#F5B93F"
                     <div class="item"><p><svg aria-hidden="true"><use href="#battery"/></svg>Battery Level: 86%</p></div>
                 </div>
             </div>
-            <div class="item">
+            <div class="item" data-compact="devices">
                 <button type="button" data-device="ceiling" aria-pressed="false"><svg aria-hidden="true"><use href="#bulb"/></svg>Ceiling Light</button>
                 <button type="button" class="more" aria-expanded="false" aria-label="Ceiling Light options"></button>
                 <div class="submenu plain">
@@ -891,7 +929,7 @@ accent: "#F5B93F"
                     <input class="saturation" type="range" min="0" max="100" value="80" data-property="strip.saturation" aria-label="Saturation: Light Strip">
                 </div>
             </div>
-            <div class="item">
+            <div class="item" data-compact="devices">
                 <button type="button" data-device="thermostat" aria-pressed="true"><svg aria-hidden="true"><use href="#flame"/></svg>Thermostat</button>
                 <button type="button" class="more" aria-expanded="false" aria-label="Thermostat options"></button>
                 <div class="submenu">
@@ -911,10 +949,12 @@ accent: "#F5B93F"
                     <div class="item"><p><svg aria-hidden="true"><use href="#drop"/></svg>Humidity: 47%</p></div>
                 </div>
             </div>
-            <div class="item"><p><svg aria-hidden="true"><use href="#thermometer"/></svg>Temperature: 20.5°C</p></div>
+            <div class="item" data-compact="sensors"><p><svg aria-hidden="true"><use href="#thermometer"/></svg>Temperature: 20.5°C</p></div>
             <div class="item">
                 <button type="button" class="more" aria-expanded="false"><svg aria-hidden="true"><use href="#dots"/></svg>Other</button>
                 <div class="submenu">
+                    <h4 class="compact">Devices</h4>
+                    <hr class="compact" data-slot="devices">
                     <h4>Smart Groups</h4>
                     <div class="item"><button type="button" data-group="living.lights" aria-pressed="mixed"><svg aria-hidden="true"><use href="#bulb"/></svg>All Lightbulb Devices</button></div>
                     <div class="item"><button type="button" data-group="living.all" aria-pressed="mixed"><svg aria-hidden="true"><use href="#wand"/></svg>All Devices</button></div>
@@ -923,6 +963,7 @@ accent: "#F5B93F"
                     <div class="item"><p><svg aria-hidden="true"><use href="#cloud"/></svg>Carbon Dioxide: 620 ppm</p></div>
                     <div class="item"><p><svg aria-hidden="true"><use href="#drop"/></svg>Humidity: 47%</p></div>
                     <div class="item detected"><p><svg aria-hidden="true"><use href="#motion"/></svg>Motion: Detected</p></div>
+                    <hr data-slot="sensors" hidden>
                 </div>
             </div>
             <div class="rest">
@@ -994,7 +1035,7 @@ accent: "#F5B93F"
                         <div class="item"><button type="button" data-group="entrance.all" aria-pressed="mixed"><svg aria-hidden="true"><use href="#wand"/></svg>All Devices</button></div>
                     </div>
                 </div>
-                <hr>
+                <hr class="app">
                 <div class="item bare">
                     <button type="button" class="more" aria-expanded="false">Homes</button>
                     <div class="submenu">
@@ -1195,7 +1236,7 @@ tell application "HomeControl" to ¬
         "entrance.all": ["door", "garage"],
     };
     let scene = "movie";
-    const pointer = window.matchMedia("(hover: hover) and (min-width: 1181px)");
+    const pointer = window.matchMedia("(hover: hover)");
 
     const lightColor = ({ hue, saturation }) => `hsl(${hue} 100% ${100 - saturation / 2}%)`;
     const warmColor = ({ warmth }) => `color-mix(in srgb, #FFB765 ${warmth}%, #F4F7FF)`;
@@ -1222,12 +1263,11 @@ tell application "HomeControl" to ¬
             "--lamp-color": lightColor(lamp),
             "--strip": glow(strip),
             "--strip-color": lightColor(strip),
+            "--thermostat": thermostat.level > 20.5 ? "#FF9F45" : "#5AB4FF",
         };
         for (const [name, value] of Object.entries(values)) desktop.style.setProperty(name, value);
 
-        const digits = desktop.querySelector(".thermostat");
-        digits.textContent = Math.round(thermostat.level);
-        digits.style.opacity = thermostat.on ? 1 : 0;
+        desktop.querySelector(".thermostat").style.opacity = thermostat.on ? 1 : 0;
         desktop.querySelector(".purifier").style.opacity = purifier.on ? 1 : 0;
 
         const outputs = { thermostat: thermostat.level.toFixed(1), coffee: devices.coffee.on ? 840 : 0 };
@@ -1261,8 +1301,9 @@ tell application "HomeControl" to ¬
 
     const open = item => {
         for (const other of menu.querySelectorAll(".item:has(> .submenu)")) {
-            other.classList.toggle("open", other === item);
-            other.querySelector(".more").setAttribute("aria-expanded", other === item);
+            const isOpen = other.contains(item);
+            other.classList.toggle("open", isOpen);
+            other.querySelector(":scope > .more").setAttribute("aria-expanded", isOpen);
         }
     };
 
@@ -1273,7 +1314,7 @@ tell application "HomeControl" to ¬
 
         if (button.classList.contains("more")) {
             const item = button.closest(".item");
-            open(item.classList.contains("open") && (detail === 0 || !pointer.matches) ? null : item);
+            open(item.classList.contains("open") && (detail === 0 || !pointer.matches) ? item.parentElement.closest(".item") : item);
         } else if (button.dataset.device) {
             change(button.dataset.device, !devices[button.dataset.device].on);
             scene = null;
@@ -1325,17 +1366,35 @@ tell application "HomeControl" to ¬
         if (pointer.matches && !menu.contains(document.activeElement)) open(null);
     });
 
+    // With touch, the covered part of the menu is free again after a tap outside of the submenu:
+    desktop.addEventListener("click", ({ target }) => {
+        if (!pointer.matches) open(target.closest(".item.open"));
+    });
+
     status.addEventListener("click", () => {
         menu.hidden = !menu.hidden;
         status.setAttribute("aria-expanded", !menu.hidden);
     });
 
     desktop.addEventListener("keydown", ({ key }) => {
-        const item = menu.querySelector(".item.open");
+        const item = [...menu.querySelectorAll(".item.open")].at(-1);
         if (key !== "Escape" || !item) return;
-        open(null);
-        item.querySelector(".more").focus();
+        open(item.parentElement.closest(".item"));
+        item.querySelector(":scope > .more").focus();
     });
+
+    // In portrait, the less important items move to the "Other" submenus, as the app allows:
+    const compact = window.matchMedia("(max-width: 640px), (max-width: 1100px) and (orientation: portrait)");
+    const movable = [...menu.querySelectorAll("[data-compact]")].map(item => {
+        const place = document.createComment("");
+        item.before(place);
+        return { item, place, slot: menu.querySelector(`[data-slot=${item.dataset.compact}]`) };
+    });
+    const arrange = () => {
+        for (const { item, place, slot } of movable) (compact.matches ? slot : place).before(item);
+    };
+    compact.addEventListener("change", arrange);
+    arrange();
 
     show();
     if (pointer.matches) open(menu.querySelector("[data-device=strip]").closest(".item"));
