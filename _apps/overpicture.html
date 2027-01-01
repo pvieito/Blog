@@ -249,7 +249,7 @@ accent: "#D2412A"
 
         ol {
             display: grid;
-            grid-template-columns: 0.47fr 1.33fr 1.42fr;
+            grid-template-columns: 0.47fr 1.42fr 1.33fr;
             gap: clamp(20px, 3.4vw, 48px);
             max-width: calc(1040px + 2 * var(--gutter));
             margin: clamp(36px, 5vw, 60px) auto 0;
@@ -257,7 +257,7 @@ accent: "#D2412A"
             list-style: none;
 
             @media (max-width: 800px) {
-                grid-template-columns: 38vw 107vw 114vw;
+                grid-template-columns: 38vw 114vw 107vw;
                 gap: 24px;
                 overflow-x: auto;
                 padding-block: 2px 12px;
@@ -616,18 +616,6 @@ accent: "#D2412A"
             <p>iPhone</p>
         </li>
         <li>
-            <div class="frame ipad">
-                <picture>
-                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
-                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
-                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders.web.avif" %}" type="image/avif">
-                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders.web.webp" %}" type="image/webp">
-                    <img src="{% include app-resource.html app=page.slug name="ipad-reminders.web.png" %}" alt="A list of reminders for a trip on iPad, with a video of an aurora in a floating window." width="1600" height="1200" loading="lazy">
-                </picture>
-            </div>
-            <p>iPad</p>
-        </li>
-        <li>
             <div class="frame iphone-duo">
                 <picture>
                     <source srcset="{% include app-resource.html app=page.slug name="iphone-duo-article-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
@@ -638,6 +626,18 @@ accent: "#D2412A"
                 </picture>
             </div>
             <p>iPhone Duo</p>
+        </li>
+        <li>
+            <div class="frame ipad">
+                <picture>
+                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
+                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders.web.avif" %}" type="image/avif">
+                    <source srcset="{% include app-resource.html app=page.slug name="ipad-reminders.web.webp" %}" type="image/webp">
+                    <img src="{% include app-resource.html app=page.slug name="ipad-reminders.web.png" %}" alt="A list of reminders for a trip on iPad, with a video of an aurora in a floating window." width="1600" height="1200" loading="lazy">
+                </picture>
+            </div>
+            <p>iPad</p>
         </li>
     </ol>
 </section>
