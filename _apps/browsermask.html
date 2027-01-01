@@ -1,0 +1,803 @@
+---
+# From the red background of the icon:
+accent: "#E0142F"
+---
+
+<style>
+    .symbols {
+        position: absolute;
+        width: 0;
+        height: 0;
+    }
+
+    .scene {
+        display: block;
+        width: 100%;
+    }
+
+    .demo {
+        --ink: light-dark(#0B1B2B, #F2F6F9);
+        --muted: light-dark(#50606F, #9FAEBB);
+        --blue: light-dark(#0A6EBD, #54A8EC);
+        --paper: light-dark(#FFFFFF, #0D151D);
+        --card: light-dark(#EEF3F7, #1B2630);
+
+        max-width: 1060px;
+        margin: clamp(28px, 4vw, 48px) auto 0;
+
+        /* Only the parts of the chosen mask are visible, and all of them share the same space: */
+        .stack {
+            display: grid;
+
+            > .when {
+                grid-area: 1 / 1;
+            }
+        }
+
+        .website > .when {
+            transition: opacity 0.3s ease, visibility 0.3s;
+        }
+
+        .when {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        &:has(#mask-none:checked) .when.none,
+        &:has(#mask-chrome:checked) .when.chrome,
+        &:has(#mask-edge:checked) .when.edge,
+        &:has(#mask-iphone:checked) .when.iphone,
+        &:has(#mask-firefox:checked) .when.firefox {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    .window {
+        position: relative;
+    }
+
+    .masks {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        max-width: 760px;
+        margin: 0 auto clamp(24px, 3vw, 36px);
+        padding: 0;
+        border: 0;
+
+        label {
+            display: grid;
+            justify-items: center;
+            align-content: start;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.3;
+            text-align: center;
+            color: var(--secondary);
+            cursor: pointer;
+
+            &:has(:checked) {
+                color: var(--text);
+            }
+
+            @media (max-width: 800px) {
+                gap: 8px;
+                font-size: 12px;
+            }
+        }
+
+        .face {
+            display: block;
+            width: min(76px, 82%);
+            border-radius: 24%;
+            color: light-dark(#B4B4B8, #636368);
+            transition: color 0.2s ease, transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+        }
+
+        svg {
+            display: block;
+            width: 100%;
+            fill: currentColor;
+        }
+
+        label:hover .face {
+            color: light-dark(#8A8A90, #8E8E93);
+        }
+
+        label:has(:checked) .face {
+            color: var(--accent);
+            transform: scale(1.14) rotate(7deg);
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        :focus-visible + .face {
+            outline: 3px solid var(--accent);
+            outline-offset: 5px;
+        }
+    }
+
+    .browser {
+        overflow: hidden;
+        border-radius: 26px;
+        background: var(--paper);
+        box-shadow: 0 0 0 1px light-dark(#D2D2D2, #4A4A4A), 0 28px 54px rgb(0 0 0 / 0.26);
+        color: var(--ink);
+        font-size: 16px;
+        text-align: left;
+
+        .website {
+            height: 520px;
+
+            > .when {
+                min-height: 0;
+                background: var(--paper);
+            }
+        }
+    }
+
+    .site {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        height: 520px;
+        padding: 20px 28px 28px;
+
+        > b {
+            font-size: 22px;
+            letter-spacing: -0.03em;
+        }
+
+        .banner {
+            position: relative;
+            flex: 1;
+            overflow: hidden;
+            border-radius: 20px;
+            color: #FFFFFF;
+
+            .scene {
+                position: absolute;
+                inset: 0;
+                height: 100%;
+            }
+
+            p {
+                position: relative;
+                max-width: 8em;
+                margin: 0;
+                padding: 26px 30px;
+                font-size: 42px;
+                font-weight: 700;
+                line-height: 1.05;
+                letter-spacing: -0.035em;
+            }
+        }
+
+        ul {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 16px;
+            border-radius: 14px;
+            background: var(--card);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        small {
+            display: block;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        .offer {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 10px 10px 18px;
+            border-radius: 14px;
+            background: var(--card);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* The mobile version, in the middle of a large window: */
+        &.mobile {
+            width: min(320px, 100%);
+            margin: 0 auto;
+            padding-inline: 14px;
+            box-shadow: -1px 0 light-dark(#E3E8ED, #26323D), 1px 0 light-dark(#E3E8ED, #26323D);
+
+            .banner p {
+                padding: 20px 22px;
+                font-size: 32px;
+            }
+
+            ul {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 8px;
+            }
+
+            li:nth-child(3) {
+                display: none;
+            }
+
+            .offer {
+                justify-content: space-between;
+            }
+        }
+
+        &.stop {
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            text-align: center;
+
+            strong {
+                max-width: 9em;
+                font-size: clamp(30px, 4.6vw, 50px);
+                line-height: 1.05;
+                letter-spacing: -0.035em;
+            }
+
+            p {
+                max-width: 24em;
+                margin: 0 0 8px;
+                font-size: 18px;
+                color: var(--muted);
+            }
+        }
+    }
+
+    .pill {
+        flex: none;
+        padding: 9px 18px;
+        border-radius: 100px;
+        background: #0A6EBD;
+        color: #FFFFFF;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .popover {
+        width: min(344px, 100%);
+        padding: 18px 20px 20px;
+        text-align: left;
+
+        > * {
+            font-size: 13px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .icon img {
+            width: 38px;
+        }
+
+        b {
+            display: block;
+            margin: 12px 0 8px;
+            letter-spacing: 0.02em;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .stack {
+            flex: 1;
+            min-width: 0;
+            padding: 4px 12px;
+            border-radius: 100px;
+            background: light-dark(#E6E6E8, #4A4A4E);
+            font-weight: 500;
+            grid-template-columns: minmax(0, 1fr);
+
+            .when {
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+    }
+
+    .request {
+        padding: 15px 22px 18px;
+        background: #161616;
+        color: #F2F2F2;
+        font: 13px/1.6 ui-monospace, "SF Mono", Menlo, monospace;
+
+        > span {
+            color: #A0A0A0;
+        }
+
+        .stack {
+            overflow-wrap: anywhere;
+        }
+    }
+
+    /* Keep the popover inside of the page, with its arrow on the extension: */
+    @media (min-width: 801px) and (max-width: 1140px) {
+        .window .popover {
+            --arrow: calc(50% + 14px);
+
+            translate: calc(50% - 14px) 0;
+        }
+    }
+
+    @media (max-width: 800px) {
+        .window {
+            --safari-size: 12px;
+        }
+
+        .popover {
+            padding-inline: 14px;
+
+            .row {
+                gap: 6px;
+            }
+
+            .stack {
+                padding-inline: 8px;
+            }
+        }
+
+        .browser {
+            .website, .site {
+                height: 570px;
+            }
+
+            /* The popover covers the top of the website: */
+            .site {
+                padding: 168px 14px 16px;
+
+                .banner p {
+                    padding: 18px 20px;
+                    font-size: 32px;
+                }
+
+                ul {
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: 8px;
+                }
+
+                li:nth-child(3) {
+                    display: none;
+                }
+            }
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .demo .website > .when, .masks .face {
+            transition: none;
+        }
+    }
+
+    .phones {
+        .frame.iphone:not(:only-child) {
+            --width: 33cqw;
+        }
+
+        .frame.iphone-duo:not(:only-child) {
+            --width: 62cqw;
+        }
+    }
+
+    .advanced {
+        .mac {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(28px, 4vw, 56px);
+            padding-bottom: clamp(24px, 3vw, 36px);
+
+            @media (max-width: 800px) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            p {
+                max-width: 24em;
+                margin: 8px 0 0;
+                font-size: 17px;
+                color: #A9A9A9;
+            }
+
+            .art {
+                height: auto;
+                min-height: 0;
+                margin: 0;
+            }
+
+            img {
+                width: min(420px, 100%);
+            }
+        }
+
+        .custom, .webapp {
+            height: auto;
+            min-height: 0;
+            padding-bottom: clamp(28px, 3vw, 36px);
+        }
+
+        .custom {
+            justify-content: flex-start;
+
+            @media (max-width: 800px) {
+                height: auto;
+                padding-bottom: 28px;
+            }
+
+            .screen {
+                width: min(440px, 100%);
+                overflow: hidden;
+                border-radius: 8.4% / 12.9%;
+            }
+
+            img {
+                width: 100%;
+            }
+        }
+
+        .webapp {
+            justify-content: flex-start;
+
+            .app {
+                width: min(440px, 100%);
+                overflow: hidden;
+                border-radius: 18px;
+                background: light-dark(#FFFFFF, #0D151D);
+                color: light-dark(#0B1B2B, #F2F6F9);
+            }
+
+            .title {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+                padding: 11px 16px;
+                background: light-dark(#F1F1F3, #323236);
+                font-size: 14px;
+                font-weight: 600;
+
+                &::before {
+                    content: "";
+                    width: 11px;
+                    height: 11px;
+                    border-radius: 50%;
+                    background: #FF5F57;
+                    box-shadow: 18px 0 #FEBC2E, 36px 0 #28C840;
+                }
+
+                svg {
+                    justify-self: end;
+                    width: 21px;
+                    fill: var(--accent);
+                }
+            }
+
+            .scene {
+                height: 246px;
+            }
+        }
+
+        .downloads {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            padding-bottom: clamp(24px, 3vw, 36px);
+
+            @media (max-width: 800px) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            div {
+                display: grid;
+                justify-items: center;
+                align-content: center;
+                gap: 14px;
+                min-height: 210px;
+                padding: 24px 16px;
+                border-radius: 20px;
+                background: light-dark(#FFFFFF, #0D151D);
+                color: light-dark(#0B1B2B, #F2F6F9);
+                text-align: center;
+
+                @media (max-width: 800px) {
+                    min-height: 160px;
+                }
+            }
+
+            strong {
+                font-size: 26px;
+                line-height: 1.1;
+                letter-spacing: -0.03em;
+            }
+
+            small {
+                font-size: 14px;
+                color: light-dark(#50606F, #9FAEBB);
+            }
+        }
+    }
+</style>
+
+<svg class="symbols" aria-hidden="true"><defs><linearGradient id="harborline-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3A66"/><stop offset=".55" stop-color="#3F78A8"/><stop offset="1" stop-color="#F2A27A"/></linearGradient><linearGradient id="harborline-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C6C99"/><stop offset="1" stop-color="#072A47"/></linearGradient><g id="harborline"><path fill="url(#harborline-sky)" d="M0 0h1200v430H0z"/><circle cx="800" cy="392" r="74" fill="#FFD9A8"/><path fill="#285C86" d="M0 430l150-86 120 52 130-74 190 108zM860 430l130-62 90 34 120-52v80z"/><path fill="url(#harborline-sea)" d="M0 424h1200v196H0z"/><path stroke="#FFD9A8" stroke-width="5" stroke-linecap="round" opacity=".7" d="M738 446h124M756 466h88M728 488h144M770 510h62"/><g transform="translate(470 356)"><path fill="#fff" d="M54 0h166l22 38H42zM22 38h268l16 34H8z"/><path fill="#0B3A66" d="M66 11h30v15H66zM108 11h30v15h-30zM150 11h30v15h-30zM44 48h26v13H44zM84 48h26v13H84zM124 48h26v13h-26zM164 48h26v13h-26zM204 48h26v13h-26zM244 48h26v13h-26z"/><path fill="#E8452F" d="M130-34h34V0h-34zM-14 72h346l-34 46H22z"/></g><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45" d="M430 482h120M640 482h190M140 530h150M930 548h170M560 572h130"/></g><path id="mask" d="M71.422,3.795C95.518,-2.725 105.682,-21.319 99.027,-46.505L89.878,-80.702C87.326,-89.916 81.328,-93.299 71.938,-90.798L23.574,-77.93C14.194,-75.43 10.79,-69.516 13.239,-60.166L22.316,-26C29.012,-0.918 47.263,10.242 71.422,3.795ZM69.339,-3.955C50.113,1.062 35.581,-7.881 30.19,-28.042L21.093,-61.887C19.949,-66.243 21.497,-68.944 25.801,-70.191L73.917,-83.069C78.2,-84.264 81.078,-82.602 82.169,-78.195L91.194,-44.401C96.626,-24.096 88.524,-9.117 69.339,-3.955ZM66.69,-13.982C76.983,-16.828 83.618,-24.566 83.929,-34.321C83.981,-36.779 81.844,-37.723 79.801,-36.075C73.16,-31.418 66.118,-29.538 62.795,-28.655C59.42,-27.731 52.41,-25.831 44.241,-26.579C41.669,-26.921 40.248,-25.013 41.586,-22.979C46.738,-14.731 56.365,-11.282 66.69,-13.982ZM42.845,-45.076C46.312,-45.99 48.036,-44.37 49.511,-44.744C50.548,-44.982 50.995,-46.332 50.497,-48.128C49.5,-52.426 44.818,-55.084 40.55,-53.807C36.128,-52.696 33.429,-48.128 34.654,-43.923C35.204,-42.075 36.305,-41.131 37.29,-41.411C38.775,-41.836 39.357,-44.142 42.845,-45.076ZM71.747,-52.896C75.235,-53.861 76.938,-52.2 78.423,-52.512C79.46,-52.854 79.908,-54.214 79.409,-55.958C78.361,-60.267 73.782,-62.873 69.463,-61.586C65.03,-60.527 62.33,-56 63.555,-51.743C64.095,-49.948 65.124,-48.951 66.203,-49.252C67.677,-49.677 68.269,-51.982 71.747,-52.896Z"/></defs></svg>
+
+<header class="hero">
+    <div class="introduction">
+        {% include app-icon.html %}
+        <h1>BrowserMask</h1>
+        <p class="tagline">Some websites change with the browser that you use. BrowserMask is a Safari extension that lets you choose which one they see.</p>
+        {% include app-action.html %}
+    </div>
+    <div class="demo">
+        <fieldset class="masks" aria-label="Choose a mask">
+            <label><input type="radio" name="mask" id="mask-none" checked><span class="face"><svg viewBox="8 -96 98 106" aria-hidden="true"><use href="#mask"/></svg></span>No mask</label>
+            <label><input type="radio" name="mask" id="mask-chrome"><span class="face"><svg viewBox="8 -96 98 106" aria-hidden="true"><use href="#mask"/></svg></span>Chrome on Mac</label>
+            <label><input type="radio" name="mask" id="mask-edge"><span class="face"><svg viewBox="8 -96 98 106" aria-hidden="true"><use href="#mask"/></svg></span>Edge on Windows</label>
+            <label><input type="radio" name="mask" id="mask-iphone"><span class="face"><svg viewBox="8 -96 98 106" aria-hidden="true"><use href="#mask"/></svg></span>Safari on iPhone</label>
+            <label><input type="radio" name="mask" id="mask-firefox"><span class="face"><svg viewBox="8 -96 98 106" aria-hidden="true"><use href="#mask"/></svg></span>Firefox on Android</label>
+        </fieldset>
+        <div class="window">
+            <div class="popover safari-popover" aria-hidden="true">
+                <header>BrowserMask{% include app-icon.html %}</header>
+                <b>HARBORLINE.EXAMPLE</b>
+                <div class="row">Select Browser:
+                    <div class="stack">
+                        <span class="when none">Safari – Built-In</span>
+                        <span class="when chrome">Google Chrome – macOS</span>
+                        <span class="when edge">Microsoft Edge – Windows</span>
+                        <span class="when iphone">Safari – iOS</span>
+                        <span class="when firefox">Firefox – Android</span>
+                    </div>
+                </div>
+            </div>
+            <div class="browser">
+                {% capture extension %}<span class="safari-extension" aria-hidden="true"><svg viewBox="8 -96 98 106"><use href="#mask"/></svg></span>{% endcapture %}
+                {% include app-safari.html address="harborline.example" extension=extension %}
+                <div class="website stack">
+                    <div class="when none">
+                        <div class="site stop">
+                            <strong>Your browser is not supported</strong>
+                            <p>Harborline does not work in Safari. Please open this page in another browser.</p>
+                        </div>
+                    </div>
+                    <div class="when chrome">
+                        <div class="site">
+                            <b>Harborline</b>
+                            <div class="banner"><svg class="scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#harborline"/></svg><p>Cross the bay at sunset</p></div>
+                            <ul><li><span>Pine Island<small>25 minutes</small></span>18:10</li><li><span>North Cape<small>40 minutes</small></span>18:35</li><li><span>Lighthouse Point<small>15 minutes</small></span>18:50</li></ul>
+                        </div>
+                    </div>
+                    <div class="when edge">
+                        <div class="site">
+                            <b>Harborline</b>
+                            <div class="offer">Windows app <span class="pill">Download</span></div>
+                            <div class="banner"><svg class="scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#harborline"/></svg><p>Cross the bay at sunset</p></div>
+                        </div>
+                    </div>
+                    <div class="when iphone">
+                        <div class="site mobile">
+                            <b>Harborline</b>
+                            <div class="banner"><svg class="scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#harborline"/></svg><p>Cross the bay at sunset</p></div>
+                            <ul><li><span>Pine Island<small>25 minutes</small></span>18:10</li><li><span>North Cape<small>40 minutes</small></span>18:35</li><li><span>Lighthouse Point<small>15 minutes</small></span>18:50</li></ul>
+                        </div>
+                    </div>
+                    <div class="when firefox">
+                        <div class="site mobile">
+                            <b>Harborline</b>
+                            <div class="offer">Android app <span class="pill">Install</span></div>
+                            <div class="banner"><svg class="scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#harborline"/></svg><p>Cross the bay at sunset</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="request"><span>User-Agent:</span>
+                    <div class="stack">
+                        <span class="when none">Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Safari/605.1.15</span>
+                        <span class="when chrome">Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36</span>
+                        <span class="when edge">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36 Edg/153.0.0.0</span>
+                        <span class="when iphone">Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1</span>
+                        <span class="when firefox">Mozilla/5.0 (Android 16; Mobile; rv:155.0) Gecko/155.0 Firefox/155.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="feature">
+    <div class="text">
+        <h2>Skip the “open in our app”</h2>
+        <p>Many websites ask you to get their app when you visit them from an iPhone. Choose Safari for Mac as the mask, and they can treat you like someone on a computer.</p>
+        <p>It also helps with the ones that ask for another browser but work well in Safari.</p>
+    </div>
+    <div class="frames">
+        <div class="frame iphone">
+            <picture>
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-before-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-before-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-before.web.avif" %}" type="image/avif">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-before.web.webp" %}" type="image/webp">
+                <img src="{% include app-resource.html app=page.slug name="iphone-before.web.png" %}" alt="A ferry website on an iPhone, covered by a message to open its app." width="720" height="1565" loading="lazy">
+            </picture>
+        </div>
+        <div class="frame iphone">
+            <picture>
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-masked-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-masked-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-masked.web.avif" %}" type="image/avif">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-masked.web.webp" %}" type="image/webp">
+                <img src="{% include app-resource.html app=page.slug name="iphone-masked.web.png" %}" alt="The same website with a mask, without the message." width="720" height="1565" loading="lazy">
+            </picture>
+        </div>
+    </div>
+</section>
+
+<section class="feature">
+    <div class="frames">
+        <div class="frame ipad">
+            <picture>
+                <source srcset="{% include app-resource.html app=page.slug name="ipad-extension-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="ipad-extension-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="ipad-extension.web.avif" %}" type="image/avif">
+                <source srcset="{% include app-resource.html app=page.slug name="ipad-extension.web.webp" %}" type="image/webp">
+                <img src="{% include app-resource.html app=page.slug name="ipad-extension.web.png" %}" alt="BrowserMask in Safari on an iPad, over a ferry website." width="1600" height="1200" loading="lazy">
+            </picture>
+        </div>
+        <div class="frame iphone">
+            <picture>
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-extension-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-extension-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-extension.web.avif" %}" type="image/avif">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-extension.web.webp" %}" type="image/webp">
+                <img src="{% include app-resource.html app=page.slug name="iphone-extension.web.png" %}" alt="BrowserMask in Safari on an iPhone, with Safari for Mac as the browser of the website." width="720" height="1565" loading="lazy">
+            </picture>
+        </div>
+    </div>
+    <div class="text">
+        <h2>Change it right in Safari</h2>
+        <p>Open BrowserMask from the page menu or the toolbar, and choose a browser. The page loads again with its new mask.</p>
+        <p>Your choice is saved for that website, so it is already there on your next visit.</p>
+    </div>
+</section>
+
+<section class="feature">
+    <div class="text">
+        <h2>One for all, or one for each</h2>
+        <p>Set a default browser for every website, and a different one for those that need it. The app shows all of them in one place, so you can review or remove them at any time.</p>
+    </div>
+    <div class="frames phones">
+        <div class="frame iphone">
+            <picture>
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-settings-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-settings-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-settings.web.avif" %}" type="image/avif">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-settings.web.webp" %}" type="image/webp">
+                <img src="{% include app-resource.html app=page.slug name="iphone-settings.web.png" %}" alt="The default browser and the websites with their own browser on an iPhone." width="720" height="1565" loading="lazy">
+            </picture>
+        </div>
+        <div class="frame iphone-duo">
+            <picture>
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-duo-settings-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-duo-settings-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-duo-settings.web.avif" %}" type="image/avif">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-duo-settings.web.webp" %}" type="image/webp">
+                <img src="{% include app-resource.html app=page.slug name="iphone-duo-settings.web.png" %}" alt="The default browser and the website settings on an iPhone Duo." width="1600" height="1126" loading="lazy">
+            </picture>
+        </div>
+    </div>
+</section>
+
+<section class="advanced">
+    <h2>There is more behind the mask</h2>
+    <ul>
+        <li class="wide">
+            <h3>See what others see</h3>
+            <p>Websites often choose the download for you. Change the mask to get the one for another system, or to check your own website.</p>
+            <div class="art downloads">
+                <div><strong>Harborline for Mac</strong><span class="pill">Download</span><small>Safari – macOS</small></div>
+                <div><strong>Harborline for Windows</strong><span class="pill">Download</span><small>Google Chrome – Windows</small></div>
+                <div><strong>Harborline for Android</strong><span class="pill">Install</span><small>Firefox – Android</small></div>
+            </div>
+        </li>
+        <li>
+            <h3>Make your own mask</h3>
+            <p>Is the one you need missing? Add a custom browser with any name and user agent, and edit it later.</p>
+            <div class="art custom"><div class="screen">
+                <picture>
+                    <source srcset="{% include app-resource.html app=page.slug name="iphone-custom-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                    <source srcset="{% include app-resource.html app=page.slug name="iphone-custom-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
+                    <source srcset="{% include app-resource.html app=page.slug name="iphone-custom.web.avif" %}" type="image/avif">
+                    <source srcset="{% include app-resource.html app=page.slug name="iphone-custom.web.webp" %}" type="image/webp">
+                    <img src="{% include app-resource.html app=page.slug name="iphone-custom.web.png" %}" alt="A custom browser called Smart TV, with its user agent." width="960" height="625" loading="lazy">
+                </picture>
+            </div></div>
+        </li>
+        <li>
+            <h3>In your web apps too</h3>
+            <p>Add a website to the Dock of your Mac, and turn on BrowserMask in its settings.</p>
+            <div class="art webapp"><div class="app" aria-hidden="true"><div class="title"><span>Harborline</span><svg viewBox="8 -96 98 106" aria-hidden="true"><use href="#mask"/></svg></div><svg class="scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#harborline"/></svg></div></div>
+        </li>
+        <li class="wide mac">
+            <div>
+                <h3>On your Mac too</h3>
+                <p>BrowserMask also works in Safari for Mac. Its window shows which websites have a mask, and which one.</p>
+            </div>
+            <div class="art">
+                <picture>
+                    <source srcset="{% include app-resource.html app=page.slug name="mac-settings-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                    <source srcset="{% include app-resource.html app=page.slug name="mac-settings-dark.web.webp" %}" type="image/webp" media="(prefers-color-scheme: dark)">
+                    <source srcset="{% include app-resource.html app=page.slug name="mac-settings.web.avif" %}" type="image/avif">
+                    <source srcset="{% include app-resource.html app=page.slug name="mac-settings.web.webp" %}" type="image/webp">
+                    <img src="{% include app-resource.html app=page.slug name="mac-settings.web.png" %}" alt="The BrowserMask window on a Mac, with four websites and their browsers." width="1160" height="1304" loading="lazy">
+                </picture>
+            </div>
+        </li>
+    </ul>
+</section>
+
+<section class="details">
+    <h2>Made for Safari</h2>
+    <ul>
+        <li>
+            <h3>Popular browsers included</h3>
+            <p>Safari, Chrome, Edge, and Firefox, on computers and phones. Their user agents are updated with the app.</p>
+        </li>
+        <li>
+            <h3>On iPhone, iPad, and Mac</h3>
+            <p>Buy it once and use it on all your devices, without a subscription.</p>
+        </li>
+        <li>
+            <h3>You decide where it works</h3>
+            <p>Safari asks before BrowserMask can work on a website. Allow it on one, or on all of them.</p>
+        </li>
+        <li>
+            <h3>Privacy by design</h3>
+            <p>BrowserMask works on your device, and does not collect or send any data.</p>
+        </li>
+        <li>
+            <h3>Back to normal in a second</h3>
+            <p>Choose the built-in browser, and the website sees Safari again.</p>
+        </li>
+        <li>
+            <h3>Good to know</h3>
+            <p>A mask changes the user agent that Safari sends. Some websites also check other things, so it does not work with all of them.</p>
+        </li>
+    </ul>
+</section>
+
+<section class="ending">
+    {% include app-icon.html %}
+    <h2>Try on your first mask</h2>
+    {% include app-action.html %}
+</section>
