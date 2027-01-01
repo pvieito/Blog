@@ -1,0 +1,1342 @@
+---
+# From the house of the icon:
+accent: "#F5B93F"
+---
+
+<style>
+    .button {
+        color: #000000;
+    }
+
+    .hero {
+        padding-inline: 0;
+        overflow-x: clip;
+    }
+
+    .introduction {
+        padding-inline: var(--gutter);
+    }
+
+    /* The desktop has the light of each device in its own image, and they are added like real light: */
+    .desktop {
+        --light: 0.7s ease;
+
+        position: relative;
+        width: min(1440px, calc(100vw - 48px));
+        margin: clamp(32px, 4vw, 52px) auto 0;
+        container-type: inline-size;
+        line-height: 1.3;
+
+        /* It is the screen of a MacBook Pro, with the interface at its real scale. Like a Mac, it is light by day and dark by night: */
+        --point: calc(100cqw / 1512);
+        --menu-left: 68.9cqw;
+        color-scheme: dark;
+
+        &[data-time="morning"] {
+            color-scheme: light;
+        }
+
+        &.adjusting {
+            --light: 0s;
+        }
+    }
+
+    .menu {
+        color: light-dark(#1D1D1F, #F2F2F2);
+    }
+
+    .screen {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+        border-radius: 22px;
+        background: #000000;
+        box-shadow: 0 0 0 1px #4A4A4A, 0 30px 60px rgb(0 0 0 / 0.34);
+    }
+
+    .room {
+        position: absolute;
+        inset: 0;
+        isolation: isolate;
+        background: #000000;
+    }
+
+    .sky, .window {
+        position: absolute;
+        left: 5.22%;
+        top: 26.65%;
+        width: 17.77%;
+        height: 31.93%;
+    }
+
+    .sky {
+        mask: url("{% include app-resource.html app=page.slug name="room-panes.web.webp" %}") 0 0 / 100% 100%;
+
+        i {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        .morning { background: radial-gradient(90% 34% at 20% 104%, #7F9B6B 98%, transparent), radial-gradient(110% 30% at 90% 104%, #92AC7B 98%, transparent), linear-gradient(#8FC3EC, #E4F1F8 80%); }
+        .evening { background: radial-gradient(90% 34% at 20% 104%, #0D1118 98%, transparent), radial-gradient(110% 30% at 90% 104%, #141923 98%, transparent), linear-gradient(#141C3C, #4A3F68 50%, #C9785C 82%); }
+        .night { background: radial-gradient(90% 34% at 20% 104%, #020306 98%, transparent), radial-gradient(110% 30% at 90% 104%, #04060A 98%, transparent), linear-gradient(#04060F, #0E1630); }
+    }
+
+    .desktop[data-time="morning"] .sky .morning,
+    .desktop[data-time="evening"] .sky .evening,
+    .desktop[data-time="night"] .sky .night {
+        opacity: 1;
+    }
+
+    .window {
+        overflow: hidden;
+        isolation: isolate;
+        background: #000000;
+        clip-path: inset(0 0 calc(var(--blinds-open) * 94%) 0);
+        transition: clip-path 1s ease;
+    }
+
+    .adjusting .window {
+        transition: none;
+    }
+
+    .light {
+        position: absolute;
+        inset: 0;
+        background-size: 100% 100%;
+        background-blend-mode: multiply;
+        mix-blend-mode: plus-lighter;
+        transition: opacity var(--light), background-color var(--light);
+    }
+
+    .day { opacity: var(--day); }
+    .dusk { opacity: var(--dusk); background-color: #93A9E8; }
+    .ceiling { opacity: var(--ceiling); background-color: var(--ceiling-color); }
+    .lamp { opacity: var(--lamp); background-color: var(--lamp-color); }
+    .strip { opacity: var(--strip); background-color: var(--strip-color); }
+
+    /* The blinds stop part of the sun: */
+    .room > .day {
+        opacity: calc(var(--day) * (0.35 + 0.65 * var(--blinds-open)));
+    }
+
+    {% assign lights = "day,dusk,ceiling,lamp,strip" | split: "," %}
+    {%- for light in lights %}
+    {%- capture image %}{% include app-resource.html app=page.slug name="room-" %}{{ light }}{% endcapture %}
+    .room > .{{ light }} { background-image: image-set(url("{{ image }}.web.avif") type("image/avif"), url("{{ image }}.web.webp") type("image/webp")); }
+    .window > .{{ light }} { background-image: image-set(url("{{ image }}-blinds.web.avif") type("image/avif"), url("{{ image }}-blinds.web.webp") type("image/webp")); }
+    {% endfor %}
+
+    .thermostat {
+        position: absolute;
+        left: 26.34%;
+        top: 45.44%;
+        width: 1.9%;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        translate: -50% -50%;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 0.12cqw #FF9F45;
+        color: #FFFFFF;
+        font-size: 0.72cqw;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        transition: opacity 0.4s;
+    }
+
+    .purifier {
+        position: absolute;
+        left: 16.33%;
+        top: 70.1%;
+        width: 0.42%;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: #8CF5B4;
+        box-shadow: 0 0 0.8cqw 0.2cqw rgb(110 240 160 / 0.7);
+        transition: opacity 0.4s;
+    }
+
+    .bar, .status, .menu {
+        font-size: calc(13 * var(--point));
+    }
+
+    .bar {
+        position: absolute;
+        inset: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: calc(20 * var(--point));
+        height: calc(28 * var(--point));
+        padding: 0 calc(18 * var(--point));
+        color: light-dark(#000000, #FFFFFF);
+        font-weight: 500;
+        transition: color 1s;
+
+        b {
+            font-weight: 700;
+        }
+
+        svg {
+            position: absolute;
+            left: calc(var(--menu-left) + 49 * var(--point));
+            width: calc(18 * var(--point));
+            height: calc(18 * var(--point));
+        }
+
+        .logo {
+            position: static;
+            width: calc(14 * var(--point));
+            height: calc(16 * var(--point));
+            margin-top: calc(-2 * var(--point));
+            stroke: none;
+        }
+
+        .controls {
+            left: calc(var(--menu-left) + 85 * var(--point));
+        }
+
+        time {
+            margin-left: auto;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    .status {
+        position: absolute;
+        left: var(--menu-left);
+        top: calc(2 * var(--point));
+        display: grid;
+        place-items: center;
+        width: calc(36 * var(--point));
+        height: calc(24 * var(--point));
+        padding: 0;
+        border: 0;
+        border-radius: calc(12 * var(--point));
+        background: none;
+        color: light-dark(#000000, #FFFFFF);
+        cursor: pointer;
+        transition: color 1s;
+
+        &[aria-expanded="true"] {
+            background: color-mix(in srgb, currentColor 20%, transparent);
+        }
+
+        svg {
+            width: calc(18 * var(--point));
+            height: calc(18 * var(--point));
+        }
+    }
+
+    .desktop svg {
+        display: block;
+        fill: currentColor;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .desktop .status svg {
+        stroke: none;
+    }
+
+    .menu, .submenu {
+        padding: calc(5 * var(--point));
+        border-radius: calc(12 * var(--point));
+        isolation: isolate;
+
+        /* The material is in its own layer, so the submenu can blur the room too: */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: inherit;
+            background: light-dark(rgb(255 245 235 / 0.5), rgb(58 48 52 / 0.62));
+            box-shadow: inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.16)), 0 0 0 0.5px rgb(0 0 0 / 0.4), 0 calc(10 * var(--point)) calc(30 * var(--point)) rgb(0 0 0 / 0.3);
+            backdrop-filter: blur(calc(30 * var(--point))) saturate(1.5);
+            transition: background-color 1s;
+        }
+    }
+
+    .menu {
+        position: absolute;
+        left: var(--menu-left);
+        top: calc(26 * var(--point));
+        width: calc(254 * var(--point));
+
+        &[hidden] {
+            display: none;
+        }
+
+        h3, h4 {
+            height: calc(24.5 * var(--point));
+            margin: 0;
+            padding: calc(6 * var(--point)) 0 0 calc(25 * var(--point));
+            color: light-dark(rgb(0 0 0 / 0.5), rgb(255 255 255 / 0.5));
+            font-size: calc(12 * var(--point));
+            font-weight: 600;
+            line-height: calc(17 * var(--point));
+            letter-spacing: 0;
+        }
+
+        hr {
+            margin: calc(5 * var(--point)) calc(11 * var(--point)) calc(5 * var(--point)) calc(25 * var(--point));
+            border: 0;
+            border-top: 1px solid light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.18));
+        }
+    }
+
+    .item {
+        position: relative;
+        display: flex;
+        border-radius: calc(8 * var(--point));
+
+        > button, > p {
+            display: grid;
+            grid-template-columns: calc(19 * var(--point)) calc(23 * var(--point)) 1fr auto;
+            align-items: center;
+            flex: 1;
+            min-height: calc(24 * var(--point));
+            margin: 0;
+            padding: 0 calc(9 * var(--point)) 0 calc(5 * var(--point));
+            border: 0;
+            border-radius: inherit;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        > p {
+            grid-template-columns: calc(19 * var(--point)) calc(23 * var(--point)) auto 1fr auto;
+        }
+
+        > button {
+            cursor: pointer;
+        }
+
+        svg {
+            width: calc(16 * var(--point));
+            height: calc(16 * var(--point));
+        }
+
+        > button::before, > p::before {
+            content: "";
+            width: calc(4.5 * var(--point));
+            height: calc(9 * var(--point));
+            margin: calc(-3 * var(--point)) 0 0 calc(5 * var(--point));
+        }
+
+        > [aria-pressed="true"]::before, &.checked > p::before {
+            border: solid currentColor;
+            border-width: 0 calc(2.1 * var(--point)) calc(2.1 * var(--point)) 0;
+            rotate: 38deg;
+        }
+
+        > [aria-pressed="mixed"]::before, &.detected > p::before {
+            width: calc(9 * var(--point));
+            height: calc(1.8 * var(--point));
+            margin: 0 0 0 calc(3 * var(--point));
+            background: currentColor;
+        }
+
+        kbd {
+            color: light-dark(rgb(0 0 0 / 0.36), rgb(255 255 255 / 0.4));
+            font: inherit;
+            letter-spacing: calc(1.5 * var(--point));
+        }
+
+        > .more::after {
+            content: "";
+            grid-column: -2;
+            width: calc(6 * var(--point));
+            height: calc(6 * var(--point));
+            margin-right: calc(3 * var(--point));
+            border: solid currentColor;
+            border-width: calc(2.1 * var(--point)) calc(2.1 * var(--point)) 0 0;
+            rotate: 45deg;
+        }
+
+        > button + .more {
+            display: flex;
+            flex: none;
+            justify-content: flex-end;
+            width: calc(34 * var(--point));
+
+            &::before {
+                display: none;
+            }
+        }
+
+        &.bare > * {
+            grid-template-columns: calc(20 * var(--point)) 1fr auto;
+        }
+
+        &.dim > p {
+            opacity: 0.45;
+        }
+
+        &.open {
+            background: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12));
+        }
+
+        @media (hover: hover) {
+            &:not(.dim):has(> :is(button, p):hover) {
+                background: #0A7AFF;
+
+                > button, > p, > * > kbd {
+                    color: #FFFFFF;
+                }
+            }
+        }
+
+        > button:focus-visible {
+            outline-offset: -2px;
+        }
+    }
+
+    .submenu {
+        position: absolute;
+        z-index: 1;
+        left: 100%;
+        top: calc(-5 * var(--point));
+        display: none;
+        min-width: calc(214 * var(--point));
+
+        .open > & {
+            display: block;
+        }
+
+        /* A menu without marks has no column for them: */
+        &.plain {
+            min-width: calc(199 * var(--point));
+
+            h4 {
+                padding-left: calc(10.5 * var(--point));
+            }
+
+            hr {
+                margin-left: calc(10.5 * var(--point));
+            }
+
+            .item > p {
+                grid-template-columns: 0 calc(23 * var(--point)) auto 1fr;
+                padding-left: calc(10.5 * var(--point));
+
+                &::before {
+                    display: none;
+                }
+
+                svg {
+                    grid-column: 2;
+                }
+            }
+        }
+    }
+
+    .submenu input {
+        display: block;
+        width: calc(100% - 26 * var(--point));
+        height: calc(30 * var(--point));
+        margin: 0 calc(13 * var(--point)) calc(5 * var(--point));
+        background: none;
+        appearance: none;
+        cursor: pointer;
+
+        &::-webkit-slider-runnable-track {
+            height: calc(12 * var(--point));
+            border-radius: calc(6 * var(--point));
+            background: var(--track);
+        }
+
+        &::-moz-range-track {
+            height: calc(12 * var(--point));
+            border-radius: calc(6 * var(--point));
+            background: var(--track);
+        }
+
+        &::-webkit-slider-thumb {
+            box-sizing: border-box;
+            width: calc(22 * var(--point));
+            height: calc(22 * var(--point));
+            margin-top: calc(-5 * var(--point));
+            border: calc(2 * var(--point)) solid light-dark(#1D1D1F, #FFFFFF);
+            border-radius: 50%;
+            background: var(--thumb, #8E8E93);
+            appearance: none;
+        }
+
+        &::-moz-range-thumb {
+            box-sizing: border-box;
+            width: calc(22 * var(--point));
+            height: calc(22 * var(--point));
+            border: calc(2 * var(--point)) solid light-dark(#1D1D1F, #FFFFFF);
+            border-radius: 50%;
+            background: var(--thumb, #8E8E93);
+        }
+    }
+
+    .amount { --track: linear-gradient(90deg, #000000, #FFFFFF); --thumb: color-mix(in srgb, #FFFFFF var(--value), #000000); }
+    .hue { --track: linear-gradient(90deg, #FF2A1A, #FFE600, #1FF03A, #1FF0FF, #1A3CFF, #F02BFF, #FF2A1A); }
+    .saturation { --track: linear-gradient(90deg, #FFFFFF, #FFAE0D); --thumb: color-mix(in srgb, #FFAE0D var(--value), #FFFFFF); }
+    .warmth { --track: linear-gradient(90deg, #FFFFFF, #FFAE0D); --thumb: color-mix(in srgb, #FFAE0D var(--value), #FFFFFF); }
+    .temperature { --track: linear-gradient(90deg, #1A86FF, #FF3B45); --thumb: color-mix(in srgb, #FF3B45 var(--value), #1A86FF); }
+
+    .try {
+        margin-top: 22px;
+        font-size: 15px;
+        text-align: center;
+        color: var(--secondary);
+    }
+
+    /* On a small screen, the menu goes below the room, with larger rows: */
+    @media (max-width: 1180px) {
+        .desktop {
+            --point: 1px;
+
+            width: 100%;
+            color-scheme: light dark;
+
+            &[data-time="morning"] {
+                color-scheme: light dark;
+            }
+        }
+
+        .screen {
+            aspect-ratio: 1.3;
+            max-height: 72vh;
+            width: 100%;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .room {
+            inset: 0 auto auto -4%;
+            width: 123.1%;
+            aspect-ratio: 16 / 10;
+        }
+
+        .bar, .status, .rest {
+            display: none;
+        }
+
+        .menu {
+            position: relative;
+            inset: auto;
+            width: auto;
+            max-width: 560px;
+            margin: -28px 16px 0;
+            padding: 10px;
+            border-radius: 20px;
+            font-size: 16px;
+
+            @media (min-width: 592px) {
+                margin-inline: auto;
+            }
+
+            &::before {
+                background: light-dark(rgb(250 250 250 / 0.93), rgb(34 34 36 / 0.93));
+            }
+
+            h3, h4 {
+                height: auto;
+                padding-block: 7px 4px;
+                font-size: 13px;
+            }
+        }
+
+        .item {
+            flex-wrap: wrap;
+
+            > button, > p {
+                min-height: 44px;
+            }
+
+            > button + .more {
+                width: 44px;
+                padding-right: 9px;
+            }
+
+            &.open > .more::after {
+                rotate: 135deg;
+            }
+
+            kbd {
+                display: none;
+            }
+        }
+
+        .submenu {
+            position: static;
+            width: 100%;
+            padding: 0 0 10px 24px;
+
+            &::before {
+                display: none;
+            }
+
+            input {
+                height: 38px;
+            }
+        }
+
+        .try {
+            padding-inline: 24px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .desktop, .desktop * {
+            transition: none !important;
+        }
+    }
+
+    /* The captures have the appearance of the system: */
+    .appearance {
+        @media (prefers-color-scheme: light) {
+            .dark { display: none; }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .light-mode { display: none; }
+        }
+    }
+
+    .devices {
+        padding: clamp(72px, 8vw, 120px) var(--gutter) clamp(40px, 5vw, 72px);
+
+        > p {
+            max-width: 36em;
+            margin-top: 16px;
+            color: var(--secondary);
+        }
+
+        ul {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            align-items: start;
+            gap: 28px;
+            margin: clamp(36px, 4vw, 56px) 0 0;
+            padding: 0;
+            list-style: none;
+
+            @media (max-width: 1000px) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            @media (max-width: 480px) {
+                gap: 24px 14px;
+            }
+        }
+
+        h3 {
+            margin-bottom: 14px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        img {
+            width: 100%;
+            filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.22));
+        }
+
+        /* These menus are a little narrower: */
+        li:is(:first-child, :last-child) img {
+            width: 93.5%;
+        }
+    }
+
+    .customize {
+        .frames {
+            filter: drop-shadow(0 24px 38px rgb(0 0 0 / 0.30));
+        }
+    }
+
+    .advanced {
+        .art {
+            height: 330px;
+
+            @media (max-width: 800px) {
+                height: auto;
+            }
+        }
+
+        .room-menu {
+            mask: linear-gradient(transparent, #000000 70px);
+
+            img {
+                width: min(472px, 100%);
+            }
+        }
+
+        .home-menu {
+            mask: linear-gradient(transparent, #000000 70px);
+
+            img {
+                width: min(420px, 100%);
+            }
+        }
+
+        .sensor-menu {
+            justify-content: center;
+            padding-bottom: 32px;
+
+            img {
+                width: min(300px, 100%);
+            }
+        }
+
+        .keys {
+            flex-direction: row;
+            justify-content: center;
+            gap: 14px;
+            padding-bottom: 40px;
+
+            kbd {
+                display: grid;
+                align-content: space-between;
+                width: 92px;
+                height: 92px;
+                padding: 12px;
+                border-radius: 18px;
+                background: linear-gradient(#3A3A3C, #242426);
+                box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 1px #000000, 0 7px 0 #161617, 0 16px 26px rgb(0 0 0 / 0.6);
+                color: #FFFFFF;
+                font: 600 26px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+                text-align: right;
+
+                small {
+                    font-size: 13px;
+                    font-weight: 500;
+                    text-align: left;
+                    color: #C7C7CC;
+                }
+
+                &:last-child {
+                    place-content: center;
+                    background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent), #000000 14%));
+                    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 0 0 1px #000000, 0 7px 0 #7A5712, 0 16px 26px rgb(0 0 0 / 0.6);
+                    color: #000000;
+                    font-size: 36px;
+                }
+
+                @media (max-width: 800px) {
+                    width: 78px;
+                    height: 78px;
+                }
+            }
+        }
+    }
+</style>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="house" viewBox="0 0 18 18"><path fill-rule="evenodd" d="M1.54 8.72c0 .5.36.86.91.86.24 0 .5-.11.71-.29l.33-.28v4.8c0 .99.63 1.61 1.67 1.61h7.66c1.05 0 1.68-.62 1.68-1.61V9l.35.29c.21.18.46.29.7.29.54 0 .91-.34.91-.86 0-.26-.13-.54-.37-.73L14.5 6.64V4.03c0-.29-.19-.47-.47-.47h-1.3c-.29 0-.48.18-.48.47v.74L10.19 3.03a1.83 1.83 0 0 0-2.37 0L1.91 7.99c-.23.2-.37.47-.37.73ZM6.59 10.16h2.1l-1.1 2.97c-.14.37.24.56.48.26l3.36-4.16c.06-.08.1-.15.1-.23 0-.14-.11-.24-.26-.24H9.18l1.1-2.97c.14-.37-.24-.57-.49-.27L6.43 9.69c-.06.08-.09.15-.09.23 0 .14.1.24.25.24Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" stroke="none"/><path d="M8 2v.9M8 13.100v.9M2 8h.9M13.100 8h.9M3.800 3.800l.6.6M11.600 11.600l.6.6M12.200 3.800l-.6.6M4.400 11.600l-.6.6"/></symbol>
+    <symbol id="home" viewBox="0 0 16 16"><path d="M2 8.200 8 3l6 5.200M12.200 3.600v2" fill="none"/><path stroke="none" fill-rule="evenodd" d="M8 5.200 3.600 9v4.200c0 .5.300.8.800.8h7.200c.5 0 .800-.300.800-.800V9ZM6.900 9.600h2.200V14H6.900Z"/></symbol>
+    <symbol id="moon" viewBox="0 0 16 16"><path stroke="none" d="M13.600 9.900A6 6 0 1 1 6.300 2.400a5.200 5.200 0 0 0 7.300 7.500Z"/></symbol>
+    <symbol id="dots" viewBox="0 0 16 16"><path stroke="none" d="M2.500 7a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm5.500 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm5.500 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></symbol>
+    <symbol id="air" viewBox="0 0 16 16"><path fill="none" d="M2 6h6.600a1.500 1.500 0 1 0-1.400-2M2 8.200h9.800a1.700 1.700 0 1 0-1.600-2.300M2 10.400h7a1.500 1.500 0 1 1-1.400 2"/></symbol>
+    <symbol id="blinds" viewBox="0 0 16 16"><path stroke="none" d="M4.600 2.500h9.200v1h-.6v9.200c0 .5-.300.800-.8.800H6c-.5 0-.8-.300-.8-.8V3.500h-.6Z"/><path fill="none" stroke-width="1.100" d="M2.800 3v4.200"/><circle cx="2.800" cy="8" r=".9" stroke="none"/></symbol>
+    <symbol id="bulb" viewBox="0 0 16 16"><path stroke="none" d="M8 1.500a3.900 3.900 0 0 0-3.900 3.900c0 2 1.500 2.900 1.800 5h4.200c.300-2.100 1.800-3 1.800-5A3.900 3.900 0 0 0 8 1.500ZM6 11.200h4v1.700c0 .9-.700 1.600-1.600 1.600h-.8c-.9 0-1.600-.700-1.600-1.600Z"/></symbol>
+    <symbol id="flame" viewBox="0 0 16 16"><path stroke="none" fill-rule="evenodd" d="M7 1.500c3.200 1.300 5.700 4.400 5.700 7.800 0 3.100-2 5.200-4.700 5.200S3.300 12.600 3.300 9.700c0-1.700.8-3 1.700-3.900.3.700.7 1.100 1.200 1.300C6.400 5 6.800 3.200 7 1.500Zm1.100 6.400c-.1 1-1.700 1.900-1.700 3.400 0 1.100.7 1.900 1.700 1.900s1.700-.7 1.700-1.800c0-1.400-.9-2.600-1.700-3.500Z"/></symbol>
+    <symbol id="thermometer" viewBox="0 0 16 16"><path fill="none" stroke-width="1.200" d="M5 9.300V3.600a1.500 1.500 0 0 1 3 0v5.700a2.700 2.700 0 1 1-3 0ZM10.300 3h2M10.300 5.200h2M10.300 7.400h2"/><circle cx="6.500" cy="11.500" r="1.400" stroke="none"/><path stroke-width="1.100" d="M6.500 5v6"/></symbol>
+    <symbol id="bolt" viewBox="0 0 16 16"><path stroke="none" d="M9.700 1.500 3.500 9h3.800l-1.200 5.500L12.500 7H8.700Z"/></symbol>
+    <symbol id="fan" viewBox="0 0 16 16"><path stroke="none" fill-rule="evenodd" d="M7.500 6.600C5.900 5.300 5 1.800 7.800 1.800s2.900 2.900 1.600 5.300C10.700 5.500 14.200 5 14.200 7.800s-2.900 2.900-5.300 1.600c1.600 1.300 2.100 4.800-.7 4.800s-2.900-2.900-1.600-5.300C5.300 10.500 1.800 11 1.800 8.200s2.900-2.900 5.300-1.600ZM8 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></symbol>
+    <symbol id="lock" viewBox="0 0 16 16"><rect x="3.800" y="7" width="8.400" height="7" rx="1.500" stroke="none"/><path fill="none" d="M5.600 7V5a2.400 2.400 0 0 1 4.800 0v2"/></symbol>
+    <symbol id="unlock" viewBox="0 0 16 16"><rect x="1.800" y="7" width="8.400" height="7" rx="1.500" stroke="none"/><path fill="none" d="M8.700 7V5a2.400 2.400 0 0 1 4.800 0v1.600"/></symbol>
+    <symbol id="garage" viewBox="0 0 16 16"><path stroke="none" fill-rule="evenodd" d="M1.500 2.500h13v11h-1.700V6H3.200v7.500H1.500ZM4.200 7h7.600v6.500H4.200Zm.9 1v1.500h1.500V8Zm2.200 0v1.500h1.500V8Zm2.200 0v1.500H11V8Z"/></symbol>
+    <symbol id="drop" viewBox="0 0 16 16"><path stroke="none" d="M8 1.800c1.600 2.500 4 5 4 7.900a4 4 0 0 1-8 0c0-2.900 2.400-5.400 4-7.900Z"/></symbol>
+    <symbol id="cloud" viewBox="0 0 16 16"><path stroke="none" d="M4.300 13.200a3 3 0 0 1-.3-6A4.200 4.200 0 0 1 12 7a3.100 3.100 0 0 1-.4 6.200Z"/><circle cx="12.500" cy="3.500" r="1" stroke="none"/><circle cx="4" cy="3.800" r=".8" stroke="none"/></symbol>
+    <symbol id="motion" viewBox="0 0 16 16"><path stroke-width="1.400" d="M8 1.900v2.300M8 11.800v2.300M1.900 8h2.300M11.800 8h2.300M3.700 3.700l1.600 1.600M10.700 10.700l1.600 1.600M12.300 3.700l-1.600 1.600M5.300 10.700l-1.600 1.600"/></symbol>
+    <symbol id="wand" viewBox="0 0 16 16"><path d="m3 13 6.200-6.200"/><path stroke-width="1" d="M11 1.800v2.800M9.600 3.200h2.800M13.300 6.200V8M12.400 7.100h1.800M5.500 3v2M4.500 4h2"/></symbol>
+    <symbol id="snow" viewBox="0 0 16 16"><path stroke-width="1.200" d="M8 2v12M2.800 5l10.400 6M13.200 5 2.800 11M6.500 2.900 8 4.300l1.500-1.400M6.500 13.100 8 11.700l1.500 1.400"/></symbol>
+    <symbol id="power" viewBox="0 0 16 16"><path fill="none" d="M8 2v5.500M4.900 4a5.300 5.300 0 1 0 6.200 0"/></symbol>
+    <symbol id="target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.600" fill="none" stroke-width="1.100"/><circle cx="8" cy="8" r="3.200" fill="none" stroke-width="1.100"/><circle cx="8" cy="8" r="1.100" stroke="none"/></symbol>
+    <symbol id="range" viewBox="0 0 16 16"><path fill="none" stroke-width="1.300" d="M8 2.500v11M5.500 5 8 2.500 10.500 5M5.500 11 8 13.500l2.500-2.500"/></symbol>
+    <symbol id="battery" viewBox="0 0 16 16"><rect x="1" y="4.800" width="12.400" height="6.800" rx="2" stroke="none"/><path d="M14.700 7.300v1.800"/></symbol>
+    <symbol id="gauge" viewBox="0 0 16 16"><path fill="none" stroke-width="1.200" d="M4 12.300a5.700 5.700 0 1 1 8 0M8 8.500 10.500 6"/></symbol>
+    <symbol id="hand" viewBox="0 0 16 16"><path stroke="none" d="M5.300 2.300c.6 0 1 .4 1 1v3.500l5 1.100c1 .2 1.500.9 1.300 1.900l-.6 2.700c-.2.900-.9 1.500-1.800 1.500H7.600c-.6 0-1.100-.2-1.500-.7L3.200 9.800c-.7-.9.400-1.800 1.200-1.100V3.300c0-.6.400-1 .9-1Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 16 16"><path stroke="none" d="M4.200 3h2.600v10H4.200ZM9.200 3h2.600v10H9.200Z"/></symbol>
+    <symbol id="swing" viewBox="0 0 16 16"><path fill="none" d="M2 8h12M4.700 5.300 2 8l2.700 2.700M11.300 5.300 14 8l-2.700 2.700"/></symbol>
+    <symbol id="filter" viewBox="0 0 16 16"><path d="M2.500 5h11M4 8h8M5.500 11h5"/></symbol>
+    <symbol id="wifi" viewBox="0 0 18 18"><path fill="none" stroke-width="1.900" d="M2 7.300a10 10 0 0 1 14 0M4.900 10.300a5.900 5.900 0 0 1 8.200 0"/><path stroke="none" d="M9 15.300 6.700 12.900a3.300 3.300 0 0 1 4.600 0Z"/></symbol>
+    <symbol id="controls" viewBox="0 0 18 18"><rect x="2" y="2.500" width="14" height="5.600" rx="2.800" fill="none" stroke-width="1.400"/><circle cx="5" cy="5.300" r="1.800" stroke="none"/><path stroke="none" fill-rule="evenodd" d="M4.800 9.800h8.400a3.200 3.200 0 0 1 0 6.400H4.800a3.200 3.200 0 0 1 0-6.400Zm8.200 1.300a1.900 1.900 0 1 0 0 3.800 1.900 1.900 0 0 0 0-3.800Z"/></symbol>
+</svg>
+
+<header class="hero">
+    <div class="introduction">
+        {% include app-icon.html %}
+        <h1>HomeControl</h1>
+        <p class="tagline">Your whole HomeKit home, in the menu bar of your Mac. Start a scene, dim a light, or check the temperature without leaving what you are doing.</p>
+        {% include app-action.html %}
+    </div>
+    <div class="desktop" data-time="evening" style="--day: 0; --dusk: 0.8; --blinds-open: 1; --ceiling: 0; --ceiling-color: #FBD1A3; --lamp: 0.75; --lamp-color: hsl(30 100% 71%); --strip: 0.7; --strip-color: hsl(258 100% 60%)">
+        <div class="screen">
+            <div class="room" role="img" aria-label="A living room with a window, a sofa, a ceiling light, a floor lamp, and a light strip on a shelf. Its lights follow the menu.">
+                <div class="sky"><i class="morning"></i><i class="evening"></i><i class="night"></i></div>
+                <div class="light day"></div>
+                <div class="light dusk"></div>
+                <div class="light ceiling"></div>
+                <div class="light lamp"></div>
+                <div class="light strip"></div>
+                <div class="window">
+                    <div class="light day"></div>
+                    <div class="light dusk"></div>
+                    <div class="light ceiling"></div>
+                    <div class="light lamp"></div>
+                    <div class="light strip"></div>
+                </div>
+                <span class="thermostat">21</span>
+                <span class="purifier"></span>
+            </div>
+            <div class="bar" aria-hidden="true">
+                <svg class="logo" viewBox="0 0 16 18"><path d="M11 .8c.1 1-.3 1.900-.9 2.600-.6.700-1.500 1.200-2.400 1.100-.1-.9.300-1.900.9-2.500.6-.7 1.600-1.200 2.400-1.200ZM14 13.200c-.4.900-.6 1.300-1.100 2.100-.7 1.100-1.700 2.400-3 2.400-1.100 0-1.400-.7-2.900-.7s-1.800.7-2.900.7c-1.300 0-2.200-1.200-2.900-2.300C-.9 12.300-.900 8.600.7 6.700c1-1.300 2.300-1.900 3.500-1.900 1.300 0 2.100.7 3.200.7 1 0 1.700-.7 3.200-.7 1.100 0 2.300.6 3.100 1.600-2.700 1.500-2.300 5.400.3 6.800Z"/></svg>
+                <b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span>
+                <svg class="wifi"><use href="#wifi"/></svg><svg class="controls"><use href="#controls"/></svg>
+                <time>Tue 9:15 PM</time>
+            </div>
+        </div>
+        <button class="status" type="button" aria-expanded="true" aria-controls="menu" aria-label="HomeControl menu"><svg><use href="#house"/></svg></button>
+        <div class="menu" id="menu" role="group" aria-label="Example of the HomeControl menu">
+            <h3>Scenes</h3>
+            <div class="item"><button type="button" data-scene="morning" aria-pressed="false"><svg aria-hidden="true"><use href="#sun"/></svg>Good Morning<kbd aria-hidden="true">⌥⌘1</kbd></button></div>
+            <div class="item"><button type="button" data-scene="movie" aria-pressed="true"><svg aria-hidden="true"><use href="#home"/></svg>Movie Time<kbd aria-hidden="true">⌥⌘2</kbd></button></div>
+            <div class="item"><button type="button" data-scene="night" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg>Good Night<kbd aria-hidden="true">⌥⌘3</kbd></button></div>
+            <div class="item">
+                <button type="button" class="more" aria-expanded="false"><svg aria-hidden="true"><use href="#dots"/></svg>Other</button>
+                <div class="submenu">
+                    <div class="item"><button type="button" data-scene="arrive" aria-pressed="false"><svg aria-hidden="true"><use href="#home"/></svg>Arrive Home</button></div>
+                    <div class="item"><button type="button" data-scene="leave" aria-pressed="false"><svg aria-hidden="true"><use href="#home"/></svg>Leave Home</button></div>
+                </div>
+            </div>
+            <hr>
+            <h3>Living Room</h3>
+            <div class="item">
+                <button type="button" data-device="purifier" aria-pressed="true"><svg aria-hidden="true"><use href="#air"/></svg>Air Purifier</button>
+                <button type="button" class="more" aria-expanded="false" aria-label="Air Purifier options"></button>
+                <div class="submenu">
+                    <h4>Rotation Speed</h4>
+                    <input class="amount" type="range" min="0" max="100" value="40" data-property="purifier.level" aria-label="Speed of the air purifier">
+                    <div class="item dim"><p><svg aria-hidden="true"><use href="#gauge"/></svg><span>Speed: <output data-output="purifier">40</output>%</span></p></div>
+                    <hr>
+                    <h4>Air Purifier Mode</h4>
+                    <div class="item"><button type="button" data-choice="purifier.mode.manual" aria-pressed="false"><svg aria-hidden="true"><use href="#hand"/></svg>Manual</button></div>
+                    <div class="item"><button type="button" data-choice="purifier.mode.auto" aria-pressed="true"><svg aria-hidden="true"><use href="#wand"/></svg>Auto</button></div>
+                    <hr>
+                    <h4>Swing Mode</h4>
+                    <div class="item"><button type="button" data-choice="purifier.swing.disabled" aria-pressed="false"><svg aria-hidden="true"><use href="#pause"/></svg>Disabled</button></div>
+                    <div class="item"><button type="button" data-choice="purifier.swing.enabled" aria-pressed="true"><svg aria-hidden="true"><use href="#swing"/></svg>Enabled</button></div>
+                    <hr>
+                    <h4>Controls Lock</h4>
+                    <div class="item"><button type="button" data-choice="purifier.lock.unlocked" aria-pressed="true"><svg aria-hidden="true"><use href="#unlock"/></svg>Unlocked</button></div>
+                    <div class="item"><button type="button" data-choice="purifier.lock.locked" aria-pressed="false"><svg aria-hidden="true"><use href="#lock"/></svg>Locked</button></div>
+                    <hr>
+                    <div class="item"><p><svg aria-hidden="true"><use href="#filter"/></svg>Filter Life Level: 82%</p></div>
+                </div>
+            </div>
+            <div class="item">
+                <button type="button" data-device="blinds" aria-pressed="true"><svg aria-hidden="true"><use href="#blinds"/></svg>Blinds</button>
+                <button type="button" class="more" aria-expanded="false" aria-label="Blinds options"></button>
+                <div class="submenu plain">
+                    <h4>Target Position</h4>
+                    <input class="amount" type="range" min="0" max="100" value="100" data-property="blinds.level" aria-label="Position of the blinds">
+                    <div class="item dim"><p><svg aria-hidden="true"><use href="#target"/></svg><span>Target: <output data-output="blinds">100</output>%</span></p></div>
+                    <div class="item dim"><p><svg aria-hidden="true"><use href="#range"/></svg><span>Current: <output data-output="blinds">100</output>%</span></p></div>
+                    <hr>
+                    <div class="item"><p><svg aria-hidden="true"><use href="#battery"/></svg>Battery Level: 86%</p></div>
+                </div>
+            </div>
+            <div class="item">
+                <button type="button" data-device="ceiling" aria-pressed="false"><svg aria-hidden="true"><use href="#bulb"/></svg>Ceiling Light</button>
+                <button type="button" class="more" aria-expanded="false" aria-label="Ceiling Light options"></button>
+                <div class="submenu plain">
+                    <h4>Light Brightness</h4>
+                    <input class="amount" type="range" min="0" max="100" value="0" data-property="ceiling.level" aria-label="Brightness: Ceiling Light">
+                    <hr>
+                    <h4>Light Color Temperature</h4>
+                    <input class="warmth" type="range" min="0" max="100" value="60" data-property="ceiling.warmth" aria-label="Color temperature: Ceiling Light">
+                </div>
+            </div>
+            <div class="item">
+                <button type="button" data-device="lamp" aria-pressed="true"><svg aria-hidden="true"><use href="#bulb"/></svg>Floor Lamp</button>
+                <button type="button" class="more" aria-expanded="false" aria-label="Floor Lamp options"></button>
+                <div class="submenu plain">
+                    <h4>Light Brightness</h4>
+                    <input class="amount" type="range" min="0" max="100" value="66" data-property="lamp.level" aria-label="Brightness: Floor Lamp">
+                    <hr>
+                    <h4>Light Hue</h4>
+                    <input class="hue" type="range" min="0" max="360" value="30" data-property="lamp.hue" aria-label="Hue: Floor Lamp">
+                    <hr>
+                    <h4>Light Saturation</h4>
+                    <input class="saturation" type="range" min="0" max="100" value="58" data-property="lamp.saturation" aria-label="Saturation: Floor Lamp">
+                </div>
+            </div>
+            <div class="item">
+                <button type="button" data-device="strip" aria-pressed="true"><svg aria-hidden="true"><use href="#bulb"/></svg>Light Strip</button>
+                <button type="button" class="more" aria-expanded="false" aria-label="Light Strip options"></button>
+                <div class="submenu plain">
+                    <h4>Light Brightness</h4>
+                    <input class="amount" type="range" min="0" max="100" value="60" data-property="strip.level" aria-label="Brightness: Light Strip">
+                    <hr>
+                    <h4>Light Hue</h4>
+                    <input class="hue" type="range" min="0" max="360" value="258" data-property="strip.hue" aria-label="Hue: Light Strip">
+                    <hr>
+                    <h4>Light Saturation</h4>
+                    <input class="saturation" type="range" min="0" max="100" value="80" data-property="strip.saturation" aria-label="Saturation: Light Strip">
+                </div>
+            </div>
+            <div class="item">
+                <button type="button" data-device="thermostat" aria-pressed="true"><svg aria-hidden="true"><use href="#flame"/></svg>Thermostat</button>
+                <button type="button" class="more" aria-expanded="false" aria-label="Thermostat options"></button>
+                <div class="submenu">
+                    <h4>Thermostat Mode</h4>
+                    <div class="item"><button type="button" data-choice="thermostat.mode.auto" aria-pressed="true"><svg aria-hidden="true"><use href="#wand"/></svg>Auto</button></div>
+                    <div class="item"><button type="button" data-choice="thermostat.mode.cool" aria-pressed="false"><svg aria-hidden="true"><use href="#snow"/></svg>Cool</button></div>
+                    <div class="item"><button type="button" data-choice="thermostat.mode.heat" aria-pressed="mixed"><svg aria-hidden="true"><use href="#flame"/></svg>Heat</button></div>
+                    <div class="item"><button type="button" data-choice="thermostat.mode.off" aria-pressed="false"><svg aria-hidden="true"><use href="#power"/></svg>Off</button></div>
+                    <hr>
+                    <h4>Target Temperature</h4>
+                    <input class="temperature" type="range" min="10" max="30" step="0.5" value="21" data-property="thermostat.level" aria-label="Target temperature">
+                    <div class="item dim"><p><svg aria-hidden="true"><use href="#target"/></svg><span>Target: <output data-output="thermostat">21.0</output>°C</span></p></div>
+                    <div class="item dim"><p><svg aria-hidden="true"><use href="#sun"/></svg>Minimum: 10°C</p></div>
+                    <div class="item dim"><p><svg aria-hidden="true"><use href="#sun"/></svg>Maximum: 30°C</p></div>
+                    <div class="item dim"><p><svg aria-hidden="true"><use href="#thermometer"/></svg>Current: 20.5°C</p></div>
+                    <hr>
+                    <div class="item"><p><svg aria-hidden="true"><use href="#drop"/></svg>Humidity: 47%</p></div>
+                </div>
+            </div>
+            <div class="item"><p><svg aria-hidden="true"><use href="#thermometer"/></svg>Temperature: 20.5°C</p></div>
+            <div class="item">
+                <button type="button" class="more" aria-expanded="false"><svg aria-hidden="true"><use href="#dots"/></svg>Other</button>
+                <div class="submenu">
+                    <h4>Smart Groups</h4>
+                    <div class="item"><button type="button" data-group="living.lights" aria-pressed="mixed"><svg aria-hidden="true"><use href="#bulb"/></svg>All Lightbulb Devices</button></div>
+                    <div class="item"><button type="button" data-group="living.all" aria-pressed="mixed"><svg aria-hidden="true"><use href="#wand"/></svg>All Devices</button></div>
+                    <hr>
+                    <h4>Sensors</h4>
+                    <div class="item"><p><svg aria-hidden="true"><use href="#cloud"/></svg>Carbon Dioxide: 620 ppm</p></div>
+                    <div class="item"><p><svg aria-hidden="true"><use href="#drop"/></svg>Humidity: 47%</p></div>
+                    <div class="item detected"><p><svg aria-hidden="true"><use href="#motion"/></svg>Motion: Detected</p></div>
+                </div>
+            </div>
+            <div class="rest">
+                <h3>Kitchen</h3>
+                <div class="item">
+                    <button type="button" data-device="coffee" aria-pressed="false"><svg aria-hidden="true"><use href="#bolt"/></svg>Coffee Maker</button>
+                    <button type="button" class="more" aria-expanded="false" aria-label="Coffee Maker options"></button>
+                    <div class="submenu plain">
+                        <div class="item"><p><svg aria-hidden="true"><use href="#bolt"/></svg><span>Electric Power: <output data-output="coffee">0</output> W</span></p></div>
+                    </div>
+                </div>
+                <div class="item">
+                    <button type="button" data-device="counter" aria-pressed="false"><svg aria-hidden="true"><use href="#bulb"/></svg>Counter Lights</button>
+                    <button type="button" class="more" aria-expanded="false" aria-label="Counter Lights options"></button>
+                    <div class="submenu plain">
+                        <h4>Light Brightness</h4>
+                        <input class="amount" type="range" min="0" max="100" value="0" data-property="counter.level" aria-label="Brightness: Counter Lights">
+                    </div>
+                </div>
+                <div class="item">
+                    <button type="button" class="more" aria-expanded="false"><svg aria-hidden="true"><use href="#dots"/></svg>Other</button>
+                    <div class="submenu">
+                        <h4>Smart Groups</h4>
+                        <div class="item"><button type="button" data-group="kitchen.all" aria-pressed="mixed"><svg aria-hidden="true"><use href="#wand"/></svg>All Devices</button></div>
+                    </div>
+                </div>
+                <h3>Bedroom</h3>
+                <div class="item">
+                    <button type="button" data-device="bedside" aria-pressed="false"><svg aria-hidden="true"><use href="#bulb"/></svg>Bedside Lamp</button>
+                    <button type="button" class="more" aria-expanded="false" aria-label="Bedside Lamp options"></button>
+                    <div class="submenu plain">
+                        <h4>Light Brightness</h4>
+                        <input class="amount" type="range" min="0" max="100" value="0" data-property="bedside.level" aria-label="Brightness: Bedside Lamp">
+                        <hr>
+                        <h4>Light Hue</h4>
+                        <input class="hue" type="range" min="0" max="360" value="30" data-property="bedside.hue" aria-label="Hue: Bedside Lamp">
+                        <hr>
+                        <h4>Light Saturation</h4>
+                        <input class="saturation" type="range" min="0" max="100" value="60" data-property="bedside.saturation" aria-label="Saturation: Bedside Lamp">
+                    </div>
+                </div>
+                <div class="item">
+                    <button type="button" data-device="fan" aria-pressed="false"><svg aria-hidden="true"><use href="#fan"/></svg>Fan</button>
+                    <button type="button" class="more" aria-expanded="false" aria-label="Fan options"></button>
+                    <div class="submenu plain">
+                        <h4>Rotation Speed</h4>
+                        <input class="amount" type="range" min="0" max="100" value="0" data-property="fan.level" aria-label="Speed of the fan">
+                        <div class="item dim"><p><svg aria-hidden="true"><use href="#gauge"/></svg><span>Speed: <output data-output="fan">0</output>%</span></p></div>
+                    </div>
+                </div>
+                <div class="item">
+                    <button type="button" class="more" aria-expanded="false"><svg aria-hidden="true"><use href="#dots"/></svg>Other</button>
+                    <div class="submenu">
+                        <h4>Smart Groups</h4>
+                        <div class="item"><button type="button" data-group="bedroom.all" aria-pressed="mixed"><svg aria-hidden="true"><use href="#wand"/></svg>All Devices</button></div>
+                    </div>
+                </div>
+                <h3>Entrance</h3>
+                <div class="item">
+                    <button type="button" data-device="door" aria-pressed="false"><svg aria-hidden="true"><use href="#lock"/></svg>Front Door</button>
+                </div>
+                <div class="item">
+                    <button type="button" data-device="garage" aria-pressed="false"><svg aria-hidden="true"><use href="#garage"/></svg>Garage Door</button>
+                </div>
+                <div class="item">
+                    <button type="button" class="more" aria-expanded="false"><svg aria-hidden="true"><use href="#dots"/></svg>Other</button>
+                    <div class="submenu">
+                        <h4>Smart Groups</h4>
+                        <div class="item"><button type="button" data-group="entrance.all" aria-pressed="mixed"><svg aria-hidden="true"><use href="#wand"/></svg>All Devices</button></div>
+                    </div>
+                </div>
+                <hr>
+                <div class="item bare">
+                    <button type="button" class="more" aria-expanded="false">Homes</button>
+                    <div class="submenu">
+                        <div class="item"><p><svg aria-hidden="true"><use href="#home"/></svg>Beach House</p></div>
+                        <div class="item checked"><p><svg aria-hidden="true"><use href="#home"/></svg>Home</p></div>
+                        <div class="item"><p><svg aria-hidden="true"><use href="#home"/></svg>Office</p></div>
+                    </div>
+                </div>
+                <hr>
+                <div class="item bare"><p>Open Home App…</p></div>
+                <hr>
+                <div class="item bare"><p>About</p></div>
+                <div class="item bare"><p>Settings…<kbd aria-hidden="true">⌘ ,</kbd></p></div>
+                <div class="item bare"><p>Quit HomeControl<kbd aria-hidden="true">⌘Q</kbd></p></div>
+            </div>
+        </div>
+    </div>
+    <p class="try">Try it: choose a scene, switch a light, or change its color.</p>
+</header>
+
+<section class="devices appearance">
+    <h2>More than on and off</h2>
+    <p>Each device has its own controls. Set the color of a light, the target of a thermostat, the position of the blinds, or the speed of a fan, right from the menu.</p>
+    <ul>
+        <li>
+            <h3>Lights</h3>
+            <div class="light-mode">{% include app-image.html name="menu-lights-light" alt="The brightness, hue, and saturation sliders of a light." width="402" height="418" loading="lazy" %}</div>
+            <div class="dark">{% include app-image.html name="menu-lights-dark" alt="The brightness, hue, and saturation sliders of a light." width="402" height="418" loading="lazy" %}</div>
+        </li>
+        <li>
+            <h3>Climate</h3>
+            <div class="light-mode">{% include app-image.html name="menu-thermostat-light" alt="The mode, target temperature, and humidity of a thermostat." width="430" height="662" loading="lazy" %}</div>
+            <div class="dark">{% include app-image.html name="menu-thermostat-dark" alt="The mode, target temperature, and humidity of a thermostat." width="430" height="662" loading="lazy" %}</div>
+        </li>
+        <li>
+            <h3>Air</h3>
+            <div class="light-mode">{% include app-image.html name="menu-purifier-light" alt="The speed, mode, swing, controls lock, and filter of an air purifier." width="430" height="754" loading="lazy" %}</div>
+            <div class="dark">{% include app-image.html name="menu-purifier-dark" alt="The speed, mode, swing, controls lock, and filter of an air purifier." width="430" height="754" loading="lazy" %}</div>
+        </li>
+        <li>
+            <h3>Blinds</h3>
+            <div class="light-mode">{% include app-image.html name="menu-blinds-light" alt="The target position, current position, and battery of the blinds." width="402" height="304" loading="lazy" %}</div>
+            <div class="dark">{% include app-image.html name="menu-blinds-dark" alt="The target position, current position, and battery of the blinds." width="402" height="304" loading="lazy" %}</div>
+        </li>
+    </ul>
+</section>
+
+<section class="feature customize appearance">
+    <div class="frames">
+        <div class="light-mode">{% include app-image.html name="mac-customize-light" alt="The Customize Items window, with options to hide each item, move it to a submenu, show its properties, and record a keyboard shortcut." width="1680" height="1280" loading="lazy" %}</div>
+        <div class="dark">{% include app-image.html name="mac-customize-dark" alt="The Customize Items window, with options to hide each item, move it to a submenu, show its properties, and record a keyboard shortcut." width="1680" height="1280" loading="lazy" %}</div>
+    </div>
+    <div class="text">
+        <h2>Only what you use</h2>
+        <p>Keep your favorite scenes and devices at hand. Hide the rest, or move it to a submenu.</p>
+        <p>Sort scenes, devices, sensors, and rooms by name or in your own order, and choose which sections appear in the menu.</p>
+    </div>
+</section>
+
+<section class="advanced appearance">
+    <h2>Know your home at a glance</h2>
+    <ul>
+        <li>
+            <h3>A shortcut for any item</h3>
+            <p>Start a scene or switch a device from any app with a global keyboard shortcut. You can open the menu with one too.</p>
+            <div class="art keys" role="img" aria-label="The keys Option, Command, and L."><kbd><small>⌥</small>opt</kbd><kbd><small>⌘</small>cmd</kbd><kbd>L</kbd></div>
+        </li>
+        <li>
+            <h3>Rooms at once</h3>
+            <p>Smart Groups switch all the lights of a room, or all its devices, with one click.</p>
+            <div class="art room-menu">
+                <div class="light-mode">{% include app-image.html name="menu-groups-light" alt="The menu of a room with two groups: all lightbulbs and all devices." width="944" height="760" loading="lazy" %}</div>
+                <div class="dark">{% include app-image.html name="menu-groups-dark" alt="The menu of a room with two groups: all lightbulbs and all devices." width="944" height="760" loading="lazy" %}</div>
+            </div>
+        </li>
+        <li>
+            <h3>Sensors in the menu</h3>
+            <p>See the temperature, the humidity, the air, or whether there is motion, next to the devices of each room.</p>
+            <div class="art sensor-menu">
+                <div class="light-mode">{% include app-image.html name="menu-sensors-light" alt="Carbon dioxide, humidity, and motion of a room." width="446" height="378" loading="lazy" %}</div>
+                <div class="dark">{% include app-image.html name="menu-sensors-dark" alt="Carbon dioxide, humidity, and motion of a room." width="446" height="378" loading="lazy" %}</div>
+            </div>
+        </li>
+        <li>
+            <h3>More than one home</h3>
+            <p>Choose your primary home from the menu, and see its scenes and devices.</p>
+            <div class="art home-menu">
+                <div class="light-mode">{% include app-image.html name="menu-homes-light" alt="A menu with three homes: Beach House, Home, and Office." width="798" height="666" loading="lazy" %}</div>
+                <div class="dark">{% include app-image.html name="menu-homes-dark" alt="A menu with three homes: Beach House, Home, and Office." width="798" height="666" loading="lazy" %}</div>
+            </div>
+        </li>
+    </ul>
+</section>
+
+<section class="feature">
+    <div class="terminals">
+        <pre class="terminal" tabindex="0" role="region" aria-label="Example for Terminal"><code><i># Start a scene from Terminal</i>
+<b>open</b> -g "homecontrol://x-callback-url\
+/run-action\
+?action-type=trigger-scene\
+&amp;item-name=Movie%20Time\
+&amp;automation-token=$TOKEN"</code></pre>
+        <pre class="terminal" tabindex="0" role="region" aria-label="Example for AppleScript"><code><i>-- Dim a light from AppleScript</i>
+set lampURL to "homecontrol://" &amp; ¬
+  "x-callback-url/run-action" &amp; ¬
+  "?action-type=" &amp; ¬
+  "change-device-property" &amp; ¬
+  "&amp;item-name=Floor%20Lamp" &amp; ¬
+  "&amp;property-type=light-brightness" &amp; ¬
+  "&amp;property-value=40" &amp; ¬
+  "&amp;automation-token=" &amp; token
+tell application "HomeControl" to ¬
+  open location lampURL</code></pre>
+    </div>
+    <div class="text">
+        <h2>Ready for your scripts</h2>
+        <p>Every action has its own URL. Right-click an item in the settings to copy it, and use it in Terminal, AppleScript, or any app that can open a link.</p>
+        <p>A private token makes sure that only your own automations can control your home.</p>
+    </div>
+</section>
+
+<section class="details">
+    <h2>At home on your Mac</h2>
+    <ul>
+        <li>
+            <h3>Works with HomeKit</h3>
+            <p>Lights, outlets, switches, thermostats, fans, air purifiers, blinds, doors, locks, and many more accessories from your Home app.</p>
+        </li>
+        <li>
+            <h3>Scenes that show their state</h3>
+            <p>A mark shows which scenes are active, and each scene gets an icon that matches its type.</p>
+        </li>
+        <li>
+            <h3>The Home app, one click away</h3>
+            <p>Open it from the menu when you want to add an accessory or edit a scene.</p>
+        </li>
+        <li>
+            <h3>Always there</h3>
+            <p>Launch HomeControl at login, and sync its settings between your Macs with iCloud.</p>
+        </li>
+        <li>
+            <h3>Quiet when you prefer</h3>
+            <p>If a device does not respond, HomeControl tells you. You can also turn off these alerts.</p>
+        </li>
+        <li>
+            <h3>Privacy by design</h3>
+            <p>HomeControl uses HomeKit, the system of Apple for your home. It needs no account and no server of its own.</p>
+        </li>
+        <li>
+            <h3>HomeControl Pro</h3>
+            <p>A subscription to control your home and to sort, hide, or move the items of the menu. Without it, you can see the state of your home.</p>
+        </li>
+        <li>
+            <h3>HomeControl Ultra</h3>
+            <p>Everything in Pro, plus keyboard shortcuts, automation URLs, and Family Sharing.</p>
+        </li>
+    </ul>
+</section>
+
+<section class="ending">
+    {% include app-icon.html %}
+    <h2>Your home is one click away</h2>
+    {% include app-action.html %}
+</section>
+
+<script>
+    const desktop = document.querySelector(".desktop");
+    const menu = desktop.querySelector(".menu");
+    const status = desktop.querySelector(".status");
+
+    const lightsOff = { ceiling: { on: false }, lamp: { on: false }, strip: { on: false }, counter: { on: false }, bedside: { on: false } };
+    const scenes = {
+        morning: { time: "morning", clock: "Tue 7:30 AM", ceiling: { on: true, level: 55 }, lamp: { on: false }, strip: { on: false }, blinds: { on: true, level: 100 }, coffee: { on: true } },
+        movie: { time: "evening", clock: "Tue 9:15 PM", ceiling: { on: false }, lamp: { on: true, level: 66, hue: 30, saturation: 58 }, strip: { on: true, level: 60, hue: 258, saturation: 80 }, blinds: { on: true, level: 100 }, thermostat: { on: true, mode: "auto", level: 21 } },
+        night: { time: "night", clock: "Tue 11:30 PM", ...lightsOff, lamp: { on: true, level: 20, hue: 24, saturation: 72 }, blinds: { on: false }, thermostat: { on: true, mode: "auto", level: 18 } },
+        arrive: { time: "evening", clock: "Tue 7:45 PM", lamp: { on: true, level: 75, hue: 30, saturation: 58 }, counter: { on: true, level: 100 } },
+        leave: { time: "morning", clock: "Tue 8:20 AM", ...lightsOff, thermostat: { on: false }, coffee: { on: false } },
+    };
+    const devices = {
+        purifier: { on: true, level: 40, mode: "auto", swing: "enabled", lock: "unlocked" },
+        blinds: { on: true, level: 100 },
+        ceiling: { on: false, level: 0, last: 80, warmth: 60 },
+        lamp: { on: true, level: 66, hue: 30, saturation: 58 },
+        strip: { on: true, level: 60, hue: 258, saturation: 80 },
+        thermostat: { on: true, level: 21, mode: "auto" },
+        coffee: { on: false },
+        counter: { on: false, level: 0 },
+        bedside: { on: false, level: 0, hue: 30, saturation: 60 },
+        fan: { on: false, level: 0 },
+        door: { on: false },
+        garage: { on: false },
+    };
+    const groups = {
+        "living.lights": ["ceiling", "lamp", "strip"],
+        "living.all": ["purifier", "blinds", "ceiling", "lamp", "strip", "thermostat"],
+        "kitchen.all": ["coffee", "counter"],
+        "bedroom.all": ["bedside", "fan"],
+        "entrance.all": ["door", "garage"],
+    };
+    let scene = "movie";
+    const pointer = window.matchMedia("(hover: hover) and (min-width: 1181px)");
+
+    const lightColor = ({ hue, saturation }) => `hsl(${hue} 100% ${100 - saturation / 2}%)`;
+    const warmColor = ({ warmth }) => `color-mix(in srgb, #FFB765 ${warmth}%, #F4F7FF)`;
+    const power = ({ on, level }) => on ? level / 100 : 0;
+    const glow = device => power(device) ** 0.7;
+
+    const change = (name, on) => {
+        const device = devices[name];
+        device.on = on;
+        if (on && device.level === 0) device.level = device.last ?? 100;
+        if (on && device.mode === "off") device.mode = "auto";
+    };
+
+    const show = () => {
+        const { purifier, blinds, ceiling, lamp, strip, thermostat } = devices;
+        const time = desktop.dataset.time;
+        const values = {
+            "--day": time === "morning" ? 1 : 0,
+            "--dusk": { morning: 0, evening: 0.8, night: 0.62 }[time],
+            "--blinds-open": power(blinds),
+            "--ceiling": glow(ceiling),
+            "--ceiling-color": warmColor(ceiling),
+            "--lamp": glow(lamp),
+            "--lamp-color": lightColor(lamp),
+            "--strip": glow(strip),
+            "--strip-color": lightColor(strip),
+        };
+        for (const [name, value] of Object.entries(values)) desktop.style.setProperty(name, value);
+
+        const digits = desktop.querySelector(".thermostat");
+        digits.textContent = Math.round(thermostat.level);
+        digits.style.opacity = thermostat.on ? 1 : 0;
+        desktop.querySelector(".purifier").style.opacity = purifier.on ? 1 : 0;
+
+        const outputs = { thermostat: thermostat.level.toFixed(1), coffee: devices.coffee.on ? 840 : 0 };
+        for (const output of menu.querySelectorAll("[data-output]")) {
+            const name = output.dataset.output;
+            output.textContent = outputs[name] ?? Math.round(power(devices[name]) * 100);
+        }
+
+        for (const button of menu.querySelectorAll("[data-device]")) button.setAttribute("aria-pressed", devices[button.dataset.device].on);
+        for (const button of menu.querySelectorAll("[data-scene]")) button.setAttribute("aria-pressed", button.dataset.scene === scene);
+        for (const button of menu.querySelectorAll("[data-group]")) {
+            const states = groups[button.dataset.group].map(name => devices[name].on);
+            button.setAttribute("aria-pressed", states.every(Boolean) || (states.some(Boolean) && "mixed"));
+        }
+        for (const button of menu.querySelectorAll("[data-choice]")) {
+            const [name, property, value] = button.dataset.choice.split(".");
+            const device = devices[name];
+            const selected = name === "thermostat" && !device.on ? "off" : device[property];
+            // In automatic mode, a dash shows what the thermostat does now:
+            const isCurrent = name === "thermostat" && selected === "auto" && value === (device.level > 20.5 ? "heat" : "cool");
+            button.setAttribute("aria-pressed", selected === value || (isCurrent && "mixed"));
+        }
+        for (const input of menu.querySelectorAll("[data-property]")) {
+            const [name, property] = input.dataset.property.split(".");
+            const { on, [property]: value } = devices[name];
+            input.value = property === "level" && !on && name !== "thermostat" ? 0 : value;
+            input.style.setProperty("--value", `${(input.value - input.min) / (input.max - input.min) * 100}%`);
+            if (property === "hue") input.style.setProperty("--thumb", `hsl(${value} 100% 58%)`);
+        }
+    };
+
+    const open = item => {
+        for (const other of menu.querySelectorAll(".item:has(> .submenu)")) {
+            other.classList.toggle("open", other === item);
+            other.querySelector(".more").setAttribute("aria-expanded", other === item);
+        }
+    };
+
+    menu.addEventListener("click", ({ target, detail }) => {
+        const button = target.closest("button");
+        if (!button) return;
+        desktop.classList.remove("adjusting");
+
+        if (button.classList.contains("more")) {
+            const item = button.closest(".item");
+            open(item.classList.contains("open") && (detail === 0 || !pointer.matches) ? null : item);
+        } else if (button.dataset.device) {
+            change(button.dataset.device, !devices[button.dataset.device].on);
+            scene = null;
+        } else if (button.dataset.group) {
+            const names = groups[button.dataset.group];
+            const on = !names.some(name => devices[name].on);
+            for (const name of names) change(name, on);
+            scene = null;
+        } else if (button.dataset.choice) {
+            const [name, property, value] = button.dataset.choice.split(".");
+            devices[name][property] = value;
+            if (name === "thermostat") devices[name].on = value !== "off";
+        } else if (scene === button.dataset.scene) {
+            // Like the app, it only turns off the devices that the scene turns on:
+            for (const [name, { on }] of Object.entries(scenes[scene])) if (on) devices[name].on = false;
+            scene = null;
+        } else {
+            scene = button.dataset.scene;
+            const { time, clock, ...state } = scenes[scene];
+            desktop.dataset.time = time;
+            desktop.querySelector("time").textContent = clock;
+            for (const [name, values] of Object.entries(state)) Object.assign(devices[name], values);
+        }
+        show();
+    });
+
+    menu.addEventListener("input", ({ target }) => {
+        const [name, property] = target.dataset.property.split(".");
+        const device = devices[name];
+        const value = Number(target.value);
+        desktop.classList.add("adjusting");
+        device[property] = value;
+        if (property === "level" && name !== "thermostat") device.on = value > 0;
+        scene = null;
+        show();
+    });
+
+    // With a pointer, the submenus open like in a Mac menu:
+    let timer;
+    menu.addEventListener("pointerover", ({ target }) => {
+        if (!pointer.matches || !target.closest(".item")) return;
+        clearTimeout(timer);
+        if (target.closest(".submenu")) return;
+        const item = target.closest(".item");
+        if (!item.classList.contains("open")) timer = setTimeout(() => open(item.querySelector(".submenu") ? item : null), 90);
+    });
+    desktop.addEventListener("pointerleave", () => {
+        clearTimeout(timer);
+        if (pointer.matches && !menu.contains(document.activeElement)) open(null);
+    });
+
+    status.addEventListener("click", () => {
+        menu.hidden = !menu.hidden;
+        status.setAttribute("aria-expanded", !menu.hidden);
+    });
+
+    desktop.addEventListener("keydown", ({ key }) => {
+        const item = menu.querySelector(".item.open");
+        if (key !== "Escape" || !item) return;
+        open(null);
+        item.querySelector(".more").focus();
+    });
+
+    show();
+    if (pointer.matches) open(menu.querySelector("[data-device=strip]").closest(".item"));
+</script>
