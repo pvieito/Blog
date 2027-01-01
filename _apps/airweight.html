@@ -1,0 +1,1095 @@
+---
+# From the green of the icon, dark enough for white text:
+accent: "#1B8439"
+---
+
+{%- assign duo_scenes = "open,folded" | split: "," -%}
+{%- capture duo_images -%}
+{%- for scene in duo_scenes -%}
+{%- capture duo_image -%}{% include app-resource.html app=page.slug name="iphone-duo-" %}{{ scene }}{%- endcapture -%}
+<picture class="{{ scene }}">
+    <source srcset="{{ duo_image }}-dark.web.avif" type="image/avif" media="(prefers-color-scheme: dark)">
+    <source srcset="{{ duo_image }}.web.avif" type="image/avif">
+    <img src="{{ duo_image }}.web.png" alt="" width="1600" height="1126" loading="lazy">
+</picture>
+{%- endfor -%}
+{%- endcapture -%}
+
+<style>
+    /* Hero */
+    .hero {
+        padding-bottom: clamp(64px, 8vw, 120px);
+    }
+
+    .weighing {
+        display: grid;
+        grid-template-columns: minmax(0, 460px) 310px;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(40px, 9vw, 130px);
+        margin-top: clamp(40px, 5vw, 72px);
+
+        @media (max-width: 800px) {
+            grid-template-columns: minmax(0, 1fr);
+            justify-items: center;
+            gap: 40px;
+        }
+    }
+
+    .step {
+        display: grid;
+        justify-items: center;
+        gap: 30px;
+        width: 100%;
+        max-width: 460px;
+
+        p {
+            color: var(--secondary);
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            gap: 22px;
+            max-width: 290px;
+        }
+    }
+
+    /* The scale, seen from above */
+    .scale {
+        display: block;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1;
+        padding: 0;
+        border: 0;
+        border-radius: 15%;
+        container-type: inline-size;
+        background: linear-gradient(150deg, light-dark(#FFFFFF, #34363A), light-dark(#ECEEF0, #212326));
+        box-shadow:
+            inset 0 0 0 1px light-dark(#FFFFFF, #4B4E53),
+            0 0 0 1px light-dark(#D9DCDF, #0C0D0E),
+            0 10px 0 -1px light-dark(#CDD1D5, #131416),
+            0 44px 60px -8px rgb(0 0 0 / 0.30);
+        color: light-dark(#17191B, #FFFFFF);
+        font: inherit;
+        cursor: pointer;
+        transition: transform 0.25s, box-shadow 0.25s;
+        -webkit-tap-highlight-color: transparent;
+
+        &:focus-visible {
+            outline-offset: 16px;
+        }
+
+        &.loaded {
+            transform: translateY(5px);
+            box-shadow:
+                inset 0 0 0 1px light-dark(#FFFFFF, #4B4E53),
+                0 0 0 1px light-dark(#D9DCDF, #0C0D0E),
+                0 5px 0 -1px light-dark(#CDD1D5, #131416),
+                0 24px 36px -8px rgb(0 0 0 / 0.36);
+        }
+
+        .electrode {
+            position: absolute;
+            width: 17cqw;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: conic-gradient(from 20deg, #F4F5F6, #B4B9BE, #EDEFF0, #A5ABB1, #E6E8EA, #B9BEC3, #F4F5F6);
+            box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14), 0 1px 0 light-dark(#FFFFFF, #45484C);
+
+            &:nth-of-type(odd) { left: 14cqw; }
+            &:nth-of-type(even) { right: 14cqw; }
+            &:nth-of-type(-n+2) { top: 33cqw; }
+            &:nth-of-type(n+3) { bottom: 10cqw; }
+        }
+
+        .feet {
+            position: absolute;
+            inset: 26cqw 9cqw 4cqw;
+            width: 82cqw;
+            height: 70cqw;
+            fill: light-dark(#1B2024, #000000);
+            opacity: 0;
+            filter: blur(1.1cqw);
+            transition: opacity 0.3s;
+        }
+
+        &.loaded .feet {
+            opacity: 0.34;
+        }
+
+        .display {
+            position: absolute;
+            inset: 7cqw 0 auto;
+            font: 500 15cqw/1 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0;
+
+            small {
+                margin-left: 0.2em;
+                font-size: 0.4em;
+            }
+        }
+    }
+
+    /* The app on iPhone. One point of its screen is one --pt: */
+    .phone {
+        --width: 310px;
+        --pt: calc(var(--width) * 0.94 / 440);
+        --screen: light-dark(#FFFFFF, #000000);
+        --ink: light-dark(#000000, #FFFFFF);
+        --green: light-dark(#34C759, #30D158);
+
+        position: relative;
+        flex: none;
+        box-sizing: content-box;
+        width: calc(440 * var(--pt));
+        height: calc(956 * var(--pt));
+        border: calc(var(--width) * 0.03) solid #0B0B0B;
+        border-radius: calc(var(--width) * 0.175);
+        background: var(--screen);
+        box-shadow: 0 0 0 1px #4A4A4A, 0 24px 44px rgb(0 0 0 / 0.32);
+        color: var(--ink);
+        font-size: calc(17 * var(--pt));
+        line-height: 1;
+        text-align: center;
+
+        @media (max-width: 800px) {
+            --width: min(300px, 100vw - 48px);
+        }
+
+        > * {
+            position: absolute;
+            margin: 0;
+        }
+
+        .island {
+            top: calc(14 * var(--pt));
+            left: calc(157 * var(--pt));
+            width: calc(126 * var(--pt));
+            height: calc(37 * var(--pt));
+            border-radius: 100px;
+            background: #000000;
+        }
+
+        .time {
+            top: calc(24 * var(--pt));
+            left: calc(70 * var(--pt));
+            font-weight: 600;
+        }
+
+        .signals {
+            top: calc(24 * var(--pt));
+            right: calc(46 * var(--pt));
+            width: calc(82 * var(--pt));
+            height: calc(17 * var(--pt));
+        }
+
+        .name {
+            inset: calc(76 * var(--pt)) 0 auto;
+            font-weight: 600;
+        }
+
+        .tool {
+            top: calc(62 * var(--pt));
+            left: calc(20 * var(--pt));
+            display: grid;
+            place-items: center;
+            width: calc(44 * var(--pt));
+            height: calc(44 * var(--pt));
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: light-dark(#FFFFFF, #1C1C1E);
+            box-shadow: 0 0 0 0.5px light-dark(#CFCFCF, #3A3A3C), 0 2px 6px rgb(0 0 0 / 0.08);
+            color: inherit;
+
+            svg {
+                width: calc(24 * var(--pt));
+            }
+        }
+
+        button.tool {
+            right: calc(20 * var(--pt));
+            left: auto;
+            cursor: pointer;
+        }
+
+        .weight {
+            inset: calc(134 * var(--pt)) 0 auto;
+            font-size: calc(81 * var(--pt));
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .index {
+            inset: calc(240 * var(--pt)) 0 auto;
+            color: var(--green);
+            font-size: calc(39 * var(--pt));
+            font-variant-numeric: tabular-nums;
+
+            small {
+                display: block;
+                margin-top: calc(14 * var(--pt));
+                font-size: calc(18 * var(--pt));
+            }
+
+            &.waiting {
+                visibility: hidden;
+            }
+        }
+
+        .periods {
+            top: calc(348 * var(--pt));
+            left: calc(24 * var(--pt));
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            width: calc(392 * var(--pt));
+            height: calc(32 * var(--pt));
+            padding: calc(2 * var(--pt));
+            border-radius: 100px;
+            background: light-dark(#EDEDEE, #1C1C1E);
+        }
+
+        .periods button {
+            position: relative;
+            padding: 0;
+            border: 0;
+            border-radius: 100px;
+            background: none;
+            color: inherit;
+            font: 500 calc(14 * var(--pt))/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            cursor: pointer;
+
+            /* A finger needs more room than the drawing has: */
+            &::after {
+                content: "";
+                position: absolute;
+                inset: -10px 0;
+            }
+
+            &[aria-pressed="true"] {
+                background: light-dark(#FFFFFF, #5B5B60);
+                font-weight: 600;
+            }
+        }
+
+        .graph {
+            top: calc(391 * var(--pt));
+            left: calc(24 * var(--pt));
+            width: calc(392 * var(--pt));
+            height: calc(463 * var(--pt));
+            border-radius: calc(12 * var(--pt));
+            background: linear-gradient(#62D480, #31B854 70%);
+
+            text {
+                fill: #FFFFFF;
+                font: 17px -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            }
+
+            .axis text {
+                font-size: 12px;
+                opacity: 0.5;
+            }
+
+            .axis line {
+                stroke: #FFFFFF;
+                stroke-opacity: 0.22;
+            }
+
+            polyline {
+                fill: none;
+                stroke: #FFFFFF;
+                stroke-width: 2;
+                stroke-linejoin: round;
+                stroke-linecap: round;
+            }
+        }
+
+        .status {
+            inset: calc(879 * var(--pt)) 0 auto;
+        }
+    }
+
+    .hero + section {
+        padding-top: clamp(56px, 7vw, 104px);
+    }
+
+    /* The values of a measurement */
+    .values {
+        padding: clamp(56px, 7vw, 104px) var(--gutter);
+
+        > p {
+            max-width: 42em;
+            margin-top: 16px;
+            color: var(--secondary);
+        }
+
+        dl {
+            display: grid;
+            grid-template-columns: repeat(4, auto);
+            justify-content: space-between;
+            gap: 36px 24px;
+            margin: clamp(32px, 4vw, 56px) 0 0;
+
+            @media (max-width: 800px) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        dl div {
+            display: flex;
+            flex-direction: column-reverse;
+            justify-content: flex-end;
+        }
+
+        dt {
+            margin-top: 10px;
+            color: var(--secondary);
+        }
+
+        dd {
+            margin: 0;
+            font-size: clamp(42px, 6.2vw, 80px);
+            line-height: 1;
+            letter-spacing: -0.035em;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+
+            small {
+                margin-left: 0.12em;
+                font-size: 0.45em;
+                letter-spacing: 0;
+            }
+        }
+    }
+
+    /* The history on several devices */
+    .history {
+        padding: clamp(56px, 7vw, 104px) var(--gutter) clamp(72px, 9vw, 140px);
+        background: var(--surface);
+
+        .text {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px clamp(32px, 6vw, 84px);
+
+            @media (max-width: 800px) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .text p {
+            color: var(--secondary);
+        }
+
+        .devices {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            justify-items: center;
+            margin-top: clamp(32px, 5vw, 64px);
+            container-type: inline-size;
+        }
+
+        /* The iPhone stands in front of the other devices: */
+        .iphone {
+            --width: 310px;
+
+            z-index: 1;
+            grid-area: 1 / 1 / 2 / 3;
+        }
+
+        .mac {
+            display: block;
+            grid-area: 1 / 1;
+            justify-self: start;
+            width: 47cqw;
+            filter: drop-shadow(0 24px 38px rgb(0 0 0 / 0.30));
+
+            img {
+                width: 100%;
+            }
+        }
+
+        .ipad {
+            --width: 40cqw;
+
+            grid-area: 1 / 2;
+            justify-self: end;
+        }
+
+        @media (max-width: 800px) {
+            .devices {
+                row-gap: 36px;
+            }
+
+            .iphone {
+                --width: min(300px, 80cqw);
+            }
+
+            .mac {
+                grid-area: 2 / 1;
+                width: 52cqw;
+            }
+
+            .ipad {
+                --width: 42cqw;
+
+                grid-area: 2 / 2;
+            }
+        }
+    }
+
+    /* iPhone Duo, in two halves that turn on the hinge */
+    .hinge {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: clamp(32px, 6vw, 84px);
+        padding: clamp(56px, 7vw, 104px) var(--gutter);
+        background: var(--surface);
+
+        @media (max-width: 800px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .text p {
+            margin: 16px 0 28px;
+            color: var(--secondary);
+        }
+
+        .duo {
+            --width: min(500px, 92cqw);
+            --bezel: calc(var(--width) * 0.018);
+            --corner: calc(var(--width) * 0.045);
+
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            container-type: inline-size;
+            perspective: 1100px;
+        }
+
+        .half {
+            position: relative;
+            flex: none;
+            overflow: hidden;
+            width: calc(var(--width) / 2);
+            aspect-ratio: 0.71;
+            border: var(--bezel) solid #0B0B0B;
+            background: #0B0B0B;
+            transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to var(--hinge), transparent 55%, rgb(0 0 0 / 0.20));
+                opacity: 0;
+                transition: opacity 0.9s;
+            }
+
+            &:first-child {
+                --hinge: right;
+
+                border-right: 0;
+                border-radius: var(--corner) 0 0 var(--corner);
+                box-shadow: -1px 0 #4A4A4A, 0 1px #4A4A4A, 0 -1px #4A4A4A;
+                transform-origin: right;
+            }
+
+            &:last-child {
+                --hinge: left;
+
+                border-left: 0;
+                border-radius: 0 var(--corner) var(--corner) 0;
+                box-shadow: 1px 0 #4A4A4A, 0 1px #4A4A4A, 0 -1px #4A4A4A;
+                transform-origin: left;
+            }
+        }
+
+        .half img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            max-width: none;
+            height: 100%;
+        }
+
+        .half:last-child img {
+            left: -100%;
+        }
+
+        .folded {
+            opacity: 0;
+            transition: opacity 0.5s 0.2s;
+        }
+
+        .duo.half-folded {
+            .folded {
+                opacity: 1;
+            }
+
+            .half::after {
+                opacity: 1;
+            }
+
+            .half:first-child {
+                transform: rotateY(24deg);
+            }
+
+            .half:last-child {
+                transform: rotateY(-24deg);
+            }
+        }
+    }
+
+    .postures {
+        display: flex;
+        width: fit-content;
+        padding: 4px;
+        border-radius: 100px;
+        background: light-dark(#E3E3E5, #232325);
+
+        button {
+            padding: 10px 22px;
+            border: 0;
+            border-radius: 100px;
+            background: none;
+            color: inherit;
+            font: 500 16px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            cursor: pointer;
+
+            &[aria-pressed="true"] {
+                background: light-dark(#FFFFFF, #5B5B60);
+            }
+        }
+    }
+
+    /* The emoji of the app, as images: other systems draw the characters in another way */
+    .emoji {
+        display: inline-block;
+        width: 1.25em;
+        height: 1.25em;
+        vertical-align: -0.25em;
+    }
+
+    .phone.measuring .emoji.completed, .phone:not(.measuring) .emoji.measuring {
+        display: none;
+    }
+
+    /* Each tile is as high as its image */
+    .advanced {
+        .art {
+            height: auto;
+            margin-top: auto;
+            padding-top: 28px;
+
+            picture {
+                display: block;
+                width: min(440px, 100%);
+            }
+
+            img {
+                width: 100%;
+                border-radius: 36px 36px 0 0;
+            }
+        }
+    }
+
+    /* The watch app inside an Apple Watch. One point of its screen is one --pt: */
+    .watch {
+        --pt: min(1.3px, 0.385cqw);
+
+        position: relative;
+        width: calc(239 * var(--pt));
+        height: calc(285 * var(--pt));
+        margin: calc(26 * var(--pt)) 0 calc(52 * var(--pt));
+        border-radius: calc(68 * var(--pt));
+        background: linear-gradient(100deg, #8E8A84, #C9C4BC 12%, #A39E97 30%, #8B867F 70%, #BDB8B0 90%, #77736D);
+        box-shadow: inset 0 0 0 calc(1 * var(--pt)) #DAD6CF, inset 0 0 calc(5 * var(--pt)) calc(2 * var(--pt)) #55524D;
+
+        i {
+            position: absolute;
+        }
+
+        /* The band goes behind the case and out of the tile: */
+        .band {
+            z-index: -1;
+            left: 15%;
+            right: 15%;
+            background: linear-gradient(90deg, #4A4C51, #34363A 4%, #2A2B2E 50%, #34363A 96%, #4A4C51);
+
+            &.top {
+                bottom: 88%;
+                height: 26%;
+                mask: linear-gradient(transparent, #000000 50%);
+            }
+
+            &.bottom {
+                top: 88%;
+                height: 40%;
+            }
+        }
+
+        .guard {
+            z-index: -1;
+            top: 27%;
+            right: calc(-9 * var(--pt));
+            width: calc(30 * var(--pt));
+            height: 46%;
+            border-radius: calc(9 * var(--pt));
+            background: linear-gradient(#D0CBC3, #A19C95 12% 88%, #6F6B65);
+        }
+
+        .crown {
+            z-index: -1;
+            top: 32%;
+            right: calc(-14 * var(--pt));
+            width: calc(12 * var(--pt));
+            height: 17%;
+            border-radius: calc(3 * var(--pt));
+            background: repeating-linear-gradient(#C8C3BB 0 calc(1.5 * var(--pt)), #6A6660 calc(1.5 * var(--pt)) calc(3 * var(--pt)));
+        }
+
+        .action {
+            z-index: -1;
+            top: 36%;
+            left: calc(-4 * var(--pt));
+            width: calc(8 * var(--pt));
+            height: 26%;
+            border-radius: calc(3 * var(--pt));
+            background: #E8622A;
+        }
+
+        .glass {
+            position: absolute;
+            inset: calc(8 * var(--pt));
+            display: grid;
+            place-items: center;
+            border-radius: calc(60 * var(--pt));
+            background: #000000;
+            box-shadow: 0 0 0 calc(1 * var(--pt)) #45423E;
+        }
+    }
+
+    .advanced .wrist {
+        isolation: isolate;
+        container-type: inline-size;
+
+        picture, img {
+            width: calc(211 * var(--pt));
+            border-radius: calc(54 * var(--pt));
+        }
+    }
+
+    /* Supported scales */
+    .scales {
+        padding: clamp(56px, 7vw, 104px) var(--gutter);
+
+        .groups {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 40px clamp(32px, 6vw, 84px);
+            margin-top: clamp(28px, 4vw, 48px);
+
+            @media (max-width: 800px) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 17px;
+            font-weight: 400;
+        }
+
+        ul {
+            margin: 14px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            padding: 14px 0;
+            border-top: 1px solid var(--line);
+            font-size: clamp(21px, 2.3vw, 28px);
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+    }
+
+    .note {
+        margin-top: 24px;
+        font-size: 15px;
+        color: var(--secondary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .scale, .scale .feet, .hinge :is(.half, .half::after, .folded) {
+            transition: none;
+        }
+    }
+</style>
+
+<section class="hero">
+    <div class="introduction">
+        {% include app-icon.html %}
+        <h1>AirWeight</h1>
+        <p class="tagline">Step on your Bluetooth scale and see your weight on your iPhone, iPad, or Mac while the scale is still measuring.</p>
+        {% include app-action.html %}
+    </div>
+
+    <div class="weighing">
+        <div class="step">
+            <button class="scale" type="button" aria-label="Step on the scale">
+                <span class="display" aria-hidden="true"><span data-value="weight">71.2</span><small>kg</small></span>
+                <i class="electrode"></i><i class="electrode"></i><i class="electrode"></i><i class="electrode"></i>
+                <svg class="feet" viewBox="0 0 82 70" aria-hidden="true"><path id="foot" transform="translate(-5 0)" d="M21 5c7 0 11 6 11 15 0 8-3 13-3 21 0 8 2 11 2 16 0 6-4 9-9 9s-9-3-9-9c0-6 1-9 0-16-1-8-4-12-4-20C9 11 14 5 21 5z"/><use href="#foot" transform="matrix(-1 0 0 1 82 0)"/></svg>
+            </button>
+            <p>Press the scale to step on it.</p>
+        </div>
+
+        <div class="phone" role="group" aria-label="AirWeight on iPhone">
+            <span class="island"></span>
+            <span class="time" aria-hidden="true">9:41</span>
+            <svg class="signals" viewBox="0 0 82 17" fill="currentColor" aria-hidden="true"><rect x="0" y="11" width="3.4" height="5" rx="1"/><rect x="5.2" y="8.4" width="3.4" height="7.6" rx="1"/><rect x="10.4" y="5" width="3.4" height="11" rx="1"/><rect x="15.6" y="2" width="3.4" height="14" rx="1"/><path d="M35 3.2c3 0 5.7 1.1 7.7 3l1.4-1.5A13.3 13.3 0 0 0 35 1.1a13.3 13.3 0 0 0-9.1 3.6l1.4 1.5c2-1.9 4.7-3 7.7-3zm0 4.5c1.8 0 3.4.7 4.6 1.8l1.5-1.5A8.9 8.9 0 0 0 35 5.6 8.9 8.9 0 0 0 28.9 8l1.5 1.5A6.7 6.7 0 0 1 35 7.7zm0 4.5c-1.1 0-2 .4-2.7 1.1L35 16l2.7-2.7c-.7-.7-1.6-1.1-2.7-1.1z"/><rect x="51.5" y="2" width="25" height="13" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.4"/><rect x="53.5" y="4" width="21" height="9" rx="2.3"/><path d="M78 6.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity="0.4"/></svg>
+            <p class="name">AirWeight</p>
+            <span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="10.4" stroke-dasharray="1.63 1.63"/><circle cx="12" cy="12" r="2.6"/><path d="M14.6 12h6M10.7 9.75l-3-5.2M10.7 14.25l-3 5.2"/></svg></span>
+            <button class="tool" type="button" aria-label="Measure again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13a8 8 0 1 1-8-8h3M12 1.5L15.5 5 12 8.5"/></svg></button>
+            <p class="weight"><span data-value="weight">71.2</span> kg</p>
+            <p class="index"><span data-value="index">23.8</span> BMI<small><img class="emoji" src="{% include app-resource.html app=page.slug name="emoji-normal-weight.web.png" %}" alt="" width="96" height="96"> NORMAL WEIGHT / <span data-value="fat">19.7</span>%</small></p>
+            <div class="periods">
+                <button type="button" aria-pressed="false">Week</button>
+                <button type="button" aria-pressed="true">Month</button>
+                <button type="button" aria-pressed="false">Year</button>
+                <button type="button" aria-pressed="false">All</button>
+            </div>
+            <svg class="graph" viewBox="0 0 392 463" role="img" aria-label="Graph of the past measurements"><text x="16" y="26">Month</text><text x="376" y="26" text-anchor="end">71.2 kg</text><g class="axis"><line x1="16" x2="349" y1="443.0" y2="443.0"/><text x="353" y="447.0">71.2</text><line x1="16" x2="349" y1="370.5" y2="370.5"/><text x="353" y="374.5">71.4</text><line x1="16" x2="349" y1="297.9" y2="297.9"/><text x="353" y="301.9">71.6</text><line x1="16" x2="349" y1="225.4" y2="225.4"/><text x="353" y="229.4">71.8</text><line x1="16" x2="349" y1="152.8" y2="152.8"/><text x="353" y="156.8">72.0</text><line x1="16" x2="349" y1="80.3" y2="80.3"/><text x="353" y="84.3">72.2</text></g><polyline points="16.0,44.0 27.5,116.5 39.0,44.0 50.4,80.3 61.9,189.1 73.4,261.6 84.9,225.4 96.4,116.5 107.9,189.1 119.3,189.1 130.8,189.1 142.3,116.5 153.8,116.5 165.3,116.5 176.8,225.4 188.2,225.4 199.7,44.0 211.2,225.4 222.7,116.5 234.2,189.1 245.7,261.6 257.1,189.1 268.6,334.2 280.1,152.8 291.6,334.2 303.1,334.2 314.6,370.5 326.0,297.9 337.5,370.5 349.0,443.0"/></svg>
+            <p class="status"><img class="emoji completed" src="{% include app-resource.html app=page.slug name="emoji-completed.web.png" %}" alt="" width="96" height="96"><img class="emoji measuring" src="{% include app-resource.html app=page.slug name="emoji-measuring.web.png" %}" alt="" width="96" height="96"> <span role="status">Measure completed</span></p>
+        </div>
+    </div>
+</section>
+
+<section class="values">
+    <h2>One step, four values</h2>
+    <p>On iPhone, iPad, and Apple Watch, AirWeight saves every measurement in the Health app. Body fat and lean body mass need a scale that also measures body composition.</p>
+    <dl>
+        <div><dt>Weight</dt><dd><span data-result="weight">71.2</span><small>kg</small></dd></div>
+        <div><dt>Body mass index</dt><dd><span data-result="index">23.8</span></dd></div>
+        <div><dt>Body fat</dt><dd><span data-result="fat">19.7</span><small>%</small></dd></div>
+        <div><dt>Lean body mass</dt><dd><span data-result="lean">57.2</span><small>kg</small></dd></div>
+    </dl>
+</section>
+
+<section class="history">
+    <div class="text">
+        <h2>A bad day is only a point in the graph</h2>
+        <p>Look at the last week, month, or year, or at everything since your first measurement. Turn on iCloud sync, and the history that you keep in Health is also on your Mac.</p>
+    </div>
+    <div class="devices">
+        <div class="frame iphone">
+            <picture>
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-history-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="iphone-history.web.avif" %}" type="image/avif">
+                <img src="{% include app-resource.html app=page.slug name="iphone-history.web.png" %}" alt="AirWeight on an iPhone, with the weight, the body mass index, and a graph of one year." width="720" height="1565" loading="lazy">
+            </picture>
+        </div>
+        <picture class="mac">
+            <source srcset="{% include app-resource.html app=page.slug name="mac-history-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+            <source srcset="{% include app-resource.html app=page.slug name="mac-history.web.avif" %}" type="image/avif">
+            <img src="{% include app-resource.html app=page.slug name="mac-history.web.png" %}" alt="The same graph of one year on a Mac." width="2000" height="1250" loading="lazy">
+        </picture>
+        <div class="frame ipad">
+            <picture>
+                <source srcset="{% include app-resource.html app=page.slug name="ipad-history-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                <source srcset="{% include app-resource.html app=page.slug name="ipad-history.web.avif" %}" type="image/avif">
+                <img src="{% include app-resource.html app=page.slug name="ipad-history.web.png" %}" alt="The same graph of one year on an iPad." width="1600" height="1200" loading="lazy">
+            </picture>
+        </div>
+    </div>
+</section>
+
+<section class="advanced">
+    <h2>Ready before you step on the scale</h2>
+    <ul>
+        <li>
+            <h3>Apple Watch</h3>
+            <p>Leave the iPhone in another room. The watch reads the scale by itself, and you can open the app from the watch face.</p>
+            <div class="art wrist">
+                <div class="watch">
+                    <i class="band top"></i><i class="band bottom"></i><i class="guard"></i><i class="crown"></i><i class="action"></i>
+                    <div class="glass">
+                        <picture>
+                            <source srcset="{% include app-resource.html app=page.slug name="watch-measurement.web.avif" %}" type="image/avif">
+                            <img src="{% include app-resource.html app=page.slug name="watch-measurement.web.png" %}" alt="AirWeight on Apple Watch, with a finished measurement and the graph of the last week." width="422" height="514" loading="lazy">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <h3>Widgets with your graph</h3>
+            <p>Put the last week, month, or year on the Home Screen, the Lock Screen, or your Mac. A smaller widget opens the app, ready to measure.</p>
+            <div class="art">
+                <picture>
+                    <source srcset="{% include app-resource.html app=page.slug name="iphone-widget-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                    <source srcset="{% include app-resource.html app=page.slug name="iphone-widget.web.avif" %}" type="image/avif">
+                    <img src="{% include app-resource.html app=page.slug name="iphone-widget.web.png" %}" alt="The AirWeight widget on the Home Screen of an iPhone, with a graph of one month." width="1100" height="1317" loading="lazy">
+                </picture>
+            </div>
+        </li>
+        <li>
+            <h3>Siri and Spotlight</h3>
+            <p>Say “Start New Measure With AirWeight”, or search for the app and tap the action. It also works in your shortcuts.</p>
+            <div class="art">
+                <picture>
+                    <source srcset="{% include app-resource.html app=page.slug name="iphone-spotlight-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                    <source srcset="{% include app-resource.html app=page.slug name="iphone-spotlight.web.avif" %}" type="image/avif">
+                    <img src="{% include app-resource.html app=page.slug name="iphone-spotlight.web.png" %}" alt="The search of an iPhone, with AirWeight and its action Start New Measure." width="1100" height="479" loading="lazy">
+                </picture>
+            </div>
+        </li>
+        <li>
+            <h3>Control Center</h3>
+            <p>Add the control, and start to measure from any app.</p>
+            <div class="art">
+                <picture>
+                    <source srcset="{% include app-resource.html app=page.slug name="iphone-control-center-dark.web.avif" %}" type="image/avif" media="(prefers-color-scheme: dark)">
+                    <source srcset="{% include app-resource.html app=page.slug name="iphone-control-center.web.avif" %}" type="image/avif">
+                    <img src="{% include app-resource.html app=page.slug name="iphone-control-center.web.png" %}" alt="The Control Center of an iPhone, with the AirWeight control next to other controls." width="1100" height="575" loading="lazy">
+                </picture>
+            </div>
+        </li>
+    </ul>
+</section>
+
+<section class="hinge">
+    <div class="text">
+        <h2>It folds with iPhone Duo</h2>
+        <p>Open, the graph takes most of the screen. Fold it halfway, and the weight stays on one side of the hinge and the graph on the other.</p>
+        <div class="postures">
+            <button type="button" aria-pressed="true">Open</button>
+            <button type="button" aria-pressed="false">Half folded</button>
+        </div>
+    </div>
+    <div class="duo" role="img" aria-label="AirWeight on iPhone Duo, with the weight on the left and the graph on the right.">
+        <div class="half">{{ duo_images }}</div>
+        <div class="half">{{ duo_images }}</div>
+    </div>
+</section>
+
+<section class="scales">
+    <h2>The scales that it works with</h2>
+    <div class="groups">
+        <div>
+            <h3>Weight and body mass index</h3>
+            <ul>
+                <li>Xiaomi Mi Scale</li>
+                <li>Xiaomi Mi Scale 2</li>
+                <li>SANITAS SBF70</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Also body fat and lean body mass</h3>
+            <ul>
+                <li>Xiaomi Mi Composition Scale</li>
+                <li>Xiaomi Mi Composition Scale 2</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="details">
+    <h2>Good to know</h2>
+    <ul>
+        <li>
+            <h3>Your own units</h3>
+            Kilograms, pounds, or stones, as in the region of your device.
+        </li>
+        <li>
+            <h3>The history that you have</h3>
+            The graph also shows the weight that was already in the Health app.
+        </li>
+        <li>
+            <h3>Apple TV and Apple Vision Pro</h3>
+            The same weight and the same graph, on a larger screen.
+        </li>
+        <li>
+            <h3>iCloud sync</h3>
+            It is off until you turn it on, in the settings of each device.
+        </li>
+        <li>
+            <h3>Privacy by design</h3>
+            No account, no ads, and no tracking. The scale talks directly to your device.
+        </li>
+        <li>
+            <h3>One purchase</h3>
+            It includes all your devices, and you can share it with your family.
+        </li>
+    </ul>
+    <p class="note">The body mass index, body fat, and lean body mass use the height, sex, and birth date in the Health app. They are estimates, not medical advice.</p>
+</section>
+
+<section class="ending">
+    {% include app-icon.html %}
+    <h2>Step on the scale</h2>
+    {% include app-action.html %}
+</section>
+
+<script>
+    {
+        const month = [72.3, 72.1, 72.3, 72.2, 71.9, 71.7, 71.8, 72.1, 71.9, 71.9, 71.9, 72.1, 72.1, 72.1, 71.8, 71.8, 72.3, 71.8, 72.1, 71.9, 71.7, 71.9, 71.5, 72, 71.5, 71.5, 71.4, 71.6, 71.4, 71.2];
+        const wave = (day, period, size) => size * Math.sin(day * 2 * Math.PI / period);
+        const earlier = Array.from({ length: 570 }, (_, index) => {
+            const day = 570 - index;
+            const noise = 0.25 * Math.sin(day * 12.9898) + 0.2 * Math.sin(day * 78.233);
+            return 72 + 3.4 * Math.min(day / 330, 1) + wave(day, 118, 0.65) + wave(day, 47, 0.3) + noise;
+        });
+        const history = [...earlier, ...month];
+        const periods = {
+            Week: { days: 7, step: 0.2 },
+            Month: { days: 30, step: 0.2 },
+            Year: { days: 365, step: 1 },
+            All: { days: history.length, step: 1 },
+        };
+        const targets = [71.2, 71, 71.3, 70.9];
+        const height = 1.73;
+        const duration = 3200;
+
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const scale = document.querySelector(".scale");
+        const phone = document.querySelector(".phone");
+        const index = phone.querySelector(".index");
+        const status = phone.querySelector(".status span");
+        const graph = document.querySelector(".phone .graph");
+        const periodButtons = [...document.querySelectorAll(".periods button")];
+        let period = "Month";
+        let turn = 0;
+        let frame;
+
+        const report = (measuring, waiting) => {
+            const text = measuring ? "Measuring…" : "Measure completed";
+            if (status.textContent !== text) {
+                status.textContent = text;
+            }
+            phone.classList.toggle("measuring", measuring);
+            index.classList.toggle("waiting", waiting);
+        };
+
+        const values = (weight) => {
+            const fat = Math.max(5, 68 - 3436.4 / Math.max(weight, 1)).toFixed(1);
+            return {
+                weight: weight.toFixed(1),
+                index: (weight / height ** 2).toFixed(1),
+                fat,
+                lean: (weight * (1 - fat / 100)).toFixed(1),
+            };
+        };
+
+        const write = (attribute, weight) => {
+            for (const [name, value] of Object.entries(values(weight))) {
+                for (const element of document.querySelectorAll(`[data-${attribute}="${name}"]`)) {
+                    element.textContent = value;
+                }
+            }
+        };
+
+        const draw = () => {
+            const { days, step } = periods[period];
+            const samples = history.slice(-days);
+            const low = Math.min(...samples);
+            const high = Math.max(...samples);
+            const y = (value) => (443 - (value - low) / (high - low) * 399).toFixed(1);
+            const points = samples.map((value, position) => `${(16 + position / (days - 1) * 333).toFixed(1)},${y(value)}`);
+            const digits = step < 1 ? 1 : 0;
+            let axis = "";
+            for (let line = Math.ceil(low / step - 0.01); line * step <= high + 0.001; line += 1) {
+                axis += `<line x1="16" x2="349" y1="${y(line * step)}" y2="${y(line * step)}"/><text x="353" y="${Number(y(line * step)) + 4}">${(line * step).toFixed(digits)}</text>`;
+            }
+            graph.innerHTML = `<text x="16" y="26">${period}</text><text x="376" y="26" text-anchor="end">${history.at(-1).toFixed(1)} kg</text><g class="axis">${axis}</g><polyline points="${points.join(" ")}"/>`;
+        };
+
+        const finish = (target) => {
+            write("value", target);
+            write("result", target);
+            scale.classList.remove("loaded");
+            report(false, false);
+            history[history.length - 1] = target;
+            draw();
+        };
+
+        const measure = () => {
+            const target = targets[turn % targets.length];
+            turn += 1;
+            cancelAnimationFrame(frame);
+            if (motion.matches) {
+                finish(target);
+                return;
+            }
+            if (turn === 1) {
+                history[history.length - 1] = history.at(-2);
+                draw();
+            }
+            const start = performance.now();
+            let shown = 0;
+            scale.classList.add("loaded");
+            const advance = (now) => {
+                const elapsed = now - start;
+                if (elapsed >= duration) {
+                    finish(target);
+                    return;
+                }
+                if (elapsed - shown > 70) {
+                    shown = elapsed;
+                    const seconds = elapsed / 1000;
+                    const weight = target * (1 - Math.exp(-5 * seconds)) + 3.4 * Math.sin(seconds * 8) * Math.exp(-1.5 * seconds);
+                    write("value", weight);
+                    report(true, weight / height ** 2 < 18.5);
+                }
+                frame = requestAnimationFrame(advance);
+            };
+            frame = requestAnimationFrame(advance);
+        };
+
+        const press = (buttons, selected) => {
+            for (const button of buttons) {
+                button.setAttribute("aria-pressed", button === selected);
+            }
+        };
+
+        for (const button of periodButtons) {
+            button.addEventListener("click", () => {
+                period = button.textContent;
+                press(periodButtons, button);
+                draw();
+            });
+        }
+
+        scale.addEventListener("click", measure);
+        for (const button of document.querySelectorAll("button.tool")) {
+            button.addEventListener("click", measure);
+        }
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                observer.disconnect();
+                if (turn === 0 && !motion.matches) {
+                    measure();
+                }
+            }
+        }, { threshold: 0.6 });
+        observer.observe(scale);
+
+        const duo = document.querySelector(".duo");
+        const postureButtons = [...document.querySelectorAll(".postures button")];
+        for (const button of postureButtons) {
+            button.addEventListener("click", () => {
+                duo.classList.toggle("half-folded", button === postureButtons[1]);
+                press(postureButtons, button);
+            });
+        }
+    }
+</script>
