@@ -628,15 +628,15 @@
     @media (prefers-reduced-motion: no-preference) {
         .menu {
             will-change: opacity;
-            animation: appear 0.3s 0.35s ease-out both;
+            animation: appear 0.2s 0.15s ease-out both;
         }
 
         .messages .shared {
-            animation: arrive 0.85s 1.35s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+            animation: arrive 0.5s 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) both;
         }
 
         .messages .reply {
-            animation: open 0.35s 2.9s ease-out both;
+            animation: open 0.25s 1.35s ease-out both;
         }
 
         /* The story waits until the scene is on the screen: */
@@ -1186,11 +1186,13 @@
 
 <script>
     const frames = document.querySelector(".frames");
-    const observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
+    const enough = 0.7;
+    const steps = 20;
+    const observer = new IntersectionObserver(([{ boundingClientRect, intersectionRect }]) => {
+        if (intersectionRect.height >= enough * Math.min(boundingClientRect.height, window.innerHeight)) {
             observer.disconnect();
             frames.classList.add("visible");
         }
-    }, { threshold: 0.35 });
+    }, { threshold: Array.from({ length: steps + 1 }, (_, step) => step / steps) });
     observer.observe(frames);
 </script>

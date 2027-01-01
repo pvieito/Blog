@@ -436,7 +436,7 @@
     <p class="hint">Try it here: press {{ symbol }} in the toolbar and keep reading.</p>
 
     <div class="browser">
-        {% capture extension %}<button class="safari-extension" type="button" data-toggle aria-pressed="false" aria-label="Picture-in-Picture" title="OverPicture">{{ symbol }}</button>{% endcapture %}
+        {% capture extension %}<button class="safari-extension" type="button" aria-pressed="false" aria-label="Picture-in-Picture" title="OverPicture">{{ symbol }}</button>{% endcapture %}
         {% include app-safari.html address="nightsky.example" extension=extension %}
         <p class="site" aria-hidden="true"><b>Night Sky Journal</b><span>Stories</span><span>Photos</span><span>Sky map</span></p>
         <div class="page">
@@ -656,9 +656,13 @@
             extensionButton.setAttribute("aria-pressed", isNative() || isFloating());
         });
 
-        for (const button of document.querySelectorAll("[data-toggle]")) {
-            button.addEventListener("click", toggle);
-        }
+        /* Safari only keeps the permission of the click in a timer of less than a second: */
+        const scrollDuration = 700;
+        extensionButton.addEventListener("click", () => {
+            const isScrolling = reveal(extensionButton.closest(".browser"), extensionButton) && !reducedMotion.matches;
+            isScrolling ? setTimeout(toggle, scrollDuration) : toggle();
+        });
+        player.querySelector("[data-toggle]").addEventListener("click", toggle);
 
         playback.addEventListener("click", () => video.paused ? video.play() : video.pause());
         for (const name of ["play", "pause"]) {

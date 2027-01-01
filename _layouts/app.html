@@ -47,14 +47,12 @@
                 update();
             }
 
-            document.addEventListener("click", ({ target }) => {
-                const controls = target.closest("[data-reveals]");
-                if (!controls || !target.closest("button, input")) return;
+            const reveal = (element, controls) => {
                 const margin = 16;
                 const enough = 0.8;
-                const scene = document.querySelector(controls.dataset.reveals).getBoundingClientRect();
+                const scene = element.getBoundingClientRect();
                 const visible = Math.min(scene.bottom, window.innerHeight) - Math.max(scene.top, 0);
-                if (visible >= enough * Math.min(scene.height, window.innerHeight)) return;
+                if (visible >= enough * Math.min(scene.height, window.innerHeight)) return false;
                 const origin = controls.getBoundingClientRect();
                 const top = Math.min(origin.top, scene.top) - margin;
                 const bottom = Math.max(origin.bottom, scene.bottom) + margin;
@@ -62,6 +60,12 @@
                 const alignsBottom = fits ? top > 0 : origin.top >= scene.bottom;
                 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
                 window.scrollBy({ top: alignsBottom ? bottom - window.innerHeight : top, behavior: motion.matches ? "instant" : "smooth" });
+                return true;
+            };
+
+            document.addEventListener("click", ({ target }) => {
+                const controls = target.closest("[data-reveals]");
+                if (controls && target.closest("button, input")) reveal(document.querySelector(controls.dataset.reveals), controls);
             });
         </script>
     </body>

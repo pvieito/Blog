@@ -832,7 +832,7 @@
             </div>
         </div>
         <div class="status" aria-hidden="true"><svg><use href="#house"/></svg></div>
-        <div class="menu" role="group" aria-label="Example of the HomeControl menu">
+        <div class="menu" data-reveals=".desktop" role="group" aria-label="Example of the HomeControl menu">
             <h3>Scenes</h3>
             <div class="item"><button type="button" data-scene="morning" aria-pressed="false"><svg aria-hidden="true"><use href="#sun"/></svg>Good Morning<kbd aria-hidden="true">⌥⌘1</kbd></button></div>
             <div class="item"><button type="button" data-scene="movie" aria-pressed="true"><svg aria-hidden="true"><use href="#home"/></svg>Movie Time<kbd aria-hidden="true">⌥⌘2</kbd></button></div>
@@ -1298,7 +1298,12 @@ tell application "HomeControl" to ¬
         }
     };
 
-    menu.addEventListener("click", ({ target, detail }) => {
+    // The page can scroll after a click, and then the pointer changes of item without moving:
+    let pressed = {};
+    const isStill = ({ clientX, clientY }) => clientX === pressed.clientX && clientY === pressed.clientY;
+
+    menu.addEventListener("click", ({ target, detail, clientX, clientY }) => {
+        pressed = { clientX, clientY };
         const button = target.closest("button");
         if (!button) return;
         desktop.classList.remove("adjusting");
@@ -1345,14 +1350,16 @@ tell application "HomeControl" to ¬
 
     // With a pointer, the submenus open like in a Mac menu:
     let timer;
-    menu.addEventListener("pointerover", ({ target }) => {
-        if (!pointer.matches || !target.closest(".item")) return;
+    menu.addEventListener("pointerover", event => {
+        const { target } = event;
+        if (!pointer.matches || isStill(event) || !target.closest(".item")) return;
         clearTimeout(timer);
         if (target.closest(".submenu")) return;
         const item = target.closest(".item");
         if (!item.classList.contains("open")) timer = setTimeout(() => open(item.querySelector(".submenu") ? item : null), 90);
     });
-    desktop.addEventListener("pointerleave", () => {
+    desktop.addEventListener("pointerleave", event => {
+        if (isStill(event)) return;
         clearTimeout(timer);
         if (pointer.matches && !menu.contains(document.activeElement)) open(null);
     });
