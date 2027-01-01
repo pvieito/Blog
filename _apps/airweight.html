@@ -406,6 +406,7 @@ accent: "#1B8439"
             --width: min(500px, 92cqw);
             --bezel: calc(var(--width) * 0.018);
             --corner: calc(var(--width) * 0.045);
+            --screen-corner: calc(var(--corner) - var(--bezel));
 
             display: flex;
             justify-content: center;
@@ -417,17 +418,17 @@ accent: "#1B8439"
         .half {
             position: relative;
             flex: none;
-            overflow: hidden;
             width: calc(var(--width) / 2);
             aspect-ratio: 0.71;
             border: var(--bezel) solid #0B0B0B;
-            background: #0B0B0B;
+            background: light-dark(#FFFFFF, #000000);
             transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1);
 
             &::after {
                 content: "";
                 position: absolute;
-                inset: 0;
+                inset: var(--screen);
+                border-radius: var(--screen-corners);
                 background: linear-gradient(to var(--hinge), transparent 55%, rgb(0 0 0 / 0.20));
                 opacity: 0;
                 transition: opacity 0.9s;
@@ -435,6 +436,8 @@ accent: "#1B8439"
 
             &:first-child {
                 --hinge: right;
+                --screen: 0 -1px 0 0;
+                --screen-corners: var(--screen-corner) 0 0 var(--screen-corner);
 
                 border-right: 0;
                 border-radius: var(--corner) 0 0 var(--corner);
@@ -444,12 +447,22 @@ accent: "#1B8439"
 
             &:last-child {
                 --hinge: left;
+                --screen: 0 0 0 -1px;
+                --screen-corners: 0 var(--screen-corner) var(--screen-corner) 0;
 
                 border-left: 0;
                 border-radius: 0 var(--corner) var(--corner) 0;
                 box-shadow: 1px 0 #4A4A4A, 0 1px #4A4A4A, 0 -1px #4A4A4A;
                 transform-origin: left;
             }
+        }
+
+        /* The halves overlap one pixel: Safari shows the lower layers at the edge of the hinge */
+        .half picture {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(var(--screen) round var(--screen-corners));
+            transition: opacity 0.35s 0.2s;
         }
 
         .half img {
@@ -467,12 +480,18 @@ accent: "#1B8439"
 
         .folded {
             opacity: 0;
-            transition: opacity 0.5s 0.2s;
+            transition-delay: 0.35s;
         }
 
         .duo.half-folded {
+            .open {
+                opacity: 0;
+                transition-delay: 0.35s;
+            }
+
             .folded {
                 opacity: 1;
+                transition-delay: 0.2s;
             }
 
             .half::after {
@@ -671,8 +690,8 @@ accent: "#1B8439"
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .scale, .scale .feet, .hinge :is(.half, .half::after, .folded) {
-            transition: none;
+        .scale, .scale .feet, .hinge :is(.half, .half::after, .half picture) {
+            transition: none !important;
         }
     }
 </style>
