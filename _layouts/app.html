@@ -1,4 +1,5 @@
 {%- assign app = site.data.apps | where: "id", page.slug | first -%}
+{%- assign accent = site.data.app_accents[page.slug] -%}
 <!DOCTYPE html>
 <html lang="{{ page.lang }}">
     <head>
@@ -23,7 +24,7 @@
         <meta name="twitter:creator" content="@pvieito">
         {% include analytics.html %}
     </head>
-    <body{% if page.accent %} style="--accent: {{ page.accent }}"{% endif %}>
+    <body{% if accent %} style="--accent: light-dark({{ accent.light }}, {{ accent.dark }}); --accent-fill: {{ accent.light }}"{% endif %}>
         <nav>
             <a href="/"><img src="/resources/logo.svg" alt="{{ site.title }}" width="120"></a>
             <a href="/apps">All Apps</a>

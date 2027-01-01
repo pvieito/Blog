@@ -1,6 +1,5 @@
 ---
 # From the green of the icon, dark enough for white text:
-accent: "#25832A"
 ---
 
 <style>
@@ -48,7 +47,7 @@ accent: "#25832A"
             }
 
             &:has(:checked) {
-                background: var(--accent);
+                background: var(--accent-fill);
                 color: #FFFFFF;
             }
 
@@ -129,7 +128,7 @@ accent: "#25832A"
         overflow: hidden;
         border-radius: 1.85em;
         background: light-dark(#FFFFFF, #262626);
-        box-shadow: 0 0 0 1px light-dark(#CFCFCF, #4A4A4A), 0 1.6em 3em light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.34));
+        box-shadow: 0 0 0 1px light-dark(#CFCFCF, #4A4A4A), 0 0 2em light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.6)), 0 1.6em 3.2em light-dark(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.8));
     }
 
     .source {

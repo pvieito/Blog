@@ -29,12 +29,13 @@ Read a reference only when the work needs it:
 | Size of the image in each device frame | `_data/frames.yml`. Update it if the images change size |
 | Icon, button, image, device frame, and video | `_includes/app-*.html` |
 | Safari window and extension popover | `_includes/app-safari.html`. Its comment explains its parameters |
-| Contents, accent color, and styles of one app | `_apps/<app>.html` |
+| Contents and styles of one app | `_apps/<app>.html` |
+| Accent color of each app, for its page and its hero | `_data/app_accents.yml` |
 
 - Use the same `<app>` identifier in the data, the page, the URL, and the images.
 - Write plain HTML with good defaults. Extract an include only when a second page needs the same piece, and then use it in every page that draws that piece.
 - After a change in a shared file, check every page that uses it.
-- Every page needs `<app>-card.jpg`, a share image of 1200×630 pixels made from the main scene.
+- Every page needs `<app>-card.jpg`, a share image of 1200×630 pixels. It is a copy of `<App>-Hero-Compact.jpg`, one of the heroes that `extra/Scripts/HeroBuilder` draws with one layout for every app: the icon, name, and tagline on the left, and the scene on the right. Edit `Hero.json` and `Hero.html`, never the output. `Formats.json` lists the sizes, and `--format` renders one of them. The compact and large heroes are general and show the most iconic scene of the app. The `App-Store-Mac`, `App-Store-iPad`, and `App-Store-iPhone` ones are for one device. All but the compact one also show the three `points`. `overrides` changes the texts of one format, and `Hero-<format>.html` its scene: on iPhone and iPad, show that device and not Mac windows, and say "tap" instead of "click".
 
 ## Design
 
@@ -43,7 +44,7 @@ Read a reference only when the work needs it:
 - **Header:** always the shared centered one, with the icon, name, tagline, and button, in that order. To show more of the scene on the first screen, change the scene, never the header.
 - **Tagline:** it names the app or system that the app extends or works with, such as Safari and "a Safari extension", WhatsApp, HomeKit, Shortcuts, or the command line.
 - **Icon:** always the default version, also in dark mode and for other apps in a drawn scene. Leave `adaptive_icon` off. Real dark screenshots stay as the system shows them.
-- **Colors:** neutral backgrounds, without cream or tints. The only color is `accent`, taken from the icon.
+- **Colors:** neutral backgrounds, without cream or tints. The only color is the accent, taken from the icon. It has one tone for light and another for dark, in `_data/app_accents.yml`; never write it in a page or in a hero.
 - **Ending:** a short list of details, eight at most and the same number in each column, and then the final action.
 
 ### What Is Different in Each Page
@@ -113,8 +114,11 @@ Read a reference only when the work needs it:
 
 Save everything needed to make the images again in the project of the app, as you go and not at the end:
 
-- `Assets/Marketing/<App>-Landing/`: `Scenes/`, `Images/`, `Scripts/`, and `Samples/`, only the ones that apply, and a `README.md` with the steps, tools, licenses, and sources.
-- `Assets/Screenshots/<version>/<platform>/`: the original screenshots, such as `01-Devices.png` and `01-Devices-Dark.png`. Never replace older ones.
+Use the `app-project-guide` skill for the folders and names of these sources:
+
+- The hero: its texts, scenes, images, and output.
+- The landing page: its scenes, images, scripts, and samples, only the ones that apply, and a `README.md` with the steps, tools, licenses, and sources.
+- The original screenshots, in light and dark. Never replace older ones.
 - Check that the scripts work from that folder, without fixed or temporary paths.
 
 Then delete only the temporary files that you created, including builds, test apps, and sample shortcuts. If you cannot tell whose a file is, leave it and report it.

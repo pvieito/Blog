@@ -1,0 +1,10 @@
+# The marketing accent color of each app, for its landing page and its hero.
+# White text must be readable on `light`, except in HomeBot and HomeControl, which use black text:
+makepass: { light: "#6A3DB8", dark: "#9A6BEA" }
+devicecontrol: { light: "#D70A12", dark: "#D70A12" }
+overpicture: { light: "#D2412A", dark: "#D2412A" }
+homebot: { light: "#F59E00", dark: "#F59E00" }
+browsermask: { light: "#E0142F", dark: "#E0142F" }
+airweight: { light: "#1B8439", dark: "#1B8439" }
+homecontrol: { light: "#F59E00", dark: "#F59E00" }
+chatshare: { light: "#25832A", dark: "#25832A" }
