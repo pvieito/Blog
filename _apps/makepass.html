@@ -77,14 +77,16 @@ accent: "#6A3DB8"
     .editor {
         gap: 0;
 
-        .window {
-            width: 64%;
-            filter: drop-shadow(0 24px 38px rgb(0 0 0 / 0.30));
+        .iphone:not(:only-child) {
+            --width: 43cqw;
+
+            z-index: 1;
         }
 
-        .pass {
-            width: 40%;
-            margin: 20% 0 0 -6%;
+        .window {
+            width: 60%;
+            margin-left: -8%;
+            filter: drop-shadow(0 24px 38px rgb(0 0 0 / 0.30));
         }
     }
 
@@ -276,12 +278,12 @@ accent: "#6A3DB8"
 
 <section class="feature">
     <div class="frames editor">
-        <div class="window">{% include app-image.html name="mac-editor" alt="The pass editor of MakePass on a Mac, with the style, colors, and barcode of a pass." width="1232" height="1556" loading="lazy" %}</div>
-        <div class="pass">{% include app-image.html name="pass-flight" alt="The boarding pass that is open in the editor." width="800" height="1120" loading="lazy" %}</div>
+        <div class="frame iphone">{% include app-image.html name="iphone-editor" alt="The pass editor of MakePass on an iPhone, with the style and colors of a boarding pass." width="720" height="1564" loading="lazy" %}</div>
+        <div class="window">{% include app-image.html name="mac-editor" alt="The same pass in the editor of MakePass on a Mac." width="1232" height="1556" loading="lazy" %}</div>
     </div>
     <div class="text">
-        <h2>Every detail, on your Mac too</h2>
-        <p>Set the colors, choose an icon for the header, and add, remove, or reorder the fields on the front and back. The same editor works on your iPhone and iPad.</p>
+        <h2>Every detail in your hands</h2>
+        <p>Set the colors, choose an icon for the header, and add, remove, or reorder the fields on the front and back. The same editor works on your iPhone, iPad, and Mac.</p>
     </div>
 </section>
 
@@ -347,17 +349,24 @@ accent: "#6A3DB8"
 <section class="feature">
     <div class="terminals">
         <pre class="terminal" tabindex="0" role="region" aria-label="Example commands"><code><i># Create a train ticket</i>
-<b>makepass-cli</b> create-pass --pass-style boarding-pass \
-    --transit-type train --header-title "Costa Rail" \
-    --barcode-format aztec --barcode-payload CR-2217 \
-    --front-fields Coruña:09:35 Vigo:10:56 Seat:4C
+<b>makepass-cli</b> create-pass \
+  --pass-style boarding-pass \
+  --transit-type train \
+  --header-title "Costa Rail" \
+  --barcode-format aztec \
+  --barcode-payload CR-2217 \
+  --front-fields Coruña:09:35 \
+    Vigo:10:56 Seat:4C
 
 <i># Find passes in Wallet</i>
-<b>makepass-cli</b> list-passes-in-wallet --filter-query Train</code></pre>
-        <pre class="terminal" tabindex="0" role="region" aria-label="Example with an AI agent"><code><i>&gt;</i> Create a pass for each guest in Guests.csv,
-  with their name, their table, and a QR code.
+<b>makepass-cli</b> list-passes-in-wallet \
+  --filter-query Train</code></pre>
+        <pre class="terminal" tabindex="0" role="region" aria-label="Example with an AI agent"><code><i>&gt;</i> Create a pass for each guest in
+  Guests.csv, with their name, their
+  table, and a QR code.
 
-<i>Done! I created 24 passes in the Guests folder.</i></code></pre>
+<i>Done! I created 24 passes
+in the Guests folder.</i></code></pre>
     </div>
     <div class="text">
         <h2>Automate your passes</h2>
