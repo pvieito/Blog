@@ -1,5 +1,6 @@
 - id: makepass
   name: MakePass
+  full_name: 'MakePass: AI Wallet Editor'
   subtitle: AI Wallet Editor
   description: MakePass is a powerful Apple Wallet pass creator and editor. Create a pass from scratch, import an existing one, or use AI to turn a photo, PDF, or description into an event ticket, boarding pass, membership card, coupon, and more.
   platforms:
@@ -10,6 +11,7 @@
   app_store_url: https://apps.apple.com/us/app/makepass-ai-wallet-editor/id1450989464?uo=4
 - id: overpicture
   name: OverPicture
+  full_name: OverPicture for Safari
   subtitle: for Safari
   description: OverPicture is a Safari Extension that lets you play any web video in Picture-in-Picture mode.
   platforms:
@@ -20,6 +22,7 @@
   app_store_url: https://apps.apple.com/us/app/overpicture-for-safari/id1188020834?uo=4
 - id: homecontrol
   name: HomeControl
+  full_name: HomeControl Menu for HomeKit
   subtitle: Menu for HomeKit
   description: 'HomeControl is the ultimate HomeKit companion on macOS. Manage and automate your smart home directly from the menu bar: check your home status, trigger scenes, adjust devices, or switch between multiple homes with a single click.'
   platforms:
@@ -28,6 +31,7 @@
   app_store_url: https://apps.apple.com/us/app/homecontrol-menu-for-homekit/id1547121417?mt=12&uo=4
 - id: browsermask
   name: BrowserMask
+  full_name: BrowserMask for Safari
   subtitle: for Safari
   description: BrowserMask is a Safari Extension that lets you browse websites as if you were using another browser by changing the User Agent Safari uses. This way, you can make any website believe it’s being shown in a browser like Google Chrome or Microsoft Edge.
   platforms:
@@ -38,6 +42,7 @@
   app_store_url: https://apps.apple.com/us/app/browsermask-for-safari/id6450742423?uo=4
 - id: chatshare
   name: ChatShare
+  full_name: ChatShare for WhatsApp
   subtitle: for WhatsApp
   description: ChatShare is the missing Share Extension for WhatsApp. It allows you to share text, links, photos, and videos from apps with share menu support, such as Safari, Photos, or Chrome.
   platforms:
@@ -46,6 +51,7 @@
   app_store_url: https://apps.apple.com/us/app/chatshare-for-whatsapp/id1502913466?mt=12&uo=4
 - id: homebot
   name: HomeBot
+  full_name: HomeBot for HomeKit
   subtitle: for HomeKit
   description: HomeBot for HomeKit lets you automate your home with Shortcuts and the command line.
   platforms:
@@ -56,6 +62,7 @@
   app_store_url: https://apps.apple.com/us/app/homebot-for-homekit/id1553547811?uo=4
 - id: airweight
   name: AirWeight
+  full_name: AirWeight for Bluetooth Scales
   subtitle: for Bluetooth Scales
   description: AirWeight connects to your Xiaomi Mi Scale or SANITAS SBF70 Bluetooth scale, reads your weight in real time, computes your body mass index and body fat percentage, and saves the measurements in the Health app.
   platforms:
@@ -69,6 +76,7 @@
   app_store_url: https://apps.apple.com/us/app/airweight-for-bluetooth-scales/id931232011?uo=4
 - id: browserswitch
   name: BrowserSwitch
+  full_name: BrowserSwitch for Safari
   subtitle: for Safari
   description: BrowserSwitch is a Safari Extension that seamlessly opens any Safari page in another web browser, such as Google Chrome or Firefox. It can either open the page externally or switch it by opening it in the external browser and closing it in Safari.
   platforms:
@@ -77,6 +85,7 @@
   app_store_url: https://apps.apple.com/us/app/browserswitch-for-safari/id1545802199?mt=12&uo=4
 - id: instareload
   name: InstaReload
+  full_name: InstaReload for Safari
   subtitle: for Safari
   description: InstaReload is a Safari Extension that allows you to automatically reload any Safari webpage at a configurable interval.
   platforms:
@@ -85,6 +94,7 @@
   app_store_url: https://apps.apple.com/us/app/instareload-for-safari/id1555029611?mt=12&uo=4
 - id: voiceexpress
   name: VoiceExpress
+  full_name: 'VoiceExpress: Audio to Text'
   subtitle: Audio to Text
   description: VoiceExpress lets you transcribe any voice message or audio file. It can convert audio to text in all languages supported by the system dictation service.
   platforms:
@@ -95,6 +105,7 @@
   app_store_url: https://apps.apple.com/us/app/voiceexpress-audio-to-text/id1434634466?uo=4
 - id: makepdf
   name: MakePDF
+  full_name: 'MakePDF: Document Merger'
   subtitle: Document Merger
   description: MakePDF allows you to merge multiple files into a single PDF quickly by selecting or dropping documents and images.
   platforms:
@@ -105,6 +116,7 @@
   app_store_url: https://apps.apple.com/us/app/makepdf-document-merger/id1200274125?uo=4
 - id: menubot
   name: MenuBot
+  full_name: 'MenuBot: Custom Menu Bar'
   subtitle: Custom Menu Bar
   description: 'MenuBot allows you to customize your Mac menu bar using shortcuts. Each menu added with MenuBot is powered by a shortcut that runs at a specified interval. The shortcut output populates the menu: the first line defines the menu bar icon, while the remaining lines can include symbols, text, action links, and submenus.'
   platforms:
@@ -113,6 +125,7 @@
   app_store_url: https://apps.apple.com/us/app/menubot-custom-menu-bar/id6444080295?mt=12&uo=4
 - id: devicecontrol
   name: DeviceControl
+  full_name: 'DeviceControl: SSH & VNC'
   subtitle: SSH & VNC
   description: DeviceControl is the ultimate command center for your network. Discover, organize, and access all your computers, servers, and routers from your Mac, iPhone, or iPad. Open a terminal over SSH, control the screen over VNC, or manage a device from its web interface with a single tap.
   platforms:

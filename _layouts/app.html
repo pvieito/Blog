@@ -8,7 +8,7 @@
         <meta name="description" content="{{ app.description | escape }}">
         {% if site.app_store_banner != false and app.app_store_identifier %}<meta name="apple-itunes-app" content="app-id={{ app.app_store_identifier }}">{% endif %}
 
-        <title>{{ app.name }}: {{ app.subtitle }}</title>
+        <title>{{ app.full_name | escape }}</title>
         <link rel="canonical" href="{{ page.url | absolute_url }}">
         <link rel="stylesheet" href="/style/app.css">
         <link rel="icon" href="{% include app-resource.html app=page.slug name="icon.web.png" %}">
@@ -16,7 +16,7 @@
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="{{ site.title }}">
         <meta property="og:url" content="{{ page.url | absolute_url }}">
-        <meta property="og:title" content="{{ app.name }}: {{ app.subtitle }}">
+        <meta property="og:title" content="{{ app.full_name | escape }}">
         <meta property="og:description" content="{{ app.description | escape }}">
         <meta property="og:image" content="{{ site.url }}{% include app-resource.html app=page.slug name="card.jpg" %}">
         <meta name="twitter:card" content="summary_large_image">
