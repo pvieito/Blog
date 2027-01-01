@@ -22,8 +22,9 @@ Read a reference only when the work needs it:
 
 | Piece | Owner |
 | --- | --- |
-| Name, subtitle, description, platforms, and App Store link | `_data/apps.yml`. Never repeat them in the page or reorder the list; a new app goes last |
-| Head, navigation, footer, and App Store banner | `_layouts/app.html`, with the banner switch in `_config.yml` |
+| Name, full App Store name, subtitle, description, platforms, and App Store link | `_data/apps.yml`. Never repeat them in the page or reorder the list; a new app goes last. `full_name` is the page title, exactly as in the App Store: never build it from other fields |
+| Head, share metadata, navigation, footer, and App Store banner | `_layouts/app.html`, with the banner switch in `_config.yml`. Never add metadata to one page only |
+| Google Analytics | `_includes/analytics.html`, shared with the rest of the site |
 | Shared styles: hero, frames, features, mosaic, terminals, details, and ending | `style/app.css` |
 | Size of the image in each device frame | `_data/frames.yml`. Update it if the images change size |
 | Icon, button, image, device frame, and video | `_includes/app-*.html` |
@@ -72,6 +73,7 @@ Read a reference only when the work needs it:
 ### Motion
 
 - Something moves only to show what the app does, usually as a response to the visitor, and then it stops. Never add decorative or endless motion.
+- A scene that plays on its own waits until the visitor sees it, also when it is at the top of the page: on mobile it starts below the first screen. Start it when about a third of it is visible, not when all of it is.
 - The animated icon at the end is the exception, where the app has one.
 - Respect the reduced motion setting.
 
@@ -123,6 +125,7 @@ Automatic checks do not replace looking: a page can pass all of them and still l
 
 - Look at every section and every tile at full size, in light and dark, at 390 and 1440 pixels. Measure the overflow at 320, 801, and 1100 pixels too.
 - Use Safari as well as another browser, also in the middle of each animation.
+- Load the page on mobile, wait, and then scroll: the motion must not have started before, and must start early enough to be seen whole.
 - Check that there is no horizontal scroll, no broken image, and no motion when the scene is at rest. Lazy images report no size until they load: load them before counting.
 - On mobile, check that the text inside captures can be read and that terminals are not cut. Break long commands by hand.
 - Measure what must be aligned: arrows with their button, equal bezels on the four sides, equal columns, and optically centered icons. A few pixels are visible.
@@ -132,6 +135,7 @@ Automatic checks do not replace looking: a page can pass all of them and still l
 
 ## Publication and Privacy
 
+- After publishing, check in the live page the title, description, share image, Analytics, and App Store link or banner.
 - The repository is public. Use only sample data in images, texts, and metadata: no real names, addresses, domains, chats, homes, passes, health data, or desktops. Use reserved domains, such as `name.example`.
 - Use only images, video, and sounds with a license that allows it, and keep their source in the marketing folder.
 - Do not draw the logos of other companies or suggest that the app is official.

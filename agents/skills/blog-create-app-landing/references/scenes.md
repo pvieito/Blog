@@ -15,7 +15,7 @@ How to build the interactive scene at the top of a page and the interfaces that 
 - Draw it only if the visitor can use it. Otherwise, use a real capture.
 - Copy a current capture of the real interface: items, order, icons, sizes, corners, material, and language. Never draw from memory or invent icons, separators, or buttons.
 - Small liberties are fine only when they highlight the app, such as its extension in a separate capsule with the accent color.
-- Make other apps recognizable by their color, layout, and place in the Dock, without their logo.
+- Make other apps recognizable by their color, layout, and place in the Dock, without their logo. Do not imitate the icons of system apps: use plain placeholders, so only the app that matters stands out.
 - Use images for emoji. The browser of the visitor may not have the ones from Apple.
 - Do not take over a keyboard shortcut that the installed app also uses.
 
@@ -44,6 +44,8 @@ How to build the interactive scene at the top of a page and the interfaces that 
 
 - Accent in dark mode: `light-dark(var(--accent), oklch(from var(--accent) 0.72 c h))`.
 - Move a whole layer with `transform`. Moving `background-position` slowly looks jerky.
+- Keep the shadow of something that appears fixed, with `box-shadow`, and only fade it. An animated scale over a `drop-shadow` can jump in Safari.
+- To wait for the visitor, pause the CSS animations with `animation-play-state`, inside `@media (scripting: enabled)`, until an `IntersectionObserver` with a `threshold` of about 0.35 adds a class to the scene. Disconnect it after the first time. `_apps/chatshare.html` is the example.
 - A color line can appear at a rounded edge during a fade, only in Safari. End the lower layer behind an opaque part, and clip the whole scene with `clip-path: inset(0 round <radius>)`.
 - SVG gradients do not take the color of the element that uses them. Use one for each color.
 
