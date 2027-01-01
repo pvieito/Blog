@@ -615,11 +615,12 @@ accent: "#D2412A"
         };
 
         const dock = () => {
+            const inset = (side) => `max(${margin}px, env(safe-area-inset-${side}))`;
             Object.assign(player.style, {
-                left: corner.right ? "auto" : `${margin}px`,
-                right: corner.right ? `${margin}px` : "auto",
-                top: corner.bottom ? "auto" : `${margin}px`,
-                bottom: corner.bottom ? `${margin}px` : "auto"
+                left: corner.right ? "auto" : inset("left"),
+                right: corner.right ? inset("right") : "auto",
+                top: corner.bottom ? "auto" : inset("top"),
+                bottom: corner.bottom ? inset("bottom") : "auto"
             });
         };
 

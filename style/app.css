@@ -15,7 +15,9 @@ body {
     --text: CanvasText;
     --secondary: light-dark(#696969, #A9A9A9);
     --line: light-dark(#D2D2D2, #4D4D4D);
-    --gutter: max(24px, calc((100vw - 1160px) / 2));
+    /* The same on both sides, so the page stays centered in an iPhone in landscape: */
+    --margin: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --gutter: max(var(--margin), calc((100vw - 1160px) / 2));
 
     margin: 0;
     overflow-x: clip;
