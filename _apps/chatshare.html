@@ -1,0 +1,1160 @@
+---
+# From the green of the icon, dark enough for white text:
+accent: "#25832A"
+---
+
+<style>
+    /* The screenshots follow the appearance of the page: */
+    .light {
+        @media (prefers-color-scheme: dark) {
+            display: none;
+        }
+    }
+
+    .dark {
+        @media (prefers-color-scheme: light) {
+            display: none;
+        }
+    }
+
+    .hero {
+        overflow-x: clip;
+
+        fieldset {
+            display: flex;
+            justify-content: center;
+            width: fit-content;
+            max-width: 100%;
+            margin: clamp(36px, 5vw, 60px) auto 0;
+            padding: 4px;
+            border: 0;
+            border-radius: 100px;
+            background: light-dark(#EBEBEB, #252525);
+        }
+
+        label {
+            padding: 9px clamp(15px, 2.4vw, 26px);
+            border-radius: 100px;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.4;
+            white-space: nowrap;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                color: var(--text);
+            }
+
+            &:has(:checked) {
+                background: var(--accent);
+                color: #FFFFFF;
+            }
+
+            &:has(:focus-visible) {
+                outline: 3px solid var(--accent);
+                outline-offset: 3px;
+            }
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .frames {
+            margin-top: clamp(24px, 3vw, 36px);
+        }
+    }
+
+    /* The scene scales with its container, because all its sizes are in em: */
+    .scene {
+        position: relative;
+        display: none;
+        flex: none;
+        width: 72em;
+        height: 39em;
+        font-size: calc(100cqw / 72);
+        line-height: 1.4;
+        color: light-dark(#1D1D1F, #F2F2F2);
+
+        /* The Share button and the arrow of its menu use the same center: */
+        --source-width: 44em;
+        --toolbar-inset: 0.57em;
+        --toolbar-gap: 0.6em;
+        --button-size: 2.57em;
+        --share-center: calc(var(--source-width) - var(--toolbar-inset) - 2.5 * var(--button-size) - var(--toolbar-gap));
+        --safari-size: 1em;
+
+        /* In Safari, the Share button is the first of a group of three: */
+        &.link {
+            --share-center: calc(var(--source-width) - var(--toolbar-inset) - 2.5 * var(--button-size));
+        }
+
+        @media (max-width: 800px) {
+            --source-width: 25em;
+            width: 25em;
+            height: 49.5em;
+            font-size: calc(100cqw / 25);
+
+            &.text {
+                height: 39.5em;
+            }
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .hero:has(#share-link:checked) .scene.link,
+    .hero:has(#share-text:checked) .scene.text,
+    .hero:has(#share-photo:checked) .scene.photo,
+    .hero:has(#share-video:checked) .scene.video {
+        display: block;
+    }
+
+    .chat, .ways {
+        --doodles: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 160 160%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.3%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22translate(24 15) rotate(-12)%22%3E%3Cpath d=%22M0 8C-14-1-7-11 0-4 7-11 14-1 0 8Z%22/%3E%3C/g%3E%3Ccircle cx=%2244%22 cy=%220%22 r=%221%22/%3E%3Cg transform=%22translate(64 25) rotate(8)%22%3E%3Cpath d=%22M-10-5h5l2-3h6l2 3h5V8h-20Z%22/%3E%3Ccircle cy=%221%22 r=%224%22/%3E%3C/g%3E%3Ccircle cx=%2284%22 cy=%2242%22 r=%221%22/%3E%3Cg transform=%22translate(104 15) rotate(14)%22%3E%3Cpath d=%22M-5 7V-8l11-2V5%22/%3E%3Ccircle cx=%22-7.5%22 cy=%227%22 r=%222.5%22/%3E%3Ccircle cx=%223.5%22 cy=%225%22 r=%222.5%22/%3E%3C/g%3E%3Ccircle cx=%22124%22 cy=%220%22 r=%221%22/%3E%3Cg transform=%22translate(144 25) rotate(-10)%22%3E%3Cpath d=%22M0-10 3-3l7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z%22/%3E%3C/g%3E%3Ccircle cx=%224%22 cy=%2242%22 r=%221%22/%3E%3Cg transform=%22translate(16 55) rotate(6)%22%3E%3Cpath d=%22M-9-4H5V2a7 7 0 0 1-14 0ZM5-3h2a3 3 0 0 1 0 6H5M-5-8v-2M1-8v-2%22/%3E%3C/g%3E%3Ccircle cx=%2236%22 cy=%2240%22 r=%221%22/%3E%3Cg transform=%22translate(56 65) rotate(-8)%22%3E%3Cpath d=%22M-10 0 10-9 3 9-1 2ZM-1 2l11-11%22/%3E%3C/g%3E%3Ccircle cx=%2276%22 cy=%2282%22 r=%221%22/%3E%3Cg transform=%22translate(96 55) rotate(0)%22%3E%3Ccircle r=%224.5%22/%3E%3Cpath d=%22M0-8v-2M0 8v2M-8 0h-2M8 0h2M-6-6l-1-1M6 6l1 1M6-6l1-1M-6 6l-1 1%22/%3E%3C/g%3E%3Ccircle cx=%22116%22 cy=%2240%22 r=%221%22/%3E%3Cg transform=%22translate(136 65) rotate(10)%22%3E%3Cpath d=%22M-6 6a4 4 0 0 1-1-8 6 6 0 0 1 11-2 5 5 0 0 1 2 10Z%22/%3E%3C/g%3E%3Ccircle cx=%22156%22 cy=%2282%22 r=%221%22/%3E%3Cg transform=%22translate(24 95) rotate(16)%22%3E%3Cpath d=%22M-10 0a10 10 0 0 1 20 0ZM0 0v7a2.5 2.5 0 0 1-5 0M0-10v-1%22/%3E%3C/g%3E%3Ccircle cx=%2244%22 cy=%2280%22 r=%221%22/%3E%3Cg transform=%22translate(64 105) rotate(-9)%22%3E%3Cpath d=%22M-8-2H8V9H-8ZM-10-6h20v4h-20ZM0-6V9M0-6c-8 0-6-7 0 0 6-7 8 0 0 0%22/%3E%3C/g%3E%3Ccircle cx=%2284%22 cy=%22122%22 r=%221%22/%3E%3Cg transform=%22translate(104 95) rotate(7)%22%3E%3Cellipse cy=%22-3%22 rx=%226%22 ry=%227.5%22/%3E%3Cpath d=%22M-1.5 6h3L0 4.5ZM0 6c4 2-4 3 0 6%22/%3E%3C/g%3E%3Ccircle cx=%22124%22 cy=%2280%22 r=%221%22/%3E%3Cg transform=%22translate(144 105) rotate(-14)%22%3E%3Ccircle r=%229%22/%3E%3Cpath d=%22M-4 2a5 5 0 0 0 8 0M-3-3v1M3-3v1%22/%3E%3C/g%3E%3Ccircle cx=%224%22 cy=%22122%22 r=%221%22/%3E%3Cg transform=%22translate(16 135) rotate(12)%22%3E%3Cpath d=%22M-8 8C-10-4 0-10 9-9 10 2 2 10-8 8ZM-8 8 3-3%22/%3E%3C/g%3E%3Ccircle cx=%2236%22 cy=%22120%22 r=%221%22/%3E%3Cg transform=%22translate(56 145) rotate(0)%22%3E%3Ccircle r=%229%22/%3E%3Cpath d=%22M0-5v5l4 2%22/%3E%3C/g%3E%3Ccircle cx=%2276%22 cy=%222%22 r=%221%22/%3E%3Cg transform=%22translate(96 135) rotate(-10)%22%3E%3Cpath d=%22M-10 0C-4-8 4-7 7 0 4 7-4 8-10 0ZM7 0l4-5v10ZM-5-1v.1%22/%3E%3C/g%3E%3Ccircle cx=%22116%22 cy=%22120%22 r=%221%22/%3E%3Cg transform=%22translate(136 145) rotate(8)%22%3E%3Cpath d=%22M-9 4H9L6 9H-6ZM0 4v-14L8 1H0M-2 1v-8l-6 8Z%22/%3E%3C/g%3E%3Ccircle cx=%22156%22 cy=%222%22 r=%221%22/%3E%3C/svg%3E");
+    }
+
+    .window {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 1.85em;
+        background: light-dark(#FFFFFF, #262626);
+        box-shadow: 0 0 0 1px light-dark(#CFCFCF, #4A4A4A), 0 1.6em 3em light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.34));
+    }
+
+    .source {
+        top: 0;
+        left: 0;
+        width: var(--source-width);
+        height: 33em;
+
+        @media (max-width: 800px) {
+            height: 21em;
+        }
+    }
+
+    .lights {
+        flex: none;
+        width: 4.28em;
+        height: 1em;
+        background: radial-gradient(circle at 0.5em 50%, #FF5F57 0.46em, transparent 0.5em), radial-gradient(circle at 2.14em 50%, #FEBC2E 0.46em, transparent 0.5em), radial-gradient(circle at 3.78em 50%, #28C840 0.46em, transparent 0.5em);
+    }
+
+    /* The window is narrow, so the address takes the space between the buttons.
+       On a phone, Safari keeps its three buttons, so that the menu fits below the Share button: */
+    :is(.scene.link, .ways) .safari-toolbar {
+        .safari-side {
+            flex: none;
+        }
+
+        .safari-address {
+            flex: 1;
+        }
+
+        @media (max-width: 800px) {
+            gap: 0.8em;
+
+            .safari-tabs {
+                display: block;
+            }
+
+            .safari-address {
+                justify-content: center;
+
+                .safari-symbol {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    .toolbar {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: var(--toolbar-gap);
+        padding: var(--toolbar-inset);
+        padding-left: 1.42em;
+        border-bottom: 1px solid light-dark(#EBEBEB, #1A1A1A);
+
+        .title {
+            flex: 1;
+            min-width: 0;
+            padding-left: 0.5em;
+            overflow: hidden;
+            font-weight: 700;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .glass {
+            display: flex;
+            flex: none;
+            height: var(--button-size);
+            border-radius: 100px;
+            background: linear-gradient(light-dark(#FAFAFA, #3A3A3A), light-dark(#FFFFFF, #474747));
+            box-shadow:
+                inset 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.16)),
+                inset 0 1px 1px light-dark(#FFFFFF, rgb(255 255 255 / 0.22)),
+                inset 0 -1px 1px light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.1)),
+                0 2px 8px light-dark(rgb(0 0 0 / 0.09), rgb(0 0 0 / 0.24));
+        }
+
+        svg {
+            box-sizing: border-box;
+            width: var(--button-size);
+            height: var(--button-size);
+            padding: 0.46em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    }
+
+    .content {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .article {
+        padding: 2.2em 2.6em;
+
+        strong {
+            display: block;
+            max-width: 13em;
+            font: 700 2em/1.15 ui-serif, "New York", Georgia, serif;
+        }
+
+        .cover {
+            width: 30em;
+            height: 14.5em;
+            margin: 1.4em 0 1.2em;
+            overflow: hidden;
+            border-radius: 0.6em;
+        }
+
+        .line {
+            width: 30em;
+            max-width: 100%;
+            height: 0.6em;
+            margin-top: 0.7em;
+            border-radius: 1em;
+            background: light-dark(#E1E1E1, #454545);
+        }
+
+        @media (max-width: 800px) {
+            padding: 1.4em 1.3em;
+
+            strong {
+                font-size: 1.5em;
+            }
+
+            .cover {
+                width: 100%;
+            }
+        }
+    }
+
+    .writing {
+        padding: 2.2em 2.6em;
+        font-size: 1.15em;
+
+        strong {
+            display: block;
+            margin-bottom: 0.7em;
+            font-size: 1.5em;
+        }
+
+        p {
+            max-width: 19em;
+            margin: 0 0 0.8em;
+            color: light-dark(#5A5A5A, #C9C9C9);
+        }
+
+        mark {
+            background: light-dark(#BFE3C1, #35683A);
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            color: inherit;
+        }
+
+        @media (max-width: 800px) {
+            padding: 1.4em 1.3em;
+            font-size: 1em;
+        }
+    }
+
+    .controls {
+        position: absolute;
+        bottom: 1.4em;
+        left: 8%;
+        display: flex;
+        align-items: center;
+        gap: 0.9em;
+        width: 56%;
+        padding: 0.8em 1.1em;
+        border-radius: 100px;
+        background: rgb(30 30 30 / 0.82);
+
+        &::before {
+            content: "";
+            border: solid transparent;
+            border-width: 0.45em 0 0.45em 0.75em;
+            border-left-color: #FFFFFF;
+        }
+
+        &::after {
+            content: "";
+            flex: 1;
+            height: 0.3em;
+            border-radius: 1em;
+            background: linear-gradient(90deg, #FFFFFF 38%, #777777 38%);
+        }
+    }
+
+    .menu {
+        position: absolute;
+        top: calc(var(--toolbar-inset) + var(--button-size) + 0.05em);
+        left: var(--share-center);
+        z-index: 2;
+        width: 15.5em;
+        translate: -50% 0;
+        transform-origin: 50% 0;
+        filter: drop-shadow(0 0.9em 1.2em light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.45)));
+
+        @media (max-width: 800px) {
+            width: 14.4em;
+        }
+
+        .scene & img {
+            display: block;
+            height: auto;
+        }
+    }
+
+    .chat {
+        top: 5.4em;
+        right: 0;
+        width: 27em;
+        height: 33em;
+        background: light-dark(#EFEAE2, #0B141A);
+        color: light-dark(#111B21, #E9EDEF);
+
+        @media (max-width: 800px) {
+            top: 16.6em;
+            left: 1.2em;
+            width: 22.6em;
+            height: 31.9em;
+
+            .text & {
+                height: 21.9em;
+            }
+        }
+
+        .heading {
+            display: flex;
+            flex: none;
+            align-items: center;
+            gap: 0.8em;
+            height: 4.4em;
+            padding: 0 1.2em;
+            background: light-dark(#008069, #005C4B);
+            color: #FFFFFF;
+
+            div {
+                flex: 1;
+                min-width: 0;
+            }
+
+            strong, small {
+                display: block;
+                line-height: 1.3;
+            }
+
+            small {
+                font-size: 0.8em;
+                color: #E2F3EF;
+            }
+
+            svg {
+                flex: none;
+                width: 1.5em;
+                height: 1.5em;
+            }
+
+            .avatar {
+                box-sizing: border-box;
+                width: 2.7em;
+                height: 2.7em;
+                padding: 0.55em;
+                border-radius: 50%;
+                background: rgb(255 255 255 / 0.24);
+            }
+        }
+
+        .messages {
+            position: relative;
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 0.7em;
+            min-height: 0;
+            padding: 0.8em 1.4em;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: light-dark(#D9CFC0, #1E2C33);
+                mask: var(--doodles) 0 0 / 15em;
+            }
+
+            > * {
+                position: relative;
+                align-self: flex-start;
+                max-width: 86%;
+                padding: 0.45em 0.8em;
+                border-radius: 0 0.75em 0.75em;
+                background: light-dark(#FFFFFF, #202C33);
+                box-shadow: 0 0.08em 0.1em rgb(0 0 0 / 0.13);
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    right: calc(100% - 1px);
+                    width: 0.6em;
+                    height: 0.8em;
+                    background: inherit;
+                    clip-path: polygon(0 0, 100% 0, 100% 100%);
+                }
+            }
+        }
+
+        .author {
+            display: block;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: light-dark(#B3261E, #F59A92);
+        }
+
+        .reply .author {
+            color: light-dark(#6A3FB5, #C0A3F5);
+        }
+
+        .messages .shared {
+            align-self: flex-end;
+            border-radius: 0.75em 0 0.75em 0.75em;
+            background: light-dark(#D9FDD3, #005C4B);
+
+            &::before {
+                right: auto;
+                left: calc(100% - 1px);
+                clip-path: polygon(0 0, 100% 0, 0 100%);
+            }
+        }
+
+        .time {
+            display: flex;
+            float: right;
+            align-items: center;
+            gap: 0.3em;
+            margin: 0.75em 0 -0.2em 0.9em;
+            font-size: 0.72em;
+            color: light-dark(#5B6B74, #A9B7BE);
+
+            .shared & {
+                color: light-dark(#4D6650, #B9DAD2);
+            }
+
+            svg {
+                width: 1.5em;
+                height: 1em;
+                color: light-dark(#1F9BD8, #53BDEB);
+            }
+        }
+
+        .messages .media {
+            width: 18em;
+            padding: 0.3em;
+        }
+
+        .picture {
+            position: relative;
+            height: 12em;
+            overflow: hidden;
+            border-radius: 0.55em;
+
+            .link & {
+                height: 8.6em;
+            }
+
+            @media (max-width: 800px) {
+                height: 9.5em;
+
+                .link & {
+                    height: 8em;
+                }
+            }
+
+            .time {
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                margin: 0;
+                padding: 1.4em 0.8em 0.5em 3em;
+                background: radial-gradient(farthest-side at 100% 100%, rgb(0 0 0 / 0.65), transparent);
+                color: #FFFFFF;
+
+                svg {
+                    color: #53BDEB;
+                }
+            }
+        }
+
+        .about {
+            display: flow-root;
+            padding: 0.5em 0.5em 0.3em;
+
+            strong, small {
+                display: block;
+            }
+
+            strong {
+                line-height: 1.25;
+            }
+
+            small {
+                float: left;
+                margin-top: 0.2em;
+                color: light-dark(#4D6650, #B9DAD2);
+            }
+
+            .time {
+                margin-top: 0.5em;
+            }
+        }
+
+        .play {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+
+            &::before {
+                content: "";
+                width: 3.2em;
+                height: 3.2em;
+                border-radius: 50%;
+                background: rgb(0 0 0 / 0.6);
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                margin-left: 0.25em;
+                border: solid transparent;
+                border-width: 0.6em 0 0.6em 1em;
+                border-left-color: #FFFFFF;
+            }
+        }
+
+        .composer {
+            display: flex;
+            flex: none;
+            align-items: center;
+            gap: 0.8em;
+            height: 3.6em;
+            padding: 0 1em;
+            background: light-dark(#F0F2F5, #202C33);
+            color: light-dark(#54656F, #AEBAC1);
+
+            span {
+                flex: 1;
+                padding: 0.4em 1em;
+                border-radius: 100px;
+                background: light-dark(#FFFFFF, #2A3942);
+            }
+
+            svg {
+                flex: none;
+                width: 1.5em;
+                height: 1.5em;
+            }
+
+            svg:last-child {
+                box-sizing: border-box;
+                width: 2.4em;
+                height: 2.4em;
+                padding: 0.5em;
+                border-radius: 50%;
+                background: light-dark(#008069, #00A884);
+                color: light-dark(#FFFFFF, #0B141A);
+            }
+        }
+    }
+
+    .hint {
+        max-width: 36em;
+        margin: clamp(26px, 3vw, 40px) auto 0;
+        font-size: 16px;
+        text-align: center;
+        color: var(--secondary);
+        text-wrap: balance;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .menu {
+            animation: open 0.35s 0.35s ease-out both;
+        }
+
+        .messages .shared {
+            animation: arrive 0.85s 1.35s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+        }
+
+        .messages .reply {
+            animation: open 0.35s 2.9s ease-out both;
+        }
+    }
+
+    @keyframes open {
+        from { opacity: 0; transform: scale(0.85); }
+    }
+
+    /* The item leaves the menu and lands in the chat: */
+    @keyframes arrive {
+        from { opacity: 0; transform: translate(-22em, -13em) scale(0.3); }
+        30% { opacity: 1; }
+    }
+
+    @media (max-width: 800px) {
+        @keyframes arrive {
+            from { opacity: 0; transform: translate(-2em, -16em) scale(0.3); }
+            30% { opacity: 1; }
+        }
+    }
+
+    .hero + .feature {
+        padding-top: clamp(72px, 8vw, 120px);
+    }
+
+    .app-window {
+        filter: drop-shadow(0 24px 38px rgb(0 0 0 / 0.30));
+    }
+
+    .advanced {
+        .wide .menus {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            gap: clamp(16px, 3vw, 36px);
+            padding-bottom: clamp(28px, 3vw, 40px);
+
+            img {
+                width: 100%;
+            }
+
+            @media (max-width: 800px) {
+                grid-template-columns: minmax(0, 270px);
+                justify-content: center;
+            }
+        }
+
+        /* The cards are always dark: */
+        .chats, .ways {
+            color-scheme: dark;
+            color: #E9EDEF;
+        }
+
+        .chats {
+            justify-content: flex-start;
+
+            .picker {
+                width: min(400px, 100%);
+                overflow: hidden;
+                border-radius: 20px;
+                background: #111B21;
+                box-shadow: 0 0 0 1px #33424B;
+            }
+
+            p {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin: 0;
+                padding: 5px 18px;
+                font-weight: 600;
+                line-height: 1.3;
+                color: inherit;
+
+                &.selected {
+                    background: #1F2C33;
+                }
+            }
+
+            .title {
+                padding: 10px 18px;
+                background: #005C4B;
+                color: #FFFFFF;
+            }
+
+            .search {
+                gap: 10px;
+                margin: 10px 14px 5px;
+                padding: 5px 14px;
+                border-radius: 100px;
+                background: #202C33;
+                font-size: 15px;
+                font-weight: 400;
+                color: #AEBAC1;
+
+                svg {
+                    width: 17px;
+                    height: 17px;
+                }
+            }
+
+            span {
+                flex: 1;
+                min-width: 0;
+            }
+
+            small {
+                display: block;
+                overflow: hidden;
+                font-size: 13px;
+                font-weight: 400;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                color: #A9B7BE;
+            }
+
+            .avatar {
+                box-sizing: border-box;
+                flex: none;
+                width: 36px;
+                height: 36px;
+                padding: 8px;
+                border-radius: 50%;
+                background: var(--tint);
+                color: #FFFFFF;
+            }
+
+            i {
+                box-sizing: border-box;
+                display: grid;
+                flex: none;
+                place-items: center;
+                width: 22px;
+                height: 22px;
+                border: 2px solid #8696A0;
+                border-radius: 50%;
+            }
+
+            .selected i {
+                border-color: #00A884;
+                background: #00A884;
+
+                &::before {
+                    content: "";
+                    width: 9px;
+                    height: 4px;
+                    margin-top: -3px;
+                    border: solid #111B21;
+                    border-width: 0 0 2.5px 2.5px;
+                    rotate: -45deg;
+                }
+            }
+
+            .send {
+                margin-top: 6px;
+                padding: 7px 14px 7px 18px;
+                background: #202C33;
+                font-size: 15px;
+
+                svg {
+                    box-sizing: border-box;
+                    width: 38px;
+                    height: 38px;
+                    padding: 9px;
+                    border-radius: 50%;
+                    background: #00A884;
+                    color: #111B21;
+                }
+            }
+        }
+
+        .ways {
+            --safari-size: 11px;
+
+            justify-content: space-between;
+            gap: 26px;
+            padding-bottom: 0;
+
+            .safari-toolbar .safari-address {
+                justify-content: center;
+
+                .safari-symbol {
+                    display: none;
+                }
+            }
+
+            .dock {
+                display: flex;
+                gap: 10px;
+                margin-top: 38px;
+                padding: 9px 11px 13px;
+                border-radius: 24px;
+                background: #2C2C2E;
+                box-shadow: inset 0 0 0 1px #4C4C4E, inset 0 1px 1px #77777A;
+
+                svg {
+                    display: block;
+                    width: clamp(42px, 13vw, 58px);
+                    height: auto;
+                }
+
+                span {
+                    position: relative;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        top: calc(100% + 4px);
+                        left: calc(50% - 2px);
+                        width: 4px;
+                        height: 4px;
+                        border-radius: 50%;
+                        background: #D5D5D5;
+                    }
+                }
+
+                strong {
+                    position: absolute;
+                    bottom: calc(100% + 17px);
+                    left: 50%;
+                    translate: -50% 0;
+                    padding: 3px 13px;
+                    border-radius: 100px;
+                    background: #48484A;
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: #FFFFFF;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        top: 100%;
+                        left: calc(50% - 6px);
+                        border: solid transparent;
+                        border-width: 6px 6px 0;
+                        border-top-color: #48484A;
+                    }
+                }
+            }
+
+            .browser {
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+                width: 100%;
+                overflow: hidden;
+                border-radius: 20px 20px 0 0;
+                box-shadow: 0 0 0 1px #4A4A4A;
+                background: #0B141A;
+            }
+
+            .site {
+                display: grid;
+                flex: 1;
+                grid-template: 40px 1fr / 36% 1fr;
+                font-size: 13px;
+                line-height: 1.35;
+
+                > * {
+                    display: flex;
+                    align-items: center;
+                    padding: 0 14px;
+                }
+
+                strong {
+                    font-weight: 600;
+                }
+            }
+
+            .top {
+                background: #005C4B;
+                color: #FFFFFF;
+            }
+
+            .list {
+                flex-direction: column;
+                align-items: stretch;
+                min-width: 0;
+                padding: 6px 0;
+                background: #111B21;
+
+                span {
+                    overflow: hidden;
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                }
+
+                div {
+                    display: flex;
+                    align-items: center;
+                    gap: 9px;
+                    padding: 7px 14px;
+
+                    &:first-child {
+                        background: #2A3942;
+                    }
+
+                    &::before {
+                        content: "";
+                        flex: none;
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 50%;
+                        background: var(--tint);
+                    }
+                }
+            }
+
+            .conversation {
+                position: relative;
+                align-items: flex-start;
+                justify-content: flex-end;
+                padding-top: 16px;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background: #1E2C33;
+                    mask: var(--doodles) 0 0 / 190px;
+                }
+
+                div {
+                    position: relative;
+                    max-width: 220px;
+                    padding: 7px 11px;
+                    border-radius: 10px 0 10px 10px;
+                    background: #005C4B;
+                }
+            }
+        }
+    }
+
+    .note {
+        margin-top: 12px;
+        font-size: 15px;
+        color: var(--secondary);
+    }
+</style>
+
+{% capture app_buttons %}<span class="glass"><svg viewBox="-80 -80 160 160" aria-hidden="true"><path d="M-17 -19H-29A18 18 0 0 0 -47 -1V48A18 18 0 0 0 -29 66H29A18 18 0 0 0 47 48V-1A18 18 0 0 0 29 -19H17M0 20V-56M-20 -38L0 -57L20 -38"/></svg></span><span class="glass"><svg viewBox="-80 -80 160 160" aria-hidden="true"><circle cx="-9" cy="-9" r="40"/><path d="M20 20L52 52"/></svg><svg viewBox="-80 -80 160 160" aria-hidden="true"><path stroke-width="17" d="M-40 0h.1M0 0h.1M40 0h.1"/></svg></span>{% endcapture %}
+{% capture group %}<svg class="avatar" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.5" cy="8" r="4"/><path d="M1 20a7.5 7.5 0 0 1 15 0ZM15 4.3a4 4 0 0 1 0 7.4M18 20h5a7 7 0 0 0-6-7"/></svg>{% endcapture %}
+{% capture person %}<svg class="avatar" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21a9 9 0 0 1 18 0Z"/></svg>{% endcapture %}
+{% capture chat_heading %}<div class="heading"><span class="lights"></span>{{ group }}<div><strong>Weekend Plans</strong><small>Ana, Leo, Marta, You</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></div>{% endcapture %}
+{% capture chat_composer %}<div class="composer" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg><span>Message</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></div>{% endcapture %}
+{% capture sent_time %}<span class="time">10:42<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 4 4L15 3M11 12l1 1L21 3"/></svg></span>{% endcapture %}
+
+<header class="hero">
+    <div class="introduction">
+        {% include app-icon.html %}
+        <h1>ChatShare</h1>
+        <p class="tagline">The missing share extension for WhatsApp on your Mac. Send text, links, photos, and videos from the Share menu of your apps.</p>
+        {% include app-action.html %}
+    </div>
+    <fieldset aria-label="What to share">
+        <label><input type="radio" name="share" id="share-link" checked>Link</label>
+        <label><input type="radio" name="share" id="share-text">Text</label>
+        <label><input type="radio" name="share" id="share-photo">Photo</label>
+        <label><input type="radio" name="share" id="share-video">Video</label>
+    </fieldset>
+    <div class="frames">
+        <div class="scene link">
+            <div class="window source">
+                {% include app-safari.html address="atlantic.example" %}
+                <div class="content article">
+                    <strong>The lighthouses at the end of the world</strong>
+                    <div class="cover">{% include app-image.html name="photo-lighthouse" alt="" width="1200" height="900" loading="eager" %}</div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </div>
+            <div class="menu"><div class="light">{% include app-image.html name="menu-link" alt="The Share menu for an article, with ChatShare selected." width="480" height="414" loading="eager" %}</div><div class="dark">{% include app-image.html name="menu-link-dark" alt="The Share menu for an article, with ChatShare selected." width="480" height="414" loading="eager" %}</div></div>
+            <div class="window chat">
+                {{ chat_heading }}
+                <div class="messages">
+                    <div><span class="author">Ana</span>Any ideas for Saturday?<span class="time">10:41</span></div>
+                    <div class="shared media">
+                        <div class="picture">{% include app-image.html name="photo-lighthouse" alt="" width="1200" height="900" loading="eager" %}</div>
+                        <div class="about"><strong>The lighthouses at the end of the world</strong><small>atlantic.example</small>{{ sent_time }}</div>
+                    </div>
+                    <div class="reply"><span class="author">Leo</span>Let’s go!<span class="time">10:43</span></div>
+                </div>
+                {{ chat_composer }}
+            </div>
+        </div>
+        <div class="scene text">
+            <div class="window source">
+                <div class="toolbar"><span class="lights"></span><span class="title">Notes</span>{{ app_buttons }}</div>
+                <div class="content writing">
+                    <strong>Weekend</strong>
+                    <p>Water the plants and pick up the bread.</p>
+                    <p><mark>Dinner on Saturday at eight. I bring the dessert!</mark></p>
+                    <p>Call the garage about the bike.</p>
+                </div>
+            </div>
+            <div class="menu"><div class="light">{% include app-image.html name="menu-text" alt="The Share menu for a selected text, with ChatShare selected." width="480" height="370" loading="lazy" %}</div><div class="dark">{% include app-image.html name="menu-text-dark" alt="The Share menu for a selected text, with ChatShare selected." width="480" height="370" loading="lazy" %}</div></div>
+            <div class="window chat">
+                {{ chat_heading }}
+                <div class="messages">
+                    <div><span class="author">Ana</span>So, what is the plan?<span class="time">10:41</span></div>
+                    <div class="shared">Dinner on Saturday at eight. I bring the dessert!{{ sent_time }}</div>
+                    <div class="reply"><span class="author">Leo</span>Perfect, see you there!<span class="time">10:43</span></div>
+                </div>
+                {{ chat_composer }}
+            </div>
+        </div>
+        <div class="scene photo">
+            <div class="window source">
+                <div class="toolbar"><span class="lights"></span><span class="title">Lighthouse</span>{{ app_buttons }}</div>
+                <div class="content">{% include app-image.html name="photo-lighthouse" alt="A lighthouse at sunset." width="1200" height="900" loading="lazy" %}</div>
+            </div>
+            <div class="menu"><div class="light">{% include app-image.html name="menu-photo" alt="The Share menu for a photo, with ChatShare selected." width="480" height="414" loading="lazy" %}</div><div class="dark">{% include app-image.html name="menu-photo-dark" alt="The Share menu for a photo, with ChatShare selected." width="480" height="414" loading="lazy" %}</div></div>
+            <div class="window chat">
+                {{ chat_heading }}
+                <div class="messages">
+                    <div><span class="author">Ana</span>How was the trip?<span class="time">10:41</span></div>
+                    <div class="shared media"><div class="picture">{% include app-image.html name="photo-lighthouse" alt="The same photo in a chat." width="1200" height="900" loading="lazy" %}{{ sent_time }}</div></div>
+                    <div class="reply"><span class="author">Leo</span>What a view!<span class="time">10:43</span></div>
+                </div>
+                {{ chat_composer }}
+            </div>
+        </div>
+        <div class="scene video">
+            <div class="window source">
+                <div class="toolbar"><span class="lights"></span><span class="title">Sailing</span>{{ app_buttons }}</div>
+                <div class="content">{% include app-image.html name="video-sailing" alt="A video of a sailing boat." width="1200" height="675" loading="lazy" %}<div class="controls"></div></div>
+            </div>
+            <div class="menu"><div class="light">{% include app-image.html name="menu-video" alt="The Share menu for a video, with ChatShare selected." width="480" height="414" loading="lazy" %}</div><div class="dark">{% include app-image.html name="menu-video-dark" alt="The Share menu for a video, with ChatShare selected." width="480" height="414" loading="lazy" %}</div></div>
+            <div class="window chat">
+                {{ chat_heading }}
+                <div class="messages">
+                    <div><span class="author">Ana</span>Did you go out with the boat?<span class="time">10:41</span></div>
+                    <div class="shared media"><div class="picture">{% include app-image.html name="video-sailing" alt="The same video in a chat." width="1200" height="675" loading="lazy" %}<div class="play"></div>{{ sent_time }}</div></div>
+                    <div class="reply"><span class="author">Leo</span>Take me with you next time!<span class="time">10:43</span></div>
+                </div>
+                {{ chat_composer }}
+            </div>
+        </div>
+    </div>
+    <p class="hint">Choose ChatShare in the Share menu, pick a chat in WhatsApp, and send it.</p>
+</header>
+
+<section class="feature">
+    <div class="app-window"><div class="light">{% include app-image.html name="mac-window" alt="ChatShare on a Mac. WhatsApp is installed, and the extension is enabled." width="1300" height="700" loading="lazy" %}</div><div class="dark">{% include app-image.html name="mac-window-dark" alt="ChatShare on a Mac. WhatsApp is installed, and the extension is enabled." width="1300" height="700" loading="lazy" %}</div></div>
+    <div class="text">
+        <h2>Set it up once</h2>
+        <p>Open ChatShare and turn on its extension in System Settings. The app shows you if everything is ready.</p>
+        <p>From then on, you don’t need to open it again. ChatShare is there when you press the Share button.</p>
+    </div>
+</section>
+
+<section class="advanced">
+    <h2>One menu, any chat</h2>
+    <ul>
+        <li class="wide">
+            <h3>From the apps that you already use</h3>
+            <p>No more copying links or saving a photo to look for it later. ChatShare works in apps that support the Share menu, such as Safari, Photos, or Chrome.</p>
+            <div class="art menus">
+                {% include app-image.html name="menu-text-dark" alt="The Share menu for a text." width="480" height="370" loading="lazy" %}
+                {% include app-image.html name="menu-photo-dark" alt="The Share menu for a photo." width="480" height="414" loading="lazy" %}
+                {% include app-image.html name="menu-video-dark" alt="The Share menu for a video." width="480" height="414" loading="lazy" %}
+            </div>
+        </li>
+        <li>
+            <h3>You choose the chat</h3>
+            <p>ChatShare hands your message to WhatsApp, where you pick who gets it. Nothing is sent until you do it.</p>
+            <div class="art chats">
+                <div class="picker">
+                    <p class="title">Send to</p>
+                    <p class="search" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Search</p>
+                    <p style="--tint: #8A5FD0">{{ group }}<span>Family<small>Mom, Dad, Leo, You</small></span><i aria-hidden="true"></i></p>
+                    <p class="selected" style="--tint: #00856F">{{ group }}<span>Weekend Plans<small>Ana, Leo, Marta, You</small></span><i aria-hidden="true"></i></p>
+                    <p style="--tint: #C2572B">{{ group }}<span>Book Club<small>Marta, Nora, You</small></span><i aria-hidden="true"></i></p>
+                    <p style="--tint: #2F7FC1">{{ person }}<span>Leo<small>At the beach</small></span><i aria-hidden="true"></i></p>
+                    <p class="send"><span>Weekend Plans</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5 22 12 3 3.5V10l12 2-12 2Z"/></svg></p>
+                </div>
+            </div>
+        </li>
+        <li>
+            <h3>With the app or on the web</h3>
+            <p>Use the WhatsApp app, or share text and links with WhatsApp Web if you don’t have it on your Mac.</p>
+            <div class="art ways">
+                <div class="dock">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#F4F4F6"/><circle cx="32" cy="32" r="25.5" fill="#2290F0"/><path d="M52.0 32.0L55.0 32.0M51.3 37.2L54.2 38.0M49.3 42.0L51.9 43.5M46.1 46.1L48.3 48.3M42.0 49.3L43.5 51.9M37.2 51.3L38.0 54.2M32.0 52.0L32.0 55.0M26.8 51.3L26.0 54.2M22.0 49.3L20.5 51.9M17.9 46.1L15.7 48.3M14.7 42.0L12.1 43.5M12.7 37.2L9.8 38.0M12.0 32.0L9.0 32.0M12.7 26.8L9.8 26.0M14.7 22.0L12.1 20.5M17.9 17.9L15.7 15.7M22.0 14.7L20.5 12.1M26.8 12.7L26.0 9.8M32.0 12.0L32.0 9.0M37.2 12.7L38.0 9.8M42.0 14.7L43.5 12.1M46.1 17.9L48.3 15.7M49.3 22.0L51.9 20.5M51.3 26.8L54.2 26.0" stroke="#FFFFFF" stroke-width="1.3"/><path d="M47 17 35.5 35.5 28.5 28.5Z" fill="#FF4B3E"/><path d="M17 47 28.5 28.5 35.5 35.5Z" fill="#FFFFFF"/></svg>
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#FBFBFB"/><path d="M0 20V15A15 15 0 0 1 15 0H49A15 15 0 0 1 64 15V20Z" fill="#FFCC2F"/><path d="M12 32H52M12 42H52M12 52H38" stroke="#C9C9CC" stroke-width="2.5"/></svg>
+                    <span><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="chat-green" x2="0" y2="1"><stop stop-color="#5FE876"/><stop offset="1" stop-color="#17A93C"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#chat-green)"/></svg><strong>WhatsApp</strong></span>
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#FBFBFB"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#F7A93B" fill-opacity="0.85" transform="rotate(0 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#F2D03C" fill-opacity="0.85" transform="rotate(45 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#A5CF4B" fill-opacity="0.85" transform="rotate(90 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#59B77E" fill-opacity="0.85" transform="rotate(135 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#4E9FDB" fill-opacity="0.85" transform="rotate(180 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#7C74CF" fill-opacity="0.85" transform="rotate(225 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#C466B4" fill-opacity="0.85" transform="rotate(270 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#EE6A5B" fill-opacity="0.85" transform="rotate(315 32 32)"/></svg>
+                </div>
+                <div class="browser">
+                    {% include app-safari.html address="web.whatsapp.com" %}
+                    <div class="site" aria-hidden="true">
+                        <div class="top"><strong>Chats</strong></div>
+                        <div class="top"><strong>Weekend Plans</strong></div>
+                        <div class="list"><div style="--tint: #00856F"><span>Weekend Plans</span></div><div style="--tint: #8A5FD0"><span>Family</span></div><div style="--tint: #C2572B"><span>Book Club</span></div></div>
+                        <div class="conversation"><div>Dinner on Saturday at eight. I bring the dessert!</div></div>
+                    </div>
+                </div>
+            </div>
+        </li>
+    </ul>
+</section>
+
+<section class="details">
+    <h2>Small and simple</h2>
+    <ul>
+        <li>
+            <h3>Privacy by design</h3>
+            <p>ChatShare works on your Mac. It does not store what you share, and only hands it to WhatsApp.</p>
+        </li>
+        <li>
+            <h3>Only when you need it</h3>
+            <p>There is no icon in the menu bar and no app to keep open. ChatShare runs when you share something.</p>
+        </li>
+        <li>
+            <h3>One photo or video at a time</h3>
+            <p>Share each photo or video on its own. Both need the WhatsApp app.</p>
+        </li>
+        <li>
+            <h3>Buy it once</h3>
+            <p>ChatShare is a single purchase on the App Store, without a subscription.</p>
+        </li>
+    </ul>
+    <p class="note">ChatShare is not affiliated with or endorsed by WhatsApp Inc.</p>
+</section>
+
+<section class="ending">
+    {% include app-icon.html %}
+    <h2>Share your next link</h2>
+    {% include app-action.html %}
+</section>
