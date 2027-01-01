@@ -639,6 +639,13 @@ accent: "#25832A"
         .messages .reply {
             animation: open 0.35s 2.9s ease-out both;
         }
+
+        /* The story waits until the chat is on the screen: */
+        @media (scripting: enabled) {
+            .frames:not(.visible) :is(.menu, .shared, .reply) {
+                animation-play-state: paused;
+            }
+        }
     }
 
     @keyframes appear {
@@ -1177,3 +1184,14 @@ accent: "#25832A"
     <h2>Share your next link</h2>
     {% include app-action.html %}
 </section>
+
+<script>
+    const frames = document.querySelector(".frames");
+    const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            frames.classList.add("visible");
+        }
+    }, { rootMargin: "0px 0px -30% 0px" });
+    frames.querySelectorAll(".messages").forEach((messages) => observer.observe(messages));
+</script>
