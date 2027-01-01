@@ -57,20 +57,62 @@
         }
     }
 
+    /* The same scene as in the App Store: */
     .conversion {
+        align-items: flex-start;
         gap: 0;
 
         .photo {
-            width: 62%;
+            width: 46%;
             overflow: hidden;
-            border-radius: 20px;
-            box-shadow: 0 24px 44px rgb(0 0 0 / 0.26);
+            border-radius: 1cqw;
+            box-shadow: 0 2.4cqw 4.4cqw rgb(0 0 0 / 0.34);
+            rotate: -3deg;
         }
 
         .pass {
-            width: 44%;
-            margin: 14% 0 -8% -6%;
+            --shape: url("{% include app-resource.html app=page.slug name="pass-jazz.web.webp" %}") center / 100% 100%;
+            --glow: linear-gradient(#8296FF, #C378FF, #FF78B4, #FFBC64);
+
+            isolation: isolate;
+            width: 51.5%;
+            margin: 6% 0 0 -5%;
+            rotate: 3deg;
         }
+
+        /* The shape of the pass, with its notch, cuts the light and the border: */
+        .glow, .pass::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .glow {
+            filter: blur(2cqw);
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: -1.2cqw;
+                background: var(--glow);
+                mask: var(--shape);
+            }
+        }
+
+        .pass::before {
+            inset: -2px;
+            background: var(--glow);
+            mask: var(--shape);
+        }
+    }
+
+    .feature .text .subtitle {
+        margin-top: 6px;
+        font-size: clamp(21px, 2.2vw, 28px);
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--accent);
     }
 
     .editor {
@@ -265,13 +307,14 @@
 
 <section class="feature">
     <div class="text">
-        <h2>From a photo to a pass</h2>
-        <p>Give MakePass AI a photo, a PDF, or a description. It finds the event, the date, the seat, and the barcode, and creates a pass with them.</p>
+        <h2>MakePass AI</h2>
+        <p class="subtitle">From a photo to a pass</p>
+        <p>Give it a photo, a PDF, or a description. It finds the event, the date, the seat, and the barcode, and creates a pass with them.</p>
         <p>Then make it yours: choose another style, edit any field, and add the artwork of the ticket as the background.</p>
     </div>
     <div class="frames conversion">
-        <div class="photo">{% include app-image.html name="photo-ticket" alt="A paper ticket for the Harbor Lights Jazz Festival." width="1200" height="1200" loading="lazy" %}</div>
-        <div class="pass">{% include app-image.html name="pass-jazz" alt="The same ticket as a pass, with its artwork, venue, seat, time, and QR code." width="800" height="1120" loading="lazy" %}</div>
+        <div class="photo">{% include app-image.html name="photo-ticket-recognized" alt="A paper ticket for the Harbor Lights Jazz Festival, with its title, venue, date, times, seat, and QR code marked." width="800" height="1274" loading="lazy" %}</div>
+        <div class="pass"><span class="glow"></span>{% include app-image.html name="pass-jazz" alt="The same ticket as a pass, with its artwork, venue, seat, time, and QR code." width="800" height="1120" loading="lazy" %}</div>
     </div>
 </section>
 
