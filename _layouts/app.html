@@ -46,6 +46,23 @@
                 motion.addEventListener("change", update);
                 update();
             }
+
+            document.addEventListener("click", ({ target }) => {
+                const controls = target.closest("[data-reveals]");
+                if (!controls || !target.closest("button, input")) return;
+                const margin = 16;
+                const enough = 0.8;
+                const scene = document.querySelector(controls.dataset.reveals).getBoundingClientRect();
+                const visible = Math.min(scene.bottom, window.innerHeight) - Math.max(scene.top, 0);
+                if (visible >= enough * Math.min(scene.height, window.innerHeight)) return;
+                const origin = controls.getBoundingClientRect();
+                const top = Math.min(origin.top, scene.top) - margin;
+                const bottom = Math.max(origin.bottom, scene.bottom) + margin;
+                const fits = bottom - top <= window.innerHeight;
+                const alignsBottom = fits ? top > 0 : origin.top >= scene.bottom;
+                const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+                window.scrollBy({ top: alignsBottom ? bottom - window.innerHeight : top, behavior: motion.matches ? "instant" : "smooth" });
+            });
         </script>
     </body>
 </html>

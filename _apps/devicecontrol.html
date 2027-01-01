@@ -509,7 +509,7 @@ action:
     {% assign names = "Router,Home Server,Studio,MacBook Pro,Office Router,Build Server" | split: "," %}
     <div class="frames desk">
         <p class="hint"><span>Choose a device to show a session.</span><span class="back">Tap the screen to go back.</span></p>
-        <div class="windows">
+        <div class="windows" data-reveals=".windows">
             <div class="window devices">
                 {% include app-image.html name="mac-window-devices" alt="The devices of two networks in DeviceControl on a Mac." width="2080" height="1320" loading="lazy" %}
                 {% for device in devices %}{% assign column = forloop.index0 | modulo: 4 %}{% assign row = forloop.index0 | divided_by: 4 %}
