@@ -3,6 +3,7 @@
 Read `README.md` for project-specific guidance when present.
 
 For creating or revising posts, use the `blog-create-post` skill.
+For creating or revising the landing page of an app, use the `blog-create-app-landing` skill.
 For adding or replacing the images of an app, use the `blog-update-app-images` skill.
 For shared preview and deployment preparation, use the `blog-guide` skill.
 For local previews, use the `blog-preview` skill.
