@@ -9,21 +9,170 @@ action:
 ---
 
 <style>
+    /* The windows keep their place in the scene, in units of a canvas of 2590 × 1740: */
+    .desk {
+        --unit: calc(100cqw / 2590);
+        --edge: light-dark(rgb(0 0 0 / 0.7), rgb(255 255 255 / 0.2));
+
+        display: block;
+        margin-top: clamp(36px, 5vw, 64px);
+
+        .windows {
+            position: relative;
+            height: calc(1740 * var(--unit));
+        }
+
+        .window {
+            position: absolute;
+            top: calc(var(--y) * var(--unit));
+            left: calc(var(--x) * var(--unit));
+            width: calc(var(--width) * var(--unit));
+            border-radius: calc(25 * var(--unit));
+            box-shadow: 0 0 0 1px var(--edge), 0 calc(34 * var(--unit)) calc(88 * var(--unit)) rgb(0 0 0 / 0.55);
+
+            &.devices { --x: 120; --y: 90; --width: 1456; }
+            &.left { --x: 570; --y: 840; }
+            &.right { --x: 1210; --y: 500; }
+            &:not(.devices, .left, .right) { display: none; }
+            &:not(.devices) { pointer-events: none; }
+        }
+
+        .hint {
+            position: absolute;
+            top: calc(1090 * var(--unit));
+            left: calc(120 * var(--unit));
+            width: calc(400 * var(--unit));
+            margin: 0;
+            color: var(--secondary);
+            font-size: clamp(14px, 1.3vw, 17px);
+            line-height: 1.4;
+        }
+
+        button {
+            position: absolute;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: transparent;
+            font-size: 0;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+
+            &:focus-visible {
+                outline: 3px solid var(--accent);
+                outline-offset: 2px;
+            }
+        }
+
+        /* Each button covers the card of its device in the image: */
+        .window button {
+            top: calc(var(--top) * var(--unit));
+            left: calc(var(--left) * var(--unit));
+            width: calc(264 * var(--unit));
+            height: calc(211 * var(--unit));
+            border-radius: calc(48 * var(--unit));
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+
+            &:hover {
+                background: rgb(255 255 255 / 0.08);
+            }
+
+            &[aria-pressed="true"] {
+                background: rgb(255 255 255 / 0.10);
+                box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45);
+            }
+        }
+
+        .iphone, .back {
+            display: none;
+        }
+
+        /* A phone shows the app on iPhone, where a session opens over the devices: */
+        @media (max-width: 800px) {
+            .windows {
+                height: auto;
+            }
+
+            .window {
+                display: none;
+            }
+
+            .hint {
+                position: static;
+                width: auto;
+                margin-bottom: 20px;
+                font-size: 15px;
+                text-align: center;
+            }
+
+            &:has(.session:not([hidden])) .hint span {
+                display: none;
+
+                &.back {
+                    display: inline;
+                }
+            }
+
+            .windows .frame.iphone {
+                --width: min(330px, 82cqw);
+
+                display: block;
+                position: relative;
+                margin: 0 auto;
+            }
+
+            .iphone button {
+                top: var(--top);
+                left: var(--left);
+                width: 44.8%;
+                height: 16.4%;
+                border-radius: 12% / 15%;
+
+                &:active {
+                    background: rgb(255 255 255 / 0.12);
+                }
+            }
+
+            .session {
+                position: absolute;
+                inset: 0;
+                overflow: hidden;
+                border-radius: calc(var(--corner) - var(--bezel));
+
+                &[hidden] {
+                    display: none;
+                }
+
+                button {
+                    inset: 0;
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+        }
+    }
+
     .services {
         display: grid;
-        grid-template-columns: repeat(3, auto);
-        justify-content: start;
-        gap: clamp(20px, 2.6vw, 34px);
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        max-width: 440px;
         margin: 28px 0 0;
         padding: 0;
         list-style: none;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
+        line-height: 1.25;
+        text-align: center;
 
         li {
             display: grid;
             justify-items: center;
-            gap: 9px;
+            align-content: start;
+            gap: 10px;
+            padding: 18px 2px 14px;
+            border-radius: 18px;
+            background: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.09));
         }
 
         img {
@@ -357,9 +506,84 @@ action:
         <p class="tagline">The command center for your network. Keep your computers, servers, and routers in one place, and open their terminal, screen, or web interface in one click.</p>
         {% include app-action.html %}
     </div>
-    <div class="frames">
-        {% include app-frame.html frame="mac-window-group" name="mac-overview" alt="DeviceControl on a Mac, with its devices, an SSH session, and the screen of another Mac." loading="eager" %}
+    {% assign devices = "router,home-server,studio,macbook-pro,office-router,build-server" | split: "," %}
+    {% assign names = "Router,Home Server,Studio,MacBook Pro,Office Router,Build Server" | split: "," %}
+    <div class="frames desk">
+        <p class="hint"><span>Choose a device to show a session.</span><span class="back">Tap the screen to go back.</span></p>
+        <div class="windows">
+            <div class="window devices">
+                {% include app-image.html name="mac-window-devices" alt="The devices of two networks in DeviceControl on a Mac." width="2080" height="1320" loading="lazy" %}
+                {% for device in devices %}{% assign column = forloop.index0 | modulo: 4 %}{% assign row = forloop.index0 | divided_by: 4 %}
+                <button type="button" data-device="{{ device }}" aria-pressed="{% if device == "home-server" %}true{% else %}false{% endif %}" style="--left: {{ column | times: 284.5 | plus: 316 }}; --top: {{ row | times: 288 | plus: 153 }}">{{ names[forloop.index0] }}</button>{% endfor %}
+            </div>
+            {% for device in devices %}{% assign height = 1228 %}{% assign width = 1800 %}{% if device contains "server" or device == "macbook-pro" %}{% assign height = 960 %}{% assign width = 1520 %}{% endif %}{% assign name = "mac-window-" | append: device %}{% assign alt = "A session in " | append: names[forloop.index0] | append: " on a Mac." %}
+            <div class="window{% if device == "home-server" %} left{% elsif device == "studio" %} right{% endif %}" data-device="{{ device }}" style="--width: {{ width | times: 0.7 }}{% if device == "home-server" %}; z-index: 1{% endif %}">{% include app-image.html name=name alt=alt width=width height=height loading="lazy" %}</div>{% endfor %}
+            <div class="frame iphone">
+                {% include app-image.html name="iphone-devices" alt="The devices of two networks in DeviceControl on an iPhone." width="720" height="1564" loading="lazy" %}
+                {% for device in devices %}{% assign column = forloop.index0 | modulo: 2 %}{% assign row = forloop.index0 | divided_by: 2 %}{% assign top = row | times: 17.8 | plus: 24.1 %}{% if row == 2 %}{% assign top = 64.6 %}{% endif %}
+                <button type="button" data-device="{{ device }}" style="--left: {{ column | times: 48.1 | plus: 3.7 }}%; --top: {{ top }}%">{{ names[forloop.index0] }}</button>{% endfor %}
+                {% for device in devices %}{% assign name = "iphone-" | append: device %}{% if device == "home-server" %}{% assign name = "iphone-ssh" %}{% endif %}{% assign alt = "A session in " | append: names[forloop.index0] | append: " on an iPhone." %}
+                <div class="session" data-device="{{ device }}" hidden>{% include app-image.html name=name alt=alt width="720" height="1564" loading="lazy" %}<button type="button">Back to the devices</button></div>{% endfor %}
+            </div>
+        </div>
     </div>
+    <script>
+        {
+            const desk = document.querySelector(".desk");
+            const buttons = desk.querySelectorAll(".devices button");
+            const windows = [...desk.querySelectorAll(".window[data-device]")];
+            const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+            const options = { duration: 380, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" };
+
+            const animate = (element, button, reversed = false) => {
+                const target = element.getBoundingClientRect();
+                if (reducedMotion.matches || !target.width) return;
+                const source = button.getBoundingClientRect();
+                const x = source.x + source.width / 2 - target.x - target.width / 2;
+                const y = source.y + source.height / 2 - target.y - target.height / 2;
+                const closed = { translate: `${x}px ${y}px`, scale: source.width / target.width, opacity: 0 };
+                const opened = { translate: "0px 0px", scale: 1, opacity: 1 };
+                return element.animate(reversed ? [opened, closed] : [closed, { opacity: 1, offset: 0.4 }, opened], options).finished;
+            };
+
+            const order = (element) => Number(element.style.zIndex);
+
+            // A new window takes the place of the one that has been behind for longer:
+            const openWindow = (button) => {
+                const element = windows.find((element) => element.dataset.device === button.dataset.device);
+                const shown = windows.filter((element) => element.matches(".left, .right")).sort((first, second) => order(first) - order(second));
+                const top = order(shown.at(-1)) + 1;
+                buttons.forEach((other) => other.setAttribute("aria-pressed", other === button));
+                if (shown.includes(element)) {
+                    element.style.zIndex = top;
+                    return;
+                }
+                const place = shown[0].matches(".left") ? "left" : "right";
+                shown[0].classList.remove(place);
+                element.classList.add(place);
+                element.style.zIndex = top;
+                animate(element, button);
+            };
+
+            const setSession = async (button, isOpen) => {
+                const session = desk.querySelector(`.session[data-device="${button.dataset.device}"]`);
+                if (isOpen) {
+                    session.hidden = false;
+                    session.querySelector("button").onclick = () => setSession(button, false);
+                    await animate(session, button);
+                    session.querySelector("button").focus({ preventScroll: true });
+                }
+                else {
+                    await animate(session, button, true);
+                    session.hidden = true;
+                    button.focus({ preventScroll: true });
+                }
+            };
+
+            buttons.forEach((button) => button.addEventListener("click", () => openWindow(button)));
+            desk.querySelectorAll(".iphone > button").forEach((button) => button.addEventListener("click", () => setSession(button, true)));
+        }
+    </script>
 </header>
 
 <section class="feature">
@@ -470,21 +694,26 @@ action:
 <section class="feature">
     <div class="terminals">
         <pre class="terminal" tabindex="0" role="region" aria-label="Example commands"><code><i># Add a bastion host</i>
-<b>devicecontrol-cli</b> add-device --name "Bastion Host" \
-    --type server --addresses bastion.example.com \
-    --network Office --services ssh
+<b>devicecontrol-cli</b> add-device \
+  --name "Bastion Host" --type server \
+  --addresses bastion.example.com \
+  --network Office --services ssh
 
 <i># Reach a server through it</i>
-<b>devicecontrol-cli</b> edit-service --device Database \
-    --service ssh --tunnel-device "Bastion Host" \
-    --tunnel-service ssh
+<b>devicecontrol-cli</b> edit-service \
+  --device Database --service ssh \
+  --tunnel-device "Bastion Host" \
+  --tunnel-service ssh
 
 <i># See all the devices in the office</i>
-<b>devicecontrol-cli</b> list-devices --network Office</code></pre>
-        <pre class="terminal" tabindex="0" role="region" aria-label="Example with an AI agent"><code><i>&gt;</i> Add the servers in my SSH configuration
-  to DeviceControl, and group them by network.
+<b>devicecontrol-cli</b> list-devices \
+  --network Office</code></pre>
+        <pre class="terminal" tabindex="0" role="region" aria-label="Example with an AI agent"><code><i>&gt;</i> Add the servers in my SSH
+  configuration to DeviceControl,
+  and group them by network.
 
-<i>Done! I added 8 servers to Home and Office.</i></code></pre>
+<i>Done! I added 8 servers
+to Home and Office.</i></code></pre>
     </div>
     <div class="text">
         <h2>Automate your setup</h2>
