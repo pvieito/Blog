@@ -207,17 +207,10 @@ accent: "#F5B93F"
         place-items: center;
         width: calc(36 * var(--point));
         height: calc(24 * var(--point));
-        padding: 0;
-        border: 0;
         border-radius: calc(12 * var(--point));
-        background: none;
+        background: color-mix(in srgb, currentColor 20%, transparent);
         color: light-dark(#000000, #FFFFFF);
-        cursor: pointer;
         transition: color 1s;
-
-        &[aria-expanded="true"] {
-            background: color-mix(in srgb, currentColor 20%, transparent);
-        }
 
         svg {
             width: calc(18 * var(--point));
@@ -839,8 +832,8 @@ accent: "#F5B93F"
                 <time>Tue 9:15 PM</time>
             </div>
         </div>
-        <button class="status" type="button" aria-expanded="true" aria-controls="menu" aria-label="HomeControl menu"><svg><use href="#house"/></svg></button>
-        <div class="menu" id="menu" role="group" aria-label="Example of the HomeControl menu">
+        <div class="status" aria-hidden="true"><svg><use href="#house"/></svg></div>
+        <div class="menu" role="group" aria-label="Example of the HomeControl menu">
             <h3>Scenes</h3>
             <div class="item"><button type="button" data-scene="morning" aria-pressed="false"><svg aria-hidden="true"><use href="#sun"/></svg>Good Morning<kbd aria-hidden="true">⌥⌘1</kbd></button></div>
             <div class="item"><button type="button" data-scene="movie" aria-pressed="true"><svg aria-hidden="true"><use href="#home"/></svg>Movie Time<kbd aria-hidden="true">⌥⌘2</kbd></button></div>
@@ -1204,7 +1197,6 @@ tell application "HomeControl" to ¬
 <script>
     const desktop = document.querySelector(".desktop");
     const menu = desktop.querySelector(".menu");
-    const status = desktop.querySelector(".status");
 
     const lightsOff = { ceiling: { on: false }, lamp: { on: false }, strip: { on: false }, counter: { on: false }, bedside: { on: false } };
     const scenes = {
@@ -1369,11 +1361,6 @@ tell application "HomeControl" to ¬
     // With touch, the covered part of the menu is free again after a tap outside of the submenu:
     desktop.addEventListener("click", ({ target }) => {
         if (!pointer.matches) open(target.closest(".item.open"));
-    });
-
-    status.addEventListener("click", () => {
-        menu.hidden = !menu.hidden;
-        status.setAttribute("aria-expanded", !menu.hidden);
     });
 
     desktop.addEventListener("keydown", ({ key }) => {
