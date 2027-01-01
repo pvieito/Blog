@@ -267,10 +267,16 @@ accent: "#D2412A"
         }
 
         li {
+            display: flex;
+            flex-direction: column;
             container-type: inline-size;
             scroll-snap-align: start;
             text-align: center;
-            text-wrap: balance;
+
+            p {
+                margin-top: auto;
+                padding-top: 16px;
+            }
         }
 
         li .frame {
@@ -594,7 +600,7 @@ accent: "#D2412A"
 <section class="devices">
     <div class="text">
         <h2>Also on iPhone and iPad</h2>
-        <p>The same extension works in Safari on your other devices, and the video follows you to any other app.</p>
+        <p>The same extension works in Safari on your other devices. Choose OverPicture from the page menu, and the video follows you to any other app.</p>
     </div>
     <ol tabindex="0" aria-label="OverPicture on iPhone and iPad">
         <li>
@@ -607,7 +613,7 @@ accent: "#D2412A"
                     <img src="{% include app-resource.html app=page.slug name="iphone-menu.web.png" %}" alt="The page menu of Safari on iPhone, with OverPicture near the end." width="720" height="1565" loading="lazy">
                 </picture>
             </div>
-            <p>Two taps on iPhone</p>
+            <p>iPhone</p>
         </li>
         <li>
             <div class="frame ipad">
@@ -619,7 +625,7 @@ accent: "#D2412A"
                     <img src="{% include app-resource.html app=page.slug name="ipad-reminders.web.png" %}" alt="A list of reminders for a trip on iPad, with a video of an aurora in a floating window." width="1600" height="1200" loading="lazy">
                 </picture>
             </div>
-            <p>A large window on iPad</p>
+            <p>iPad</p>
         </li>
         <li>
             <div class="frame iphone-duo">
@@ -631,7 +637,7 @@ accent: "#D2412A"
                     <img src="{% include app-resource.html app=page.slug name="iphone-duo-article.web.png" %}" alt="An article in Safari on iPhone Duo, with the video in a large floating window." width="1600" height="1126" loading="lazy">
                 </picture>
             </div>
-            <p>More room on iPhone Duo</p>
+            <p>iPhone Duo</p>
         </li>
     </ol>
 </section>
