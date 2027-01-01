@@ -823,10 +823,16 @@ accent: "#25832A"
                 background: #2C2C2E;
                 box-shadow: inset 0 0 0 1px #4C4C4E, inset 0 1px 1px #77777A;
 
-                svg {
+                i, svg {
                     display: block;
                     width: clamp(42px, 13vw, 58px);
                     height: auto;
+                }
+
+                i {
+                    aspect-ratio: 1;
+                    border-radius: 23.4%;
+                    background: rgba(255, 255, 255, 0.16);
                 }
 
                 span {
@@ -1111,10 +1117,10 @@ accent: "#25832A"
             <p>Use the WhatsApp app, or share text and links with WhatsApp Web if you don’t have it on your Mac.</p>
             <div class="art ways">
                 <div class="dock">
-                    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#F4F4F6"/><circle cx="32" cy="32" r="25.5" fill="#2290F0"/><path d="M52.0 32.0L55.0 32.0M51.3 37.2L54.2 38.0M49.3 42.0L51.9 43.5M46.1 46.1L48.3 48.3M42.0 49.3L43.5 51.9M37.2 51.3L38.0 54.2M32.0 52.0L32.0 55.0M26.8 51.3L26.0 54.2M22.0 49.3L20.5 51.9M17.9 46.1L15.7 48.3M14.7 42.0L12.1 43.5M12.7 37.2L9.8 38.0M12.0 32.0L9.0 32.0M12.7 26.8L9.8 26.0M14.7 22.0L12.1 20.5M17.9 17.9L15.7 15.7M22.0 14.7L20.5 12.1M26.8 12.7L26.0 9.8M32.0 12.0L32.0 9.0M37.2 12.7L38.0 9.8M42.0 14.7L43.5 12.1M46.1 17.9L48.3 15.7M49.3 22.0L51.9 20.5M51.3 26.8L54.2 26.0" stroke="#FFFFFF" stroke-width="1.3"/><path d="M47 17 35.5 35.5 28.5 28.5Z" fill="#FF4B3E"/><path d="M17 47 28.5 28.5 35.5 35.5Z" fill="#FFFFFF"/></svg>
-                    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#FBFBFB"/><path d="M0 20V15A15 15 0 0 1 15 0H49A15 15 0 0 1 64 15V20Z" fill="#FFCC2F"/><path d="M12 32H52M12 42H52M12 52H38" stroke="#C9C9CC" stroke-width="2.5"/></svg>
-                    <span><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="chat-green" x2="0" y2="1"><stop stop-color="#5FE876"/><stop offset="1" stop-color="#17A93C"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#chat-green)"/></svg><strong>WhatsApp</strong></span>
-                    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#FBFBFB"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#F7A93B" fill-opacity="0.85" transform="rotate(0 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#F2D03C" fill-opacity="0.85" transform="rotate(45 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#A5CF4B" fill-opacity="0.85" transform="rotate(90 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#59B77E" fill-opacity="0.85" transform="rotate(135 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#4E9FDB" fill-opacity="0.85" transform="rotate(180 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#7C74CF" fill-opacity="0.85" transform="rotate(225 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#C466B4" fill-opacity="0.85" transform="rotate(270 32 32)"/><rect x="25.5" y="9" width="13" height="22" rx="6.5" fill="#EE6A5B" fill-opacity="0.85" transform="rotate(315 32 32)"/></svg>
+                    <i></i>
+                    <i></i>
+                    <span><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="chat-green" x2="0" y2="1"><stop stop-color="#5FE876"/><stop offset="1" stop-color="#17A93C"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#chat-green)"/><path d="M14.5 49.5 18 38.6A16 16 0 1 1 25.4 46Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/></svg><strong>WhatsApp</strong></span>
+                    <i></i>
                 </div>
                 <div class="browser">
                     {% include app-safari.html address="web.whatsapp.com" %}
