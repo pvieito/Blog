@@ -282,6 +282,170 @@
         }
     }
 
+    /* One pass, and the ways to create it: */
+    .automation {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 40%;
+        align-items: center;
+        gap: 16px 24px;
+
+        @media (max-width: 1100px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        fieldset {
+            display: flex;
+            flex-wrap: wrap;
+            grid-column: 1 / -1;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        label {
+            padding: 6px 14px;
+            border-radius: 99px;
+            box-shadow: inset 0 0 0 1px var(--line);
+            font-size: 15px;
+            line-height: 1.35;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+
+            &:has(:checked) {
+                background: var(--accent-fill);
+                box-shadow: none;
+                color: #FFFFFF;
+                font-weight: 600;
+            }
+
+            &:has(:focus-visible) {
+                outline: 3px solid var(--accent);
+                outline-offset: 3px;
+            }
+        }
+
+        .ways {
+            flex-wrap: nowrap;
+            gap: 0;
+            padding: 3px;
+            border-radius: 11px;
+            background: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.11));
+
+            label {
+                flex: 1 1 auto;
+                padding-inline: 6px;
+                border-radius: 8px;
+                box-shadow: none;
+
+                &:has(:checked) {
+                    background: light-dark(#FFFFFF, rgb(255 255 255 / 0.22));
+                    color: inherit;
+                }
+            }
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* All the examples share one cell. On a large screen, the page keeps its height: */
+        .examples, .result {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: center;
+
+            > * {
+                grid-area: 1 / 1;
+                visibility: hidden;
+            }
+        }
+
+        .examples > * {
+            @media (max-width: 1100px) {
+                display: none;
+            }
+        }
+
+        .result {
+            width: min(300px, 78%);
+            margin: auto;
+
+            @media (min-width: 1101px) {
+                width: 100%;
+            }
+        }
+
+        .terminal {
+            padding: 20px 22px;
+            font-size: 13px;
+            white-space: pre;
+        }
+
+        .conversation {
+            font-size: 15px;
+            white-space: pre-wrap;
+        }
+
+        .step {
+            padding: 14px 18px 6px;
+            border-radius: 18px;
+            background: light-dark(#FFFFFF, #1C1C1E);
+            box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.12)), 0 18px 36px rgb(0 0 0 / 0.14);
+            font-size: 15px;
+            line-height: 1.4;
+
+            h3 {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding-bottom: 10px;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            img {
+                width: 24px;
+            }
+
+            dl, dd {
+                margin: 0;
+            }
+
+            dl div {
+                display: flex;
+                justify-content: space-between;
+                gap: 14px;
+                padding: 8px 0;
+                border-top: 1px solid light-dark(#E2E2E5, #3A3A3C);
+            }
+
+            dd {
+                color: light-dark(#0068D9, #409CFF);
+                text-align: right;
+            }
+        }
+
+        &:has(#sample-train:checked) .result .train,
+        &:has(#sample-coupon:checked) .result .coupon,
+        &:has(#sample-library:checked) .result .library,
+        &:has(#way-shortcuts:checked):has(#sample-train:checked) .step.train,
+        &:has(#way-shortcuts:checked):has(#sample-coupon:checked) .step.coupon,
+        &:has(#way-shortcuts:checked):has(#sample-library:checked) .step.library,
+        &:has(#way-terminal:checked):has(#sample-train:checked) .command.train,
+        &:has(#way-terminal:checked):has(#sample-coupon:checked) .command.coupon,
+        &:has(#way-terminal:checked):has(#sample-library:checked) .command.library,
+        &:has(#way-agent:checked):has(#sample-train:checked) .conversation.train,
+        &:has(#way-agent:checked):has(#sample-coupon:checked) .conversation.coupon,
+        &:has(#way-agent:checked):has(#sample-library:checked) .conversation.library {
+            display: block;
+            visibility: visible;
+        }
+    }
+
     .note {
         margin-top: 12px;
         font-size: 15px;
@@ -301,7 +465,7 @@
         <div class="pass">{% include app-image.html name="pass-flight" alt="A boarding pass from Vigo to Barcelona." width="800" height="1120" loading="eager" %}</div>
         <div class="pass">{% include app-image.html name="pass-jazz" alt="A ticket for a jazz festival, with a sunset over a harbor." width="800" height="1120" loading="eager" %}</div>
         <div class="pass">{% include app-image.html name="pass-skyline-beams" alt="The member card of a club, with an orange background." width="800" height="1120" loading="eager" %}</div>
-        <div class="pass">{% include app-image.html name="pass-train" alt="A train ticket from Coruña to Vigo." width="800" height="1120" loading="eager" %}</div>
+        <div class="pass">{% include app-image.html name="pass-train" alt="A train ticket from A Coruña to Vigo." width="800" height="1120" loading="eager" %}</div>
     </div>
 </header>
 
@@ -335,7 +499,7 @@
     <div class="preview">
         <div class="pass event">{% include app-image.html name="pass-event" alt="An event ticket with its section, row, and seat." width="800" height="1120" loading="lazy" %}</div>
         <div class="pass flight">{% include app-image.html name="pass-flight" alt="A boarding pass from Vigo to Barcelona." width="800" height="1120" loading="lazy" %}</div>
-        <div class="pass train">{% include app-image.html name="pass-train" alt="A train ticket from Coruña to Vigo." width="800" height="1120" loading="lazy" %}</div>
+        <div class="pass train">{% include app-image.html name="pass-train" alt="A train ticket from A Coruña to Vigo." width="800" height="1120" loading="lazy" %}</div>
         <div class="pass coffee">{% include app-image.html name="pass-coffee" alt="The rewards card of a coffee shop." width="800" height="1120" loading="lazy" %}</div>
         <div class="pass coupon">{% include app-image.html name="pass-coupon" alt="A coupon with 20% off any book." width="800" height="1120" loading="lazy" %}</div>
         <div class="pass skyline-beams">{% include app-image.html name="pass-skyline-beams" alt="The member card of a club, with an orange background." width="800" height="1120" loading="lazy" %}</div>
@@ -389,32 +553,131 @@
 </section>
 
 <section class="feature">
-    <div class="terminals">
-        <pre class="terminal" tabindex="0" role="region" aria-label="Example commands"><code><i># Create a train ticket</i>
-<b>makepass-cli</b> create-pass \
-  --pass-style boarding-pass \
-  --transit-type train \
-  --header-title "Costa Rail" \
-  --barcode-format aztec \
-  --barcode-payload CR-2217 \
-  --front-fields Coruña:09:35 \
-    Vigo:10:56 Seat:4C
-
-<i># Find passes in Wallet</i>
-<b>makepass-cli</b> list-passes-in-wallet \
-  --filter-query Train</code></pre>
-        <pre class="terminal" tabindex="0" role="region" aria-label="Example with an AI agent"><code><i>&gt;</i> Create a pass for each guest in
-  Guests.csv, with their name, their
-  table, and a QR code.
-
-<i>Done! I created 24 passes
-in the Guests folder.</i></code></pre>
-    </div>
     <div class="text">
         <h2>Automate your passes</h2>
-        <p>Build your own workflow with Shortcuts, or use <code>makepass-cli</code>, the command-line tool included in MakePass for Mac, from Terminal or your own scripts.</p>
-        <p>AI agents can use it too. Just say what you want, and they write the commands for you.</p>
+        <p>Create the same pass in the way that you prefer. Build a shortcut, or use <code>makepass-cli</code>, the command-line tool included in MakePass for Mac, in Terminal and your own scripts.</p>
+        <p>AI agents can use it too. Give them its path, and ask for one pass or for a whole list of them.</p>
         <p><a href="{% post_url 2026-09-14-makepass-cli-automation %}">Get started with the command line</a></p>
+    </div>
+    <div class="automation">
+        <fieldset class="ways" aria-label="Ways to create the pass">
+            <label><input type="radio" name="way" id="way-shortcuts" checked>Shortcuts</label>
+            <label><input type="radio" name="way" id="way-terminal">Command Line</label>
+            <label><input type="radio" name="way" id="way-agent">AI Agent</label>
+        </fieldset>
+        <fieldset aria-label="Example passes">
+            <label><input type="radio" name="sample" id="sample-train" checked>Train Ticket</label>
+            <label><input type="radio" name="sample" id="sample-coupon">Coupon</label>
+            <label><input type="radio" name="sample" id="sample-library">Library Card</label>
+        </fieldset>
+        <div class="examples">
+            <div class="step train">
+                <h3>{% include app-image.html name="icon" alt="" width="512" height="512" loading="lazy" %}Create Pass</h3>
+                <dl>
+                    <div><dt>Pass Style</dt><dd>Boarding Pass</dd></div>
+                    <div><dt>Transit Type</dt><dd>Train</dd></div>
+                    <div><dt>Background Color</dt><dd>#0B6E4F</dd></div>
+                    <div><dt>Foreground Color</dt><dd>#FFFFFF</dd></div>
+                    <div><dt>Label Color</dt><dd>#A9E5C7</dd></div>
+                    <div><dt>Barcode Format</dt><dd>Aztec</dd></div>
+                    <div><dt>Barcode Payload</dt><dd>CR-2217-0509-08C</dd></div>
+                    <div><dt>Header Title</dt><dd>Costa Rail</dd></div>
+                    <div><dt>Header Icon</dt><dd>tram.fill</dd></div>
+                    <div><dt>Front Fields</dt><dd>A Coruña:09:35<br>Vigo:10:56<br>Coach:8<br>Seat:4C<br>Class:Comfort<br>Train:2217<br>Passenger:Jane Appleseed</dd></div>
+                    <div><dt>Relevant Date</dt><dd>9 May 2027 at 09:35</dd></div>
+                </dl>
+            </div>
+            <div class="step coupon">
+                <h3>{% include app-image.html name="icon" alt="" width="512" height="512" loading="lazy" %}Create Pass</h3>
+                <dl>
+                    <div><dt>Pass Style</dt><dd>Coupon</dd></div>
+                    <div><dt>Background Color</dt><dd>#D92D54</dd></div>
+                    <div><dt>Foreground Color</dt><dd>#FFFFFF</dd></div>
+                    <div><dt>Label Color</dt><dd>#FFD0DA</dd></div>
+                    <div><dt>Barcode Format</dt><dd>Code 128</dd></div>
+                    <div><dt>Barcode Payload</dt><dd>PAGE20OFF</dd></div>
+                    <div><dt>Header Title</dt><dd>Page &amp; Co.</dd></div>
+                    <div><dt>Header Icon</dt><dd>book.fill</dd></div>
+                    <div><dt>Header Fields</dt><dd>Expires:30 Jun</dd></div>
+                    <div><dt>Strip Image</dt><dd>Circles.png</dd></div>
+                    <div><dt>Front Fields</dt><dd>Any Book:20% Off<br>Code:PAGE20OFF</dd></div>
+                </dl>
+            </div>
+            <div class="step library">
+                <h3>{% include app-image.html name="icon" alt="" width="512" height="512" loading="lazy" %}Create Pass</h3>
+                <dl>
+                    <div><dt>Pass Style</dt><dd>Generic</dd></div>
+                    <div><dt>Background Color</dt><dd>#1F2A37</dd></div>
+                    <div><dt>Foreground Color</dt><dd>#FFFFFF</dd></div>
+                    <div><dt>Label Color</dt><dd>#8FB7E8</dd></div>
+                    <div><dt>Barcode Format</dt><dd>Code 128</dd></div>
+                    <div><dt>Barcode Payload</dt><dd>20450071882</dd></div>
+                    <div><dt>Barcode Subtitle</dt><dd>20450071882</dd></div>
+                    <div><dt>Header Title</dt><dd>Harbor Library</dd></div>
+                    <div><dt>Header Icon</dt><dd>books.vertical.fill</dd></div>
+                    <div><dt>Front Fields</dt><dd>Reader:Jane Appleseed<br>Card:Adult<br>Branch:Old Port</dd></div>
+                </dl>
+            </div>
+            <pre class="terminal command train" tabindex="0" role="region" aria-label="Example command"><code><b>makepass-cli</b> create-pass \
+  --pass-style boarding-pass \
+  --transit-type train \
+  --background-color "#0B6E4F" \
+  --foreground-color "#FFFFFF" \
+  --label-color "#A9E5C7" \
+  --barcode-format aztec \
+  --barcode-payload CR-2217-0509-08C \
+  --header-title "Costa Rail" \
+  --header-icon tram.fill \
+  --front-fields "A Coruña:09:35" \
+    Vigo:10:56 Coach:8 Seat:4C \
+    Class:Comfort Train:2217 \
+    "Passenger:Jane Appleseed" \
+  --relevant-date \
+    "2027-05-09 09:35:00" \
+  --open</code></pre>
+            <pre class="terminal command coupon" tabindex="0" role="region" aria-label="Example command"><code><b>makepass-cli</b> create-pass \
+  --pass-style coupon \
+  --background-color "#D92D54" \
+  --foreground-color "#FFFFFF" \
+  --label-color "#FFD0DA" \
+  --barcode-format code-128 \
+  --barcode-payload PAGE20OFF \
+  --header-title "Page &amp; Co." \
+  --header-icon book.fill \
+  --header-fields "Expires:30 Jun" \
+  --strip-image Circles.png \
+  --front-fields "Any Book:20% Off" \
+    Code:PAGE20OFF \
+  --open</code></pre>
+            <pre class="terminal command library" tabindex="0" role="region" aria-label="Example command"><code><b>makepass-cli</b> create-pass \
+  --pass-style generic \
+  --background-color "#1F2A37" \
+  --foreground-color "#FFFFFF" \
+  --label-color "#8FB7E8" \
+  --barcode-format code-128 \
+  --barcode-payload 20450071882 \
+  --barcode-subtitle 20450071882 \
+  --header-title "Harbor Library" \
+  --header-icon books.vertical.fill \
+  --front-fields \
+    "Reader:Jane Appleseed" \
+    Card:Adult "Branch:Old Port" \
+  --open</code></pre>
+            <pre class="terminal conversation train"><code><i>&gt;</i> Use <b>/Applications/<wbr>MakePass.app/<wbr>Contents/MacOS/<wbr>makepass-cli</b> to create a green pass from Train.pdf, with my coach, my seat, and the code.
+
+<i>Done! Your pass for the 09:35 train is ready: coach 8, seat 4C.</i></code></pre>
+            <pre class="terminal conversation coupon"><code><i>&gt;</i> Use <b>/Applications/<wbr>MakePass.app/<wbr>Contents/MacOS/<wbr>makepass-cli</b> to create a red coupon with Circles.png: 20% off any book, until 30 June.
+
+<i>Done! The code is PAGE20OFF, also as a barcode.</i></code></pre>
+            <pre class="terminal conversation library"><code><i>&gt;</i> Use <b>/Applications/<wbr>MakePass.app/<wbr>Contents/MacOS/<wbr>makepass-cli</b> to create a library card for each reader in Readers.csv, with their number as the barcode.
+
+<i>Done! I created 24 cards in the Readers folder. This is the one for Jane Appleseed.</i></code></pre>
+        </div>
+        <div class="result">
+            <div class="pass train">{% include app-image.html name="pass-train" alt="A train ticket from A Coruña to Vigo." width="800" height="1120" loading="lazy" %}</div>
+            <div class="pass coupon">{% include app-image.html name="pass-coupon" alt="A coupon with 20% off any book." width="800" height="1120" loading="lazy" %}</div>
+            <div class="pass library">{% include app-image.html name="pass-library" alt="A library card with a linear barcode." width="800" height="1120" loading="lazy" %}</div>
+        </div>
     </div>
 </section>
 

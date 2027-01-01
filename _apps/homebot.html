@@ -1049,7 +1049,7 @@
     <div class="text">
         <h2>For your scripts and your agents</h2>
         <p>HomeBot for Mac includes <code>homebot-cli</code>, a command-line tool to use your home from Terminal and your own scripts.</p>
-        <p>AI agents can use it too. Tell them what you want, and they find the items and write the commands.</p>
+        <p>AI agents can use it too. Give them its path and tell them what you want, and they find the items and write the commands.</p>
         <p><a href="{% post_url 2026-09-11-homebot-cli-automation %}">Get started with the command line</a></p>
     </div>
     <div class="terminals">
@@ -1067,7 +1067,7 @@ if (( $(bc &lt;&lt;&lt; "$temperature > 25") )); then
     --property-type target-position \
     --property-value 0
 fi</code></pre>
-        <pre class="terminal conversation"><code><i>&gt;</i> Which lights are on in the living room? Set them to 30%.
+        <pre class="terminal conversation"><code><i>&gt;</i> Use <b>/Applications/<wbr>HomeBot.app/<wbr>Contents/MacOS/<wbr>homebot-cli</b> to find the lights that are on in the living room, and set them to 30%.
 
 <i>The Floor Lamp and the Light Strip were on. Both are now at 30%.</i></code></pre>
     </div>
