@@ -1,0 +1,221 @@
+{%- comment -%}
+The toolbar of Safari on a Mac, and the popover of an extension.
+
+address: the website in the address field.
+extension: optional element with the class "safari-extension" and the symbol of the extension, such as a button or a span.
+
+All the sizes are in em, with 14px as the size of the real toolbar. Set the font size of its container to change the scale.
+The window needs a corner of 1.85em. A "safari-popover" goes in a container with the size of the window, outside of its overflow.
+{%- endcomment -%}
+<style>
+    .safari-toolbar, .safari-popover {
+        --safari-button: 2.57em;
+        --safari-inset: 0.57em;
+        /* From the right edge of the window to the center of the Share button and of the extension: */
+        --safari-share: calc(var(--safari-inset) + 2.5 * var(--safari-button));
+        --safari-extension: calc(2 * var(--safari-inset) + 3.5 * var(--safari-button));
+
+        @media (max-width: 800px) {
+            --safari-share: calc(var(--safari-inset) + var(--safari-button) / 2);
+            --safari-extension: var(--safari-share);
+        }
+    }
+
+    .safari-toolbar {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 1em;
+        padding: var(--safari-inset);
+        border-bottom: 1px solid light-dark(#EBEBEB, #1A1A1A);
+        background: light-dark(#FFFFFF, #262626);
+        color: light-dark(#1A1A1A, #F2F2F2);
+        font-size: var(--safari-size, 14px);
+        line-height: 1.4;
+
+        .safari-side {
+            display: flex;
+            flex: 1;
+            min-width: max-content;
+            align-items: center;
+            gap: 0.57em;
+
+            &:last-child {
+                justify-content: flex-end;
+            }
+
+            @media (max-width: 800px) {
+                flex: none;
+            }
+        }
+
+        .safari-side > *, .safari-lights i {
+            flex: none;
+        }
+
+        .safari-lights {
+            display: flex;
+            gap: 0.64em;
+            margin: 0 0.7em 0 0.85em;
+
+            i {
+                width: 1em;
+                height: 1em;
+                border-radius: 50%;
+                background: #FF5F57;
+                box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.16);
+            }
+
+            i + i { background: #FEBC2E; }
+            i + i + i { background: #28C840; }
+
+            @media (max-width: 800px) {
+                margin-right: 0;
+            }
+        }
+
+        .safari-glass {
+            display: flex;
+            align-items: center;
+            height: var(--safari-button);
+            border-radius: 100px;
+            background: linear-gradient(light-dark(#FAFAFA, #3A3A3A), light-dark(#FFFFFF, #474747));
+            box-shadow:
+                inset 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.16)),
+                inset 0 1px 1px light-dark(#FFFFFF, rgb(255 255 255 / 0.22)),
+                inset 0 -1px 1px light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.1)),
+                0 2px 8px light-dark(rgb(0 0 0 / 0.09), rgb(0 0 0 / 0.24));
+        }
+
+        svg {
+            display: block;
+            flex: none;
+        }
+
+        .safari-symbol {
+            box-sizing: border-box;
+            width: var(--safari-button);
+            height: var(--safari-button);
+            padding: 0.46em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .safari-navigation {
+            .safari-symbol + .safari-symbol {
+                background: linear-gradient(light-dark(#DADADA, #6A6A6A) 0 0) left / 1px 1.3em no-repeat;
+            }
+
+            @media (max-width: 800px) {
+                display: none;
+            }
+        }
+
+        .safari-address {
+            flex: 0 1 30em;
+            justify-content: space-between;
+            min-width: 0;
+
+            .safari-symbol {
+                padding: 0.68em;
+                color: light-dark(#6E6E6E, #B4B4B4);
+
+                @media (max-width: 800px) {
+                    width: 2.1em;
+                    padding-inline: 0.44em;
+                }
+            }
+
+            @media (max-width: 800px) {
+                flex: 1;
+            }
+        }
+
+        /* Safari shows the extensions in blue, next to the Share button. Here, the extension stands out with its own place and the accent color: */
+        .safari-extension {
+            display: grid;
+            place-items: center;
+            width: var(--safari-button);
+            height: var(--safari-button);
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: none;
+            color: light-dark(var(--accent), oklch(from var(--accent) 0.72 c h));
+            font-size: inherit;
+
+            svg {
+                width: 1.43em;
+                fill: currentColor;
+            }
+        }
+
+        button.safari-extension {
+            cursor: pointer;
+
+            &:hover {
+                background: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.12));
+            }
+        }
+
+        .safari-tabs, .safari-glass:has(.safari-extension) + .safari-actions {
+            @media (max-width: 800px) {
+                display: none;
+            }
+        }
+    }
+
+    /* The arrow points to the extension. Change "right" and "--arrow" together to move the popover: */
+    .safari-popover {
+        --arrow: 50%;
+
+        position: absolute;
+        z-index: 1;
+        top: calc(var(--safari-inset) + var(--safari-button) + 0.75em);
+        right: var(--safari-extension);
+        translate: 50% 0;
+        border-radius: 1.55em;
+        background: light-dark(#FBFBFB, #2C2C2E);
+        filter: drop-shadow(0 0 0.5px light-dark(rgb(0 0 0 / 0.5), rgb(255 255 255 / 0.6))) drop-shadow(0 1em 1.6em rgb(0 0 0 / 0.26));
+        font-size: var(--safari-size, 14px);
+
+        @media (max-width: 800px) {
+            --arrow: calc(100% - var(--safari-extension) - 0.8em);
+
+            right: -0.8em;
+            translate: none;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            bottom: calc(100% - 1px);
+            left: var(--arrow);
+            width: 2em;
+            height: 0.8em;
+            translate: -50% 0;
+            background: inherit;
+            clip-path: path("M0 12C7 12 9 0 14 0S21 12 28 12Z");
+        }
+    }
+</style>
+<div class="safari-toolbar">
+    <div class="safari-side" aria-hidden="true">
+        <span class="safari-lights"><i></i><i></i><i></i></span>
+        <span class="safari-glass safari-navigation"><svg class="safari-symbol" viewBox="-80 -80 160 160"><path d="M-44 -50H44A20 20 0 0 1 64 -30V30A20 20 0 0 1 44 50H-44A20 20 0 0 1 -64 30V-30A20 20 0 0 1 -44 -50ZM-20 -50V50"/><path stroke-width="7" d="M-47 -26H-37M-47 -11H-37M-47 4H-37"/></svg></span>
+        <span class="safari-glass safari-navigation"><svg class="safari-symbol" viewBox="-80 -80 160 160"><path d="M21 -46L-25 0L21 46"/></svg><svg class="safari-symbol" viewBox="-80 -80 160 160"><path d="M-21 -46L25 0L-21 46"/></svg></span>
+    </div>
+    <div class="safari-glass safari-address">
+        <svg class="safari-symbol" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M-31 -58H31A14 14 0 0 1 45 -44V44A14 14 0 0 1 31 58H-31A14 14 0 0 1 -45 44V-44A14 14 0 0 1 -31 -58Z"/><path stroke-width="8" d="M-22 -32H22M-22 -11H22M-22 10H-2"/></svg>
+        <span>{{ include.address }}</span>
+        <svg class="safari-symbol" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M47.5 12A47.5 47.5 0 1 1 9 -34.6L22 -33M-3 -59L22 -33L-3 -9"/></svg>
+    </div>
+    <div class="safari-side">
+        {% if include.extension %}<span class="safari-glass">{{ include.extension }}</span>
+        {% endif %}<span class="safari-glass safari-actions" aria-hidden="true"><svg class="safari-symbol safari-share" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M-17 -19H-29A18 18 0 0 0 -47 -1V48A18 18 0 0 0 -29 66H29A18 18 0 0 0 47 48V-1A18 18 0 0 0 29 -19H17M0 20V-56M-20 -38L0 -57L20 -38"/></svg><svg class="safari-symbol safari-tabs" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M-44 0H44M0 -44V44"/></svg><svg class="safari-symbol safari-tabs" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M-15 -30H43A14 14 0 0 1 57 -16V43A14 14 0 0 1 43 57H-15A14 14 0 0 1 -29 43V-16A14 14 0 0 1 -15 -30ZM28 -35V-43A14 14 0 0 0 14 -57H-43A14 14 0 0 0 -57 -43V15A14 14 0 0 0 -43 29H-34"/></svg></span>
+    </div>
+</div>

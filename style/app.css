@@ -445,6 +445,11 @@ footer {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .terminal {
+        padding: 20px 18px;
+        font-size: 12px;
+    }
+
     .feature .text {
         order: -1;
     }

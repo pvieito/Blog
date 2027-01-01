@@ -19,6 +19,7 @@ permalink: "/:year/:month/:title"
 
 # Apps
 app_store_provider: 111063803
+app_store_banner: true
 collections:
   apps:
     output: true
