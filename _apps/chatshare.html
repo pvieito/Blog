@@ -81,7 +81,7 @@ accent: "#25832A"
         color: light-dark(#1D1D1F, #F2F2F2);
 
         /* The Share button and the arrow of its menu use the same center: */
-        --source-width: 44em;
+        --source-width: 41.5em;
         --toolbar-inset: 0.57em;
         --toolbar-gap: 0.6em;
         --button-size: 2.57em;
@@ -329,15 +329,23 @@ accent: "#25832A"
     .menu {
         position: absolute;
         top: calc(var(--toolbar-inset) + var(--button-size) + 0.05em);
-        left: var(--share-center);
+        left: calc(var(--share-center) - var(--menu-width) / 2);
         z-index: 2;
-        width: 15.5em;
-        translate: -50% 0;
-        transform-origin: 50% 0;
-        filter: drop-shadow(0 0.9em 1.2em light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.45)));
+        width: var(--menu-width);
+        --menu-width: 15.5em;
+
+        /* Safari redraws a drop-shadow filter when the animation ends, so the shadow is a box below the arrow: */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: calc(var(--menu-width) * 0.05) 1px 1px;
+            z-index: -1;
+            border-radius: calc(var(--menu-width) * 0.07);
+            box-shadow: 0 0.9em 2.4em light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.45));
+        }
 
         @media (max-width: 800px) {
-            width: 14.4em;
+            --menu-width: 14.4em;
         }
 
         .scene & img {
@@ -349,7 +357,7 @@ accent: "#25832A"
     .chat {
         top: 5.4em;
         right: 0;
-        width: 27em;
+        width: 26.5em;
         height: 33em;
         background: light-dark(#EFEAE2, #0B141A);
         color: light-dark(#111B21, #E9EDEF);
@@ -620,7 +628,8 @@ accent: "#25832A"
 
     @media (prefers-reduced-motion: no-preference) {
         .menu {
-            animation: open 0.35s 0.35s ease-out both;
+            will-change: opacity;
+            animation: appear 0.3s 0.35s ease-out both;
         }
 
         .messages .shared {
@@ -630,6 +639,10 @@ accent: "#25832A"
         .messages .reply {
             animation: open 0.35s 2.9s ease-out both;
         }
+    }
+
+    @keyframes appear {
+        from { opacity: 0; }
     }
 
     @keyframes open {
