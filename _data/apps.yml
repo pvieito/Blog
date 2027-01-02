@@ -2,7 +2,7 @@
   name: MakePass
   full_name: 'MakePass: AI Wallet Editor'
   subtitle: AI Wallet Editor
-  description: MakePass is a powerful Apple Wallet pass creator and editor. Create a pass from scratch, import an existing one, or use AI to turn a photo, PDF, or description into an event ticket, boarding pass, membership card, coupon, and more.
+  description: 'Create any pass for Apple Wallet. Start from a photo, a PDF, or just an idea, and design every detail yourself or with AI: event tickets, boarding passes, membership cards, coupons, and more.'
   platforms:
   - macOS
   - iOS
@@ -13,7 +13,7 @@
   name: OverPicture
   full_name: OverPicture for Safari
   subtitle: for Safari
-  description: OverPicture is a Safari Extension that lets you play any web video in Picture-in-Picture mode.
+  description: Keep watching, whatever you do next. OverPicture is a Safari extension that takes web videos out of the page and keeps them on top, in a small Picture in Picture window.
   platforms:
   - macOS
   - iOS
@@ -24,7 +24,7 @@
   name: HomeControl
   full_name: HomeControl Menu for HomeKit
   subtitle: Menu for HomeKit
-  description: 'HomeControl is the ultimate HomeKit companion on macOS. Manage and automate your smart home directly from the menu bar: check your home status, trigger scenes, adjust devices, or switch between multiple homes with a single click.'
+  description: Your whole HomeKit home in the Mac menu bar, one click away. Start a scene, dim a light, or check the temperature without leaving what you are doing.
   platforms:
   - macOS
   app_store_identifier: 1547121417
@@ -33,7 +33,7 @@
   name: BrowserMask
   full_name: BrowserMask for Safari
   subtitle: for Safari
-  description: BrowserMask is a Safari Extension that lets you browse websites as if you were using another browser by changing the User Agent Safari uses. This way, you can make any website believe it’s being shown in a browser like Google Chrome or Microsoft Edge.
+  description: BrowserMask is a user agent switcher for Safari. It makes websites believe that you use Chrome, Edge, Firefox, or any other browser, with a different mask for each website.
   platforms:
   - macOS
   - iOS
@@ -44,7 +44,7 @@
   name: ChatShare
   full_name: ChatShare for WhatsApp
   subtitle: for WhatsApp
-  description: ChatShare is the missing Share Extension for WhatsApp. It allows you to share text, links, photos, and videos from apps with share menu support, such as Safari, Photos, or Chrome.
+  description: 'From the Share menu, straight to the chat. ChatShare is the missing share extension for WhatsApp: send text, links, photos, and videos from the apps on your Mac, with no more copy and paste.'
   platforms:
   - macOS
   app_store_identifier: 1502913466
@@ -53,7 +53,7 @@
   name: HomeBot
   full_name: HomeBot for HomeKit
   subtitle: for HomeKit
-  description: HomeBot for HomeKit lets you automate your home with Shortcuts and the command line.
+  description: Automate your HomeKit home with Shortcuts and the command line. Dim all the lights in a room, set every thermostat, or save the state of your home to a file. Find what you need, and change it all at once.
   platforms:
   - macOS
   - iOS
@@ -64,7 +64,7 @@
   name: AirWeight
   full_name: AirWeight for Bluetooth Scales
   subtitle: for Bluetooth Scales
-  description: AirWeight connects to your Xiaomi Mi Scale or SANITAS SBF70 Bluetooth scale, reads your weight in real time, computes your body mass index and body fat percentage, and saves the measurements in the Health app.
+  description: Your Bluetooth scale, on your iPhone, iPad, and Mac. Step on your Xiaomi or SANITAS scale, see your weight in real time, and watch your progress.
   platforms:
   - macOS
   - iOS
@@ -123,6 +123,17 @@
   - macOS
   app_store_identifier: 6444080295
   app_store_url: https://apps.apple.com/us/app/menubot-custom-menu-bar/id6444080295?mt=12&uo=4
+- id: quickmark
+  name: QuickMark
+  full_name: 'QuickMark: Markdown Preview'
+  subtitle: Markdown Preview
+  description: QuickMark brings beautifully formatted Markdown previews to Quick Look on Mac, iPhone, and iPad. Select a document in Finder and press Space, or tap it in the Files app, to read notes, documentation, and AI agent files instantly, without opening an editor. It also works in Mail, Messages, and any other app that supports Quick Look.
+  platforms:
+  - macOS
+  - iOS
+  - iPadOS
+  app_store_identifier: 6829692712
+  app_store_url: https://apps.apple.com/us/app/quickmark-markdown-preview/id6829692712?uo=4
 - id: devicecontrol
   name: DeviceControl
   full_name: 'DeviceControl: SSH & VNC'
